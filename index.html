@@ -21,10 +21,10 @@
       --red-dark: #c52a1e;
       --blue: #1b4dff;
       --ochre: #f2be38;
-      --night: #10100d;
-      --night-card: #191915;
-      --night-ink: #f4f0e4;
-      --night-soft: #a9a496;
+      --night: #ede6d4;
+      --night-card: #fbf8f0;
+      --night-ink: #141411;
+      --night-soft: #4c4940;
       --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -283,16 +283,16 @@
       gap: 10px;
       padding: 15px 24px;
       border-radius: 14px;
-      background: var(--ink);
-      color: var(--paper-hi);
+      background: var(--red);
+      color: #fff;
       font-weight: 700;
       font-size: 15.5px;
       border: 1.5px solid var(--ink);
-      box-shadow: 0 10px 24px rgba(20, 20, 17, 0.16);
+      box-shadow: 0 10px 24px rgba(230, 59, 46, 0.22);
       transition: transform 220ms var(--ease-spring), background 180ms;
     }
     .btn-primary:hover {
-      background: var(--red);
+      background: var(--red-dark);
       transform: translateY(-3px) rotate(-0.8deg);
     }
     .btn-primary .arrow {
@@ -404,11 +404,11 @@
       bottom: -14px;
       width: 224px;
       padding: 12px;
-      background: #141411;
-      color: #f4f0e4;
+      background: var(--paper-hi);
+      color: var(--ink);
       border: 1.5px solid var(--ink);
       border-radius: 22px;
-      box-shadow: 0 22px 46px rgba(20, 20, 17, 0.28);
+      box-shadow: 0 20px 42px rgba(20, 20, 17, 0.14);
       transform: rotate(2.5deg);
       transition: transform 280ms var(--ease-spring);
       z-index: 5;
@@ -432,13 +432,13 @@
       margin-top: 6px;
       font-size: 11.5px;
       font-weight: 700;
-      color: rgba(244, 240, 228, 0.72);
+      color: var(--ink-soft);
     }
     .globe-caption .live-dot {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      color: var(--ochre);
+      color: var(--red);
       font-family: var(--font-mono);
     }
     .globe-caption .live-dot::before {
@@ -502,8 +502,8 @@
     .marquee-band {
       margin: 0 -24px;
       padding: 15px 0;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--ochre);
+      color: var(--ink);
       transform: rotate(-1.1deg);
       border-top: 2px solid var(--ink);
       border-bottom: 2px solid var(--ink);
@@ -538,7 +538,7 @@
       display: inline-block;
       flex: none;
     }
-    .marquee-diamond.gold { background: var(--ochre); }
+    .marquee-diamond.gold { background: var(--paper-hi); border: 1.5px solid var(--ink); }
     .marquee-diamond.blue { background: var(--blue); }
 
     /* ================= SECTION HEADINGS ================= */
@@ -909,8 +909,9 @@
       line-height: 1.5;
     }
     .bubble.other {
-      background: #22221e;
-      color: #f4f0e4;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid rgba(20, 20, 17, 0.14);
       align-self: flex-start;
       border-bottom-left-radius: 4px;
     }
@@ -921,11 +922,11 @@
       border-bottom-right-radius: 4px;
     }
     .invite-card-mini {
-      border: 1.5px solid rgba(244, 240, 228, 0.25);
+      border: 1.5px solid var(--ink);
       border-radius: 16px;
       padding: 13px;
-      background: #1b1b17;
-      color: #f4f0e4;
+      background: var(--paper-hi);
+      color: var(--ink);
     }
 
     .iphone-tabbar {
@@ -1078,18 +1079,20 @@
     }
     .stamp-clear-btn:hover { background: var(--ink); color: #fff; }
 
-    /* ================= DARK TERMINAL ARCADE SECTION ================= */
+    /* ================= LIGHT PAPER ARCADE SECTION ================= */
     .arcade-band {
       margin: 40px 0 64px;
       background: var(--night);
       color: var(--night-ink);
       padding: 84px 0;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
       position: relative;
       overflow: hidden;
     }
     .arcade-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
       gap: clamp(28px, 4.5vw, 56px);
       align-items: center;
     }
@@ -1103,7 +1106,6 @@
     }
     .arcade-art-card img {
       width: 100%;
-      border-radius: 20px;
     }
     .arcade-list {
       display: flex;
@@ -1119,11 +1121,13 @@
       padding: 18px 20px;
       border-radius: 16px;
       background: var(--night-card);
-      border: 1px solid rgba(244, 240, 228, 0.15);
-      transition: border-color 180ms, transform 220ms var(--ease-spring);
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(20, 20, 17, 0.06);
+      transition: border-color 180ms, transform 220ms var(--ease-spring), background 180ms;
     }
     .arcade-row:hover {
-      border-color: var(--ochre);
+      background: #fff;
+      border-color: var(--red);
       transform: translateX(6px);
     }
     .arcade-row h3 {
@@ -1142,6 +1146,7 @@
       padding: 9px 16px;
       border-radius: 999px;
       background: var(--ochre);
+      border: 1.5px solid var(--ink);
       color: var(--ink);
       font-size: 13px;
       font-weight: 800;
@@ -1156,8 +1161,9 @@
       flex: none;
       padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(244, 240, 228, 0.25);
-      color: var(--night-soft);
+      border: 1.5px solid rgba(20, 20, 17, 0.25);
+      background: var(--paper);
+      color: var(--ink-soft);
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
@@ -1407,7 +1413,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.232</span>
+        <span class="brand-build" id="navBuildTag">v1.20.233</span>
       </a>
       <div class="nav-links">
         <a href="#worlds">五座世界</a>
@@ -1696,9 +1702,9 @@
                     <div class="bubble other">航班延误 40 分钟，救命好无聊！！</div>
                     <div class="bubble me">别慌，来一局火柴人羽毛球，输的请落地第一杯冰美式</div>
                     <div class="invite-card-mini">
-                      <div style="font-size:11px;color:var(--ochre);font-weight:700;margin-bottom:4px;">游戏工坊 · 实时 1v1 房间 #4821</div>
+                      <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:4px;">游戏工坊 · 实时 1v1 房间 #4821</div>
                       <div style="font-family:var(--font-serif);font-size:17px;font-weight:900;margin-bottom:6px;">火柴人羽毛球</div>
-                      <div style="font-size:12px;color:var(--night-soft);margin-bottom:10px;">万向摇杆 + 高远吊球 + 跳起扣杀</div>
+                      <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">万向摇杆 + 高远吊球 + 跳起扣杀</div>
                       <a href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener" style="display:block;text-align:center;padding:9px;border-radius:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;">立刻应战（网页也能玩）↗</a>
                     </div>
                   </div>
@@ -1761,15 +1767,15 @@
     </div>
   </section>
 
-  <!-- MIDNIGHT TERMINAL ARCADE -->
+  <!-- LIGHT PAPER ARCADE -->
   <section class="arcade-band" id="arcade">
     <div class="wrap arcade-grid">
       <div>
-        <h2 class="sec-title" style="color:var(--night-ink);">
-          候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--ochre);">开一局黑。</span>
+        <h2 class="sec-title">
+          候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--red);">开一局黑。</span>
         </h2>
-        <p class="sec-desc" style="color:var(--night-soft);margin-top:14px;">
-          小黑旅树洞内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点右边按钮在浏览器里就能直接开打。
+        <p class="sec-desc" style="margin-top:14px;">
+          小黑旅树洞内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点下面按钮在浏览器里就能直接开打。
         </p>
 
         <div class="arcade-list">
@@ -1801,7 +1807,7 @@
 
       <div class="arcade-art-stage" id="arcadeTiltStage">
         <div class="arcade-art-card" id="arcadeTiltCard">
-          <img src="./assets/arcade-night.webp" alt="黑底丝网印插画：跃起扣杀的火柴人羽毛球、云端跳跃小黑驴与围棋骰子">
+          <img src="./assets/arcade-day.webp" alt="手绘水彩风格游戏工坊拼贴：阳光复古羽毛球馆、小黑驴、点点小狗、羽毛球拍与奖杯">
         </div>
       </div>
     </div>
@@ -1820,7 +1826,7 @@
           <div class="pass-header">
             <div>
               <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;">当前线上最新发行</div>
-              <div class="pass-version-big" id="latestVersionText">v1.20.232 · #462</div>
+              <div class="pass-version-big" id="latestVersionText">v1.20.233 · #463</div>
             </div>
             <span class="pass-live-badge" id="changelogSourceBadge">已同步云端日志</span>
           </div>
@@ -1862,7 +1868,7 @@
               </g>
             </svg>
             <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-top:4px;">
-              <span>DONKEY-462</span>
+              <span>DONKEY-463</span>
               <span>BRAVE NEW WORLD</span>
             </div>
           </div>
@@ -1962,21 +1968,21 @@
         rotLat += (targetLat - rotLat) * 0.08;
       }
 
-      // Deep night-atlas sphere with subtle specular depth
+      // Bright vintage daylight atlas sphere
       gctx.save();
-      const grad = gctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
-      grad.addColorStop(0, '#272a36');
-      grad.addColorStop(1, '#121318');
+      const grad = gctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.08, cx, cy, R);
+      grad.addColorStop(0, '#f4f8ff');
+      grad.addColorStop(1, '#d8e5f9');
       gctx.beginPath();
       gctx.arc(cx, cy, R, 0, Math.PI * 2);
       gctx.fillStyle = grad;
       gctx.fill();
-      gctx.lineWidth = 2.6;
-      gctx.strokeStyle = 'rgba(244, 240, 228, 0.32)';
+      gctx.lineWidth = 2.8;
+      gctx.strokeStyle = '#141411';
       gctx.stroke();
 
       // Latitude & longitude graticules
-      gctx.strokeStyle = 'rgba(244, 240, 228, 0.11)';
+      gctx.strokeStyle = 'rgba(27, 77, 255, 0.14)';
       gctx.lineWidth = 1.2;
       for (let lat = -60; lat <= 60; lat += 30) {
         gctx.beginPath();
@@ -2007,12 +2013,12 @@
       for (const d of globeDots) {
         const p = project3D(d.lat, d.lon, R, cx, cy);
         if (p.z > -0.02) {
-          const alpha = Math.max(0.15, p.z);
+          const alpha = Math.max(0.18, p.z);
           gctx.beginPath();
-          gctx.arc(p.x, p.y, d.land ? 3.1 : 1.35, 0, Math.PI * 2);
+          gctx.arc(p.x, p.y, d.land ? 3.2 : 1.3, 0, Math.PI * 2);
           gctx.fillStyle = d.land
-            ? `rgba(244, 240, 228, ${(0.35 + alpha * 0.6).toFixed(2)})`
-            : `rgba(110, 148, 255, ${(0.12 + alpha * 0.22).toFixed(2)})`;
+            ? `rgba(20, 20, 17, ${(0.3 + alpha * 0.55).toFixed(2)})`
+            : `rgba(27, 77, 255, ${(0.12 + alpha * 0.22).toFixed(2)})`;
           gctx.fill();
         }
       }
@@ -2032,7 +2038,7 @@
           else gctx.lineTo(p.x, p.y);
         } else arcStarted = false;
       }
-      gctx.strokeStyle = '#f2be38';
+      gctx.strokeStyle = '#1b4dff';
       gctx.lineWidth = 3.2;
       gctx.setLineDash([7, 5]);
       gctx.stroke();
@@ -2049,8 +2055,11 @@
       if (cometP.z > 0) {
         gctx.beginPath();
         gctx.arc(cometP.x, cometP.y, 5, 0, Math.PI * 2);
-        gctx.fillStyle = '#fff';
+        gctx.fillStyle = '#e63b2e';
         gctx.fill();
+        gctx.lineWidth = 1.8;
+        gctx.strokeStyle = '#fff';
+        gctx.stroke();
       }
 
       // City Pins + Crisp Airport Codes
@@ -2063,18 +2072,18 @@
           if (isAct) {
             gctx.beginPath();
             gctx.arc(p.x, p.y, 12 + pulse * 10, 0, Math.PI * 2);
-            gctx.fillStyle = `rgba(230, 59, 46, ${(0.45 - pulse * 0.3).toFixed(2)})`;
+            gctx.fillStyle = `rgba(230, 59, 46, ${(0.38 - pulse * 0.25).toFixed(2)})`;
             gctx.fill();
           }
           gctx.beginPath();
           gctx.arc(p.x, p.y, isAct ? 7.2 : 4.8, 0, Math.PI * 2);
-          gctx.fillStyle = isAct ? '#e63b2e' : '#5882ff';
+          gctx.fillStyle = isAct ? '#e63b2e' : '#1b4dff';
           gctx.fill();
           gctx.lineWidth = 2.2;
-          gctx.strokeStyle = '#f4f0e4';
+          gctx.strokeStyle = '#fff';
           gctx.stroke();
           if (isAct) {
-            gctx.fillStyle = '#f2be38';
+            gctx.fillStyle = '#141411';
             gctx.fillText(city.code, p.x + 12, p.y + 6);
           }
         }
@@ -2152,7 +2161,7 @@
       worldTabs.forEach(t => t.classList.toggle('active', t.dataset.world === key));
       screenPanes.forEach(p => p.classList.toggle('active', p.dataset.pane === key));
       tabbarBtns.forEach(b => b.classList.toggle('active', b.dataset.worldJump === key));
-      iphoneScreen.classList.toggle('dark-ui', key === 'treehole');
+      iphoneScreen.classList.remove('dark-ui');
       if (key === 'eden') runEdenStream();
     }
 
@@ -2303,10 +2312,20 @@
 
     /* ================= 5. LIVE CLOUD CHANGELOG WITH INSTANT FALLBACK ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.232',
-      latestBuild: 462,
+      latestVersion: '1.20.233',
+      latestBuild: 463,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.233',
+          build: 463,
+          date: '2026-12-22',
+          title: '优化「关于与更新」120Hz 流畅滑动与边缘手势',
+          highlights: [
+            '「关于与更新」重构为原生分组列表并静态缓存图标，消除滚动卡顿与掉帧',
+            '优化全局左边缘侧滑手势判定，非边缘区域纵向滑动零等待'
+          ]
+        },
         {
           version: '1.20.232',
           build: 462,
@@ -2324,15 +2343,6 @@
           title: '全 App 左边缘侧滑返回全面适配',
           highlights: [
             '乌托邦与避难所全部子页、旅伴主页、动态详情与游戏大厅均支持 1:1 跟手左边缘侧滑退回'
-          ]
-        },
-        {
-          version: '1.20.230',
-          build: 460,
-          date: '2026-12-22',
-          title: 'iOS 26 弹窗排版修复与多人棋牌小队解锁',
-          highlights: [
-            '删除会话与退出群聊弹窗改为居中提醒，告别底栏遮挡；修复房主离线时的旧小队卡死'
           ]
         }
       ]
