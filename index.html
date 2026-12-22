@@ -3,112 +3,2376 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>小黑旅 — 离线旅行路书与同行协作</title>
-  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的旅行路书、离线认路指引与同行分账应用。">
+  <title>小黑旅 — 勇气很大，世界很小</title>
+  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的离线旅行路书、实况手帐、共同账本与候机开黑游戏工坊 iOS 应用。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --ink: #141413;
-      --sub: #4a4945;
-      --line: #e5e2dc;
+      --paper: #f4f0e4;
+      --paper-hi: #fbf8f0;
+      --paper-deep: #e8e1cf;
+      --ink: #141411;
+      --ink-soft: #4c4940;
+      --ink-line: rgba(20, 20, 17, 0.14);
+      --ink-strong: rgba(20, 20, 17, 0.85);
+      --red: #e63b2e;
+      --red-dark: #c52a1e;
+      --blue: #1b4dff;
+      --ochre: #f2be38;
+      --night: #10100d;
+      --night-card: #191915;
+      --night-ink: #f4f0e4;
+      --night-soft: #a9a496;
+      --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-hand: "Caveat", "Bradley Hand", "Kaiti SC", cursive;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1.35, 0.36, 1);
     }
+
     * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: clip;
+    }
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
-      line-height: 1.7;
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
-    main {
-      max-width: 680px;
+
+    ::selection {
+      background: var(--red);
+      color: #fff;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    /* Subtle tactile paper weave overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.032;
+      background-image:
+        radial-gradient(circle at 1px 1px, #141411 0.8px, transparent 0);
+      background-size: 14px 14px;
+    }
+
+    .wrap {
+      width: min(1240px, 100% - 40px);
       margin: 0 auto;
-      padding: 64px 24px 80px;
     }
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--sub);
-      margin-bottom: 12px;
+
+    /* ================= FLOATING NAV ================= */
+    .topbar-shell {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      padding: 0 16px;
+      pointer-events: none;
     }
-    h1 {
-      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
-      font-size: 36px;
-      line-height: 1.25;
-      margin: 0 0 16px;
-      font-weight: 700;
+    .topbar {
+      pointer-events: auto;
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 10px 8px 14px;
+      background: rgba(251, 248, 240, 0.86);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(20, 20, 17, 0.08);
     }
-    .lead {
-      font-size: 16px;
-      color: var(--sub);
-      margin: 0 0 36px;
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(20, 20, 17, 0.16);
     }
-    .card h2 {
+    .brand-name {
+      font-family: var(--font-serif);
       font-size: 17px;
-      margin: 0 0 8px;
+      font-weight: 900;
     }
-    .card p {
-      margin: 0;
-      color: var(--sub);
-      font-size: 14.5px;
+    .brand-build {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      color: var(--ink-soft);
     }
-    footer {
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a {
       font-size: 13.5px;
-      color: var(--sub);
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .nav-links a:hover {
+      background: rgba(20, 20, 17, 0.07);
+      color: var(--ink);
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--red);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      transition: transform 200ms var(--ease-spring), background 180ms;
+    }
+    .nav-cta:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px) rotate(-1deg);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 36px 0 64px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+    .hero-left {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .hero-wordmark {
+      width: clamp(210px, 28vw, 340px);
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+    .hero-wordmark svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      fill: currentColor;
+    }
+    .hero-motto-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
-      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 22px;
     }
-    a {
+    .hero-signature {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      font-family: "Kaiti SC", "STKaiti", var(--font-serif);
+      font-size: clamp(24px, 3vw, 34px);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transform: rotate(-2deg);
+    }
+    .hero-signature svg {
+      position: absolute;
+      left: 42%;
+      bottom: -9px;
+      width: 58%;
+      height: 14px;
+      overflow: visible;
+    }
+    .hero-signature path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      animation: draw-stroke 1.1s 0.35s var(--ease-out) both;
+    }
+    @keyframes draw-stroke {
+      from { stroke-dashoffset: 1; }
+      to { stroke-dashoffset: 0; }
+    }
+    .hero-en {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.4vw, 44px);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      text-wrap: balance;
+    }
+    .hero-headline .hl-red {
+      color: var(--red);
+      display: inline-block;
+      position: relative;
+    }
+    .hero-headline .hl-pill {
+      display: inline-block;
+      background: var(--ochre);
+      padding: 0 10px 2px;
+      border-radius: 10px;
+      transform: rotate(-1.2deg);
+      border: 1.5px solid var(--ink);
+    }
+    .hero-copy {
+      font-size: clamp(15.5px, 1.45vw, 18px);
+      color: var(--ink-soft);
+      max-width: 54ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-weight: 700;
+      font-size: 15.5px;
+      border: 1.5px solid var(--ink);
+      box-shadow: 0 10px 24px rgba(20, 20, 17, 0.16);
+      transition: transform 220ms var(--ease-spring), background 180ms;
+    }
+    .btn-primary:hover {
+      background: var(--red);
+      transform: translateY(-3px) rotate(-0.8deg);
+    }
+    .btn-primary .arrow {
+      display: inline-block;
+      transition: transform 220ms var(--ease-spring);
+    }
+    .btn-primary:hover .arrow { transform: translateX(4px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: var(--paper-hi);
       color: var(--ink);
+      font-weight: 700;
+      font-size: 15.5px;
+      border: 1.5px solid var(--ink);
+      transition: transform 220ms var(--ease-spring), background 180ms;
+    }
+    .btn-secondary:hover {
+      background: var(--ochre);
+      transform: translateY(-3px) rotate(0.8deg);
+    }
+
+    /* Interactive Mini Boarding Ticket in Hero */
+    .hero-flight-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--paper-hi);
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      max-width: 540px;
+    }
+    .flight-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .flight-route-display {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: var(--font-mono);
+    }
+    .flight-code {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .flight-meta {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-family: var(--font-mono);
+    }
+    .city-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .city-pill {
+      border: 1px solid rgba(20, 20, 17, 0.24);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 180ms var(--ease-out);
+    }
+    .city-pill:hover { border-color: var(--ink); }
+    .city-pill.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Hero Right Stage: Risograph Donkey + Interactive 3D Globe + Real Stamp */
+    .hero-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 490px;
+    }
+    .hero-art-wrap {
+      position: relative;
+      width: min(100%, 540px);
+    }
+    .hero-art {
+      width: 100%;
+      height: auto;
+      user-select: none;
+      filter: drop-shadow(0 22px 28px rgba(20, 20, 17, 0.14));
+      animation: float-art 7s ease-in-out infinite;
+    }
+    @keyframes float-art {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(0.7deg); }
+    }
+
+    .globe-floating {
+      position: absolute;
+      right: -8px;
+      bottom: -14px;
+      width: 224px;
+      padding: 12px;
+      background: #141411;
+      color: #f4f0e4;
+      border: 1.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 0 22px 46px rgba(20, 20, 17, 0.28);
+      transform: rotate(2.5deg);
+      transition: transform 280ms var(--ease-spring);
+      z-index: 5;
+    }
+    .globe-floating:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+    .globe-canvas {
+      width: 196px;
+      height: 196px;
+      display: block;
+      margin: 0 auto;
+      cursor: grab;
+      touch-action: none;
+    }
+    .globe-canvas:active { cursor: grabbing; }
+    .globe-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(244, 240, 228, 0.72);
+    }
+    .globe-caption .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ochre);
+      font-family: var(--font-mono);
+    }
+    .globe-caption .live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulse-dot 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    /* Authentic Hand-Carved Check-in Seal Badge */
+    .hero-seal-badge {
+      position: absolute;
+      left: -6px;
+      top: 12px;
+      width: 102px;
+      height: 102px;
+      transform: rotate(-14deg);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 260ms var(--ease-spring);
+      z-index: 5;
+    }
+    .hero-seal-badge:hover {
+      transform: rotate(-4deg) scale(1.09);
+    }
+    .hero-seal-badge .seal-mask {
+      width: 100%;
+      height: 100%;
+      background: var(--red);
+      -webkit-mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
+      mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
+      opacity: 0.92;
+    }
+    .hero-sticker-tag {
+      position: absolute;
+      right: 12px;
+      top: 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ochre);
+      border: 1.5px solid var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      transform: rotate(7deg);
+      box-shadow: 0 8px 18px rgba(20, 20, 17, 0.1);
+      z-index: 4;
+    }
+
+    /* ================= TILTED MARQUEE ================= */
+    .marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 16px 0 68px;
+    }
+    .marquee-band {
+      margin: 0 -24px;
+      padding: 15px 0;
+      background: var(--ink);
+      color: var(--paper);
+      transform: rotate(-1.1deg);
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      padding-right: 22px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .marquee-diamond {
+      width: 9px;
+      height: 9px;
+      background: var(--red);
+      transform: rotate(45deg);
+      display: inline-block;
+      flex: none;
+    }
+    .marquee-diamond.gold { background: var(--ochre); }
+    .marquee-diamond.blue { background: var(--blue); }
+
+    /* ================= SECTION HEADINGS ================= */
+    .sec {
+      padding: 56px 0;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.8vw, 48px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .sec-desc {
+      margin: 0;
+      max-width: 44ch;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+    }
+
+    /* ================= 5 WORLDS INTERACTIVE PHONE STAGE ================= */
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+    .world-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .world-tab {
+      text-align: left;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: 16px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 16px;
+      transition: all 220ms var(--ease-out);
+    }
+    .world-tab:hover {
+      background: rgba(251, 248, 240, 0.72);
+      border-color: rgba(20, 20, 17, 0.25);
+    }
+    .world-tab.active {
+      background: var(--paper-hi);
+      border-color: var(--ink);
+      box-shadow: 0 14px 30px rgba(20, 20, 17, 0.08);
+      transform: translateX(6px);
+    }
+    .world-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      flex: none;
+      transition: background 180ms, color 180ms;
+    }
+    .world-tab.active .world-icon-box {
+      background: var(--red);
+      color: #fff;
+    }
+    .world-tab[data-world="shelter"].active .world-icon-box { background: var(--blue); }
+    .world-tab[data-world="eden"].active .world-icon-box { background: var(--ochre); color: var(--ink); }
+    .world-tab[data-world="world"].active .world-icon-box { background: var(--ink); color: #fff; }
+    .world-tab[data-world="treehole"].active .world-icon-box { background: var(--red); color: #fff; }
+
+    .world-tab-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0 0 3px;
+    }
+    .world-tab-sub {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .world-tab-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .world-tab.active .world-tab-tag {
+      background: var(--ink);
+      color: var(--paper-hi);
+    }
+
+    /* Interactive iPhone Hardware Stage */
+    .phone-stage-wrap {
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+    .phone-halo {
+      position: absolute;
+      width: min(340px, 85vw);
+      height: min(340px, 85vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 190, 56, 0.35), rgba(230, 59, 46, 0.14) 55%, transparent 72%);
+      z-index: 0;
+      transition: transform 420ms var(--ease-out);
+    }
+    .iphone {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 342px);
+      height: 616px;
+      border-radius: 46px;
+      background: #141411;
+      padding: 11px;
+      box-shadow: 0 28px 64px rgba(20, 20, 17, 0.24), inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+    }
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      background: #faf9f5;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      color: var(--ink);
+    }
+    .iphone-screen.dark-ui {
+      background: #0d0d0c;
+      color: #f4f0e4;
+    }
+    .dynamic-island {
+      width: 96px;
+      height: 26px;
+      border-radius: 999px;
+      background: #000;
+      margin: 10px auto 6px;
+      flex: none;
+    }
+    .screen-body {
+      flex: 1;
+      padding: 10px 16px 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .screen-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+      animation: pane-in 260ms var(--ease-out);
+    }
+    .screen-pane.active { display: flex; }
+    @keyframes pane-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mini-signboard {
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f4f0e4;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-signboard .local-name {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin: 4px 0 2px;
+    }
+    .mini-signboard .zh-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .mini-stamp-layer {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 78px;
+      height: 78px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1.7) rotate(-22deg);
+      transition: transform 280ms var(--ease-spring), opacity 180ms;
+    }
+    .mini-stamp-layer.stamped {
+      opacity: 0.9;
+      transform: scale(1) rotate(-11deg);
+    }
+    .mini-stamp-layer .seal-mask {
+      width: 100%;
+      height: 100%;
+      background: var(--red);
+      -webkit-mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
+      mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
+    }
+    .phone-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 160ms var(--ease-spring), background 160ms;
+    }
+    .phone-btn:hover { background: var(--red); transform: scale(0.99); }
+    .phone-btn.ghost {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    /* Shelter Split Calculator inside phone */
+    .split-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+    }
+    .split-total {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+    .split-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .split-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(20, 20, 17, 0.25);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .split-chip.active, .split-chip:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .split-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--paper);
+      font-weight: 600;
+    }
+
+    /* Eden AI Stream inside phone */
+    .eden-stream-box {
+      flex: 1;
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.7;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .eden-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background: var(--red);
+      vertical-align: -2px;
+      margin-left: 2px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* World Photo Stack inside phone */
+    .photo-deck {
+      position: relative;
+      flex: 1;
+      min-height: 290px;
+      cursor: pointer;
+    }
+    .photo-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 340ms var(--ease-spring), opacity 260ms;
+      box-shadow: 0 12px 24px rgba(20, 20, 17, 0.12);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    .photo-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .live-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--ochre);
+    }
+
+    /* Treehole Chat inside phone */
+    .chat-bubbles {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .bubble {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .bubble.other {
+      background: #22221e;
+      color: #f4f0e4;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .bubble.me {
+      background: var(--red);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+    .invite-card-mini {
+      border: 1.5px solid rgba(244, 240, 228, 0.25);
+      border-radius: 16px;
+      padding: 13px;
+      background: #1b1b17;
+      color: #f4f0e4;
+    }
+
+    .iphone-tabbar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 9px 10px 12px;
+      border-top: 1px solid rgba(20, 20, 17, 0.1);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .iphone-screen.dark-ui .iphone-tabbar {
+      border-top-color: rgba(255, 255, 255, 0.12);
+    }
+    .iphone-tabbar button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      opacity: 0.45;
+      padding: 4px 0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .iphone-tabbar button.active {
+      opacity: 1;
+      color: var(--red);
+    }
+
+    /* ================= INTERACTIVE PASSPORT STAMP DESK ================= */
+    .stamp-desk-section {
+      padding: 64px 0;
+    }
+    .stamp-desk {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .ephemera-panel {
+      border: 1.5px solid var(--ink);
+      border-radius: 24px;
+      background: var(--paper-hi);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+    }
+    .ephemera-panel img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(20, 20, 17, 0.1);
+    }
+    .stamp-canvas-card {
+      border: 1.5px solid var(--ink);
+      border-radius: 24px;
+      background: #fbf8ef;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(20, 20, 17, 0.08);
+    }
+    .stamp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1.5px dashed rgba(20, 20, 17, 0.25);
+      background: var(--paper);
+    }
+    .stamp-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stamp-choice {
+      border: 1.5px solid rgba(20, 20, 17, 0.25);
+      background: var(--paper-hi);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 160ms var(--ease-spring);
+    }
+    .stamp-choice.active {
+      background: var(--ink);
+      color: var(--paper-hi);
+      border-color: var(--ink);
+      transform: scale(1.04);
+    }
+    .passport-sheet {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      padding: 20px;
+      cursor: crosshair;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 18% 24%, rgba(27, 77, 255, 0.045) 0, transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(230, 59, 46, 0.05) 0, transparent 45%),
+        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(20, 20, 17, 0.05) 31px, rgba(20, 20, 17, 0.05) 32px);
+      user-select: none;
+    }
+    .passport-watermark {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      text-align: center;
+      color: rgba(20, 20, 17, 0.14);
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+    .stamped-mark {
+      position: absolute;
+      pointer-events: none;
+      transform-origin: center;
+      animation: stamp-slam 280ms var(--ease-spring) both;
+      mix-blend-mode: multiply;
+    }
+    @keyframes stamp-slam {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(1.8) rotate(var(--rot)); }
+      70% { opacity: 0.94; transform: translate(-50%, -50%) scale(0.95) rotate(var(--rot)); }
+      100% { opacity: 0.88; transform: translate(-50%, -50%) scale(1) rotate(var(--rot)); }
+    }
+    .stamp-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(20, 20, 17, 0.12);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .stamp-clear-btn {
+      border: 1px solid rgba(20, 20, 17, 0.3);
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .stamp-clear-btn:hover { background: var(--ink); color: #fff; }
+
+    /* ================= DARK TERMINAL ARCADE SECTION ================= */
+    .arcade-band {
+      margin: 40px 0 64px;
+      background: var(--night);
+      color: var(--night-ink);
+      padding: 84px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .arcade-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(28px, 4.5vw, 56px);
+      align-items: center;
+    }
+    .arcade-art-stage {
+      position: relative;
+      perspective: 900px;
+    }
+    .arcade-art-card {
+      transition: transform 240ms var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .arcade-art-card img {
+      width: 100%;
+      border-radius: 20px;
+    }
+    .arcade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .arcade-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--night-card);
+      border: 1px solid rgba(244, 240, 228, 0.15);
+      transition: border-color 180ms, transform 220ms var(--ease-spring);
+    }
+    .arcade-row:hover {
+      border-color: var(--ochre);
+      transform: translateX(6px);
+    }
+    .arcade-row h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 0 0 4px;
+      color: var(--night-ink);
+    }
+    .arcade-row p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--night-soft);
+    }
+    .arcade-play-pill {
+      flex: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--ochre);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 160ms, color 160ms;
+    }
+    .arcade-row:hover .arcade-play-pill {
+      background: var(--red);
+      color: #fff;
+    }
+    .arcade-tag-pill {
+      flex: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 240, 228, 0.25);
+      color: var(--night-soft);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ================= PERFORATED BOARDING PASS DOWNLOAD & CHANGELOG ================= */
+    .boarding-pass {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      background: var(--paper-hi);
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(20, 20, 17, 0.1);
+    }
+    .pass-main {
+      padding: clamp(24px, 3.5vw, 40px);
+      border-right: 2px dashed rgba(20, 20, 17, 0.28);
+      position: relative;
+    }
+    .pass-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid rgba(20, 20, 17, 0.12);
+      margin-bottom: 22px;
+    }
+    .pass-version-big {
+      font-family: var(--font-mono);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .pass-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .release-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .release-item {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.12);
+    }
+    .release-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .release-item h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .release-item ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+    .release-item li { margin-bottom: 3px; }
+
+    .pass-stub {
+      padding: clamp(24px, 3vw, 36px);
+      background: var(--ochre);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .stub-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .stub-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 6px 0 10px;
+    }
+    .stub-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .stub-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+      transition: transform 180ms var(--ease-spring), background 160ms;
+    }
+    .stub-btn:hover { background: var(--red); transform: translateY(-2px); }
+    .stub-btn.alt {
+      background: var(--paper-hi);
+      color: var(--ink);
+    }
+    .stub-btn.alt:hover { background: #fff; }
+    .barcode-svg {
+      width: 100%;
+      height: 44px;
+      opacity: 0.85;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      padding: 46px 0 56px;
+      border-top: 1.5px solid rgba(20, 20, 17, 0.16);
+      margin-top: 32px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer-sig {
+      font-family: var(--font-hand);
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      transform: rotate(-2deg);
+      display: inline-block;
+    }
+    .footer-note {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      max-width: 48ch;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .footer-links a {
       text-decoration: underline;
-      text-underline-offset: 3px;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(20, 20, 17, 0.35);
+    }
+    .footer-links a:hover {
+      color: var(--red);
+      text-decoration-color: var(--red);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: var(--paper-hi);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 120;
+      transition: opacity 200ms, transform 240ms var(--ease-spring);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .worlds-grid,
+      .stamp-desk,
+      .arcade-grid,
+      .boarding-pass {
+        grid-template-columns: 1fr;
+      }
+      .pass-main {
+        border-right: 0;
+        border-bottom: 2px dashed rgba(20, 20, 17, 0.28);
+      }
+      .nav-links { display: none; }
+      .hero-stage { min-height: 360px; }
+      .globe-floating {
+        width: 164px;
+        right: 0;
+        bottom: -8px;
+      }
+      .globe-canvas { width: 138px; height: 138px; }
+      .hero-seal-badge { width: 82px; height: 82px; left: 4px; top: 4px; }
+      .hero-sticker-tag { right: 4px; top: 10px; font-size: 11px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 28px); }
+      .topbar { padding: 7px 8px 7px 12px; }
+      .brand-build { display: none; }
+      .hero { padding: 20px 0 42px; }
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-secondary { justify-content: center; width: 100%; }
+      .world-tab { padding: 14px 14px; }
+      .world-tab-tag { display: none; }
+      .iphone { height: 560px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">XIAOHEILYU · TRAVEL JOURNAL</div>
-    <h1>小黑旅</h1>
-    <p class="lead">面向自由行与结伴出游的纸感旅行路书、离线到站指引与同行共同账本应用。</p>
-
-    <section class="card">
-      <h2>逐站路书与离线认路</h2>
-      <p>把每日行程拆解为清晰的出发时刻、乘车换乘、认路实景与到站核验，弱网或离线环境下依然可随时查阅。</p>
-    </section>
-
-    <section class="card">
-      <h2>同行避难所与共同记账</h2>
-      <p>支持旅伴同步行程进度、打卡印章、应急联系卡、当地必买清单，以及多币种旅行支出分摊记录。</p>
-    </section>
-
-    <section class="card">
-      <h2>账号与隐私透明</h2>
-      <p>小黑旅支持手机号验证码及 Google 账号快捷登录（仅读取基础公开资料与邮箱用于识别旅伴身份），绝不向第三方出售用户数据。</p>
-    </section>
-
-    <footer>
-      <div>联系邮箱：<a href="mailto:1063705436ygq@gmail.com">1063705436ygq@gmail.com</a></div>
-      <div>
-        <a href="https://ygq7913.github.io/privacy.html">隐私权政策（Privacy Policy）</a>
-        &nbsp;·&nbsp;
-        <a href="https://ygq7913.github.io/terms.html">服务条款（Terms of Service）</a>
+  <!-- Sticky Tactile Nav -->
+  <div class="topbar-shell">
+    <nav class="topbar" aria-label="主导航">
+      <a class="brand-pill" href="#">
+        <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
+        <span class="brand-name">小黑旅</span>
+        <span class="brand-build" id="navBuildTag">v1.20.232</span>
+      </a>
+      <div class="nav-links">
+        <a href="#worlds">五座世界</a>
+        <a href="#stamp-desk">通关盖章桌</a>
+        <a href="#arcade">候机游戏工坊</a>
+        <a href="#download">登机口 & 日志</a>
       </div>
-    </footer>
-  </main>
+      <a class="nav-cta" href="#download">
+        <span>下载 iOS 版</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div class="hero-lockup">
+          <h1 class="hero-wordmark" aria-label="小黑旅">
+            <svg viewBox="0 0 288 100" aria-hidden="true">
+              <path d="M35 0h19v82c0 11-7 18-19 18h-9l-7-16h12c3 0 4-1 4-4zM6 25h19l-4 44c-1 10-5 18-12 25L0 75c2-6 3-13 3-19zM64 25h19l3 31c0 6 1 13 4 19L80 94c-7-7-11-15-12-25z"/>
+              <path fill-rule="evenodd" d="M104 3h68c6 0 9 3 9 9v40h-82V8c0-3 2-5 5-5zm10 13v7h18v-7zm0 17v7h18v-7zm34-17v7h18v-7zm0 17v7h18v-7z"/>
+              <path d="M132 46h16v25h-16zM104 55h72v11h-72zM96 69h88v12H96zM103 85h16l-5 15H97zM126 85h14l2 15h-16zM146 85h14l4 15h-16zM166 85h15l7 15h-17z"/>
+              <path d="M204 0h16l5 10h-17zM196 13h40v15h-40zM203 25h16l-2 29c-1 18-6 34-14 46l-10-15c6-11 9-23 9-36zM213 36h21v44c0 13-5 20-17 20l-4-15c5 0 7-2 7-7V51h-7z"/>
+              <path d="M246 0h17l-4 11h27v15h-33l-6 10-12-8c5-8 9-18 11-28zM240 43l35-14 9 12-28 12v28l12-5 4 13-24 10c-5 2-8-1-8-6zM256 48l14-5c2 18 8 31 18 42l-9 15c-14-13-21-31-23-52zM276 52l8 11-14 12-7-10z"/>
+            </svg>
+          </h1>
+          <div class="hero-motto-row">
+            <p class="hero-signature">勇气很大，世界很小。
+              <svg viewBox="0 0 116 13" aria-hidden="true">
+                <path pathLength="1" d="M1 10 C28 5 64 2 113 4"/>
+              </svg>
+            </p>
+            <span class="hero-en" lang="en">Brave New World</span>
+          </div>
+        </div>
+
+        <h2 class="hero-headline">
+          把整趟野游、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
+        </h2>
+        <p class="hero-copy">
+          别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好逐站认路牌、实时共写的多币种账本、丝滑实况动态，还有等车时随手开一局的火柴人羽毛球。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#download">
+            <span>领取登机牌 · 下载 iOS 版</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn-secondary" href="https://ygq7913.github.io/games/" target="_blank" rel="noopener">
+            <span>网页直接试玩小游戏</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Live Destination Switcher Linked to the 3D Globe -->
+        <div class="hero-flight-strip">
+          <div class="flight-strip-top">
+            <div class="flight-route-display">
+              <span class="flight-code" id="flightCode">ICN</span>
+              <span class="flight-meta" id="flightCoord">37.57°N · 126.98°E · 首尔圣水洞</span>
+            </div>
+            <span class="flight-meta" id="flightGate">GATE B12</span>
+          </div>
+          <div class="city-pills" role="tablist" aria-label="切换地球目的地">
+            <button class="city-pill active" data-city="seoul" type="button">首尔</button>
+            <button class="city-pill" data-city="tokyo" type="button">东京</button>
+            <button class="city-pill" data-city="osaka" type="button">大阪</button>
+            <button class="city-pill" data-city="jeju" type="button">济州</button>
+            <button class="city-pill" data-city="hk" type="button">香港</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Right: Risograph Donkey + Draggable 3D Globe + Real Stamp -->
+      <div class="hero-stage">
+        <div class="hero-art-wrap">
+          <div class="hero-seal-badge" id="heroSealBounce" title="点一下试试盖章手感">
+            <div class="seal-mask" aria-hidden="true"></div>
+          </div>
+          <div class="hero-sticker-tag">iOS 原生 120Hz · 全离线可用</div>
+          <img class="hero-art" src="./assets/hero-donkey.webp" alt="戴墨镜的小黑驴从贴满贴纸的复古行李箱里探头，装着地球仪、登机牌、拉面与羽毛球拍">
+          <div class="globe-floating">
+            <canvas class="globe-canvas" id="heroGlobe" width="372" height="372" aria-label="可拖拽旋转的三维地球仪"></canvas>
+            <div class="globe-caption">
+              <span>拖我转地球</span>
+              <span class="live-dot" id="globeCityLabel">SEOUL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TILTED MARQUEE -->
+  <div class="marquee-viewport" aria-hidden="true">
+  <div class="marquee-band">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span>离线无网照样认路</span><i class="marquee-diamond"></i>
+        <span>手刻红章一键打卡</span><i class="marquee-diamond gold"></i>
+        <span>旅伴多币种实时 AA</span><i class="marquee-diamond blue"></i>
+        <span>实况照片丝滑手势缩放</span><i class="marquee-diamond"></i>
+        <span>伊甸园 AI 流式排行程</span><i class="marquee-diamond gold"></i>
+        <span>树洞开黑 1v1 火柴人羽毛球</span><i class="marquee-diamond blue"></i>
+        <span>全 App 左边缘侧滑返回</span><i class="marquee-diamond"></i>
+      </div>
+      <div class="marquee-item">
+        <span>离线无网照样认路</span><i class="marquee-diamond"></i>
+        <span>手刻红章一键打卡</span><i class="marquee-diamond gold"></i>
+        <span>旅伴多币种实时 AA</span><i class="marquee-diamond blue"></i>
+        <span>实况照片丝滑手势缩放</span><i class="marquee-diamond"></i>
+        <span>伊甸园 AI 流式排行程</span><i class="marquee-diamond gold"></i>
+        <span>树洞开黑 1v1 火柴人羽毛球</span><i class="marquee-diamond blue"></i>
+        <span>全 App 左边缘侧滑返回</span><i class="marquee-diamond"></i>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- 5 WORLDS INTERACTIVE SHOWCASE -->
+  <section class="sec" id="worlds">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">五座世界，一滑切换。<br>右侧手机屏可以直接点着玩。</h2>
+        <p class="sec-desc">不是那种只会堆列表的说明书 App。从旋转地球飞进路书，到和旅伴算烤肉 AA、在候机厅甩一局羽毛球，每一页都为真实旅途而生。</p>
+      </div>
+
+      <div class="worlds-grid">
+        <div class="world-tabs" role="tablist" aria-label="小黑旅五大板块">
+          <button class="world-tab active" data-world="utopia" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">乌托邦 · 离线认路路书</h3>
+              <p class="world-tab-sub">地球飞入逐站卡片，地铁口没信号也能掏出原文站名牌，到点咔嚓盖红章。</p>
+            </div>
+            <span class="world-tab-tag">现场核对</span>
+          </button>
+
+          <button class="world-tab" data-world="shelter" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16H3Z"/><path d="M12 14v6"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">避难所 · 旅伴共同账本</h3>
+              <p class="world-tab-sub">谁垫了烤肉、谁付了交通卡，韩元日元港币自动折算，应急卡和必买清单全离线。</p>
+            </div>
+            <span class="world-tab-tag">AA 不扯皮</span>
+          </button>
+
+          <button class="world-tab" data-world="eden" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">伊甸园 · 流式 AI 路书师</h3>
+              <p class="world-tab-sub">说一句「想去首尔吃两天烤肉逛圣水洞」，字字流式吐出完整时刻表与实景图。</p>
+            </div>
+            <span class="world-tab-tag">实时流式</span>
+          </button>
+
+          <button class="world-tab" data-world="world" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">世界 · 旅伴实况手帐墙</h3>
+              <p class="world-tab-sub">原比例 Live Photo 与视频，轻触弹出、跟手缩放、划走不卡顿，只给同路人看。</p>
+            </div>
+            <span class="world-tab-tag">实况动图</span>
+          </button>
+
+          <button class="world-tab" data-world="treehole" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">树洞 · 悄悄话与开黑房间</h3>
+              <p class="world-tab-sub">自定义旅伴群头像、私信秒发战书，内置 6 款多人棋牌 + 免重装热更游戏工坊。</p>
+            </div>
+            <span class="world-tab-tag">随时开一局</span>
+          </button>
+        </div>
+
+        <!-- Interactive iPhone Preview -->
+        <div class="phone-stage-wrap">
+          <div class="phone-halo" id="phoneHalo"></div>
+          <div class="iphone">
+            <div class="iphone-screen" id="iphoneScreen">
+              <div class="dynamic-island" aria-hidden="true"></div>
+              <div class="screen-body">
+                <!-- PANE 1: UTOPIA -->
+                <div class="screen-pane active" data-pane="utopia">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft);font-weight:700;">
+                    <span>首尔 · 第 3 / 18 站</span>
+                    <span style="font-family:var(--font-mono)">14:20 — 16:00</span>
+                  </div>
+                  <div class="mini-signboard">
+                    <div style="font-size:11px;font-weight:800;color:var(--red);">现场认路牌 · 离线已缓存</div>
+                    <div class="local-name">성수동 연무장길 45</div>
+                    <div class="zh-name">圣水洞演武场街 · 2 号线圣水站 3 号口直行 220m</div>
+                    <div class="mini-stamp-layer" id="miniStampLayer">
+                      <div class="seal-mask"></div>
+                    </div>
+                  </div>
+                  <div style="padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(20,20,17,0.12);font-size:12.5px;color:var(--ink-soft);line-height:1.6;">
+                    <strong style="color:var(--ink);display:block;margin-bottom:4px;">到站提示</strong>
+                    看到红砖墙咖啡馆拐角就是入口，先领排队号再去隔壁买盐面包，15:30 后夕阳斜照最好拍。
+                  </div>
+                  <button class="phone-btn" id="miniStampBtn" type="button">按一下：盖「已打卡」手刻章</button>
+                  <div style="font-size:11.5px;color:var(--ink-soft);text-align:center;" id="miniStampHint">无信号也能盖章，联网自动同步给旅伴</div>
+                </div>
+
+                <!-- PANE 2: SHELTER -->
+                <div class="screen-pane" data-pane="shelter">
+                  <div class="split-card">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);font-weight:700;">
+                      <span>避难所共同账本</span>
+                      <span id="splitPeopleLabel">3 人均摊</span>
+                    </div>
+                    <div class="split-total" id="splitTotal">¥ 248.0</div>
+                    <div style="font-size:12px;color:var(--ink-soft);" id="splitSummary">总支出折合 ¥ 744.0 · 实时汇率</div>
+                    <div class="split-chips">
+                      <button class="split-chip" data-add-item="韩牛烤肉" data-add-cny="420" type="button">+ 烤肉 ¥420</button>
+                      <button class="split-chip" data-add-item="夜宵炸鸡" data-add-cny="156" type="button">+ 炸鸡 ¥156</button>
+                      <button class="split-chip" data-add-item="机场快线" data-add-cny="168" type="button">+ 快线 ¥168</button>
+                    </div>
+                  </div>
+                  <div class="split-chips" style="margin-top:0;">
+                    <button class="split-chip" data-people="2" type="button">2 人同游</button>
+                    <button class="split-chip active" data-people="3" type="button">3 人同游</button>
+                    <button class="split-chip" data-people="4" type="button">4 人同游</button>
+                  </div>
+                  <div class="split-list" id="splitList">
+                    <div class="split-row"><span>圣水洞烤肉</span><span style="font-family:var(--font-mono)">¥420</span></div>
+                    <div class="split-row"><span>盐面包 + 冰美式</span><span style="font-family:var(--font-mono)">¥156</span></div>
+                    <div class="split-row"><span>AREX 机场快线</span><span style="font-family:var(--font-mono)">¥168</span></div>
+                  </div>
+                </div>
+
+                <!-- PANE 3: EDEN -->
+                <div class="screen-pane" data-pane="eden">
+                  <div style="font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
+                    <span>伊甸园 · 正在为你写路书</span>
+                    <span style="color:var(--red);font-family:var(--font-mono)">SSE LIVE</span>
+                  </div>
+                  <div class="eden-stream-box" id="edenStreamBox"></div>
+                  <button class="phone-btn" id="edenReplayBtn" type="button">再流式生成一遍 ↻</button>
+                </div>
+
+                <!-- PANE 4: WORLD -->
+                <div class="screen-pane" data-pane="world">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-soft);">
+                    <span>世界 · 旅伴动态</span>
+                    <span>点卡片翻下一张</span>
+                  </div>
+                  <div class="photo-deck" id="photoDeck" title="点击切换下一张动态">
+                    <div class="photo-card" data-idx="0">
+                      <img src="./assets/ephemera-spread.webp" alt="手帐实拍封面">
+                      <div class="photo-card-meta">
+                        <span>汉江边吹风吃拉面</span>
+                        <span class="live-badge">LIVE 实况</span>
+                      </div>
+                    </div>
+                    <div class="photo-card" data-idx="1">
+                      <img src="./assets/hero-donkey.webp" alt="小黑驴出发快照">
+                      <div class="photo-card-meta">
+                        <span>行李塞满准备起飞</span>
+                        <span class="live-badge">原比例无裁切</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="phone-btn ghost" id="flipPhotoBtn" type="button">翻看下一张旅伴实况 →</button>
+                </div>
+
+                <!-- PANE 5: TREEHOLE -->
+                <div class="screen-pane" data-pane="treehole">
+                  <div style="font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
+                    <span>首尔暴走小分队 (3)</span>
+                    <span style="font-size:11px;color:var(--ochre);">在线</span>
+                  </div>
+                  <div class="chat-bubbles">
+                    <div class="bubble other">航班延误 40 分钟，救命好无聊！！</div>
+                    <div class="bubble me">别慌，来一局火柴人羽毛球，输的请落地第一杯冰美式</div>
+                    <div class="invite-card-mini">
+                      <div style="font-size:11px;color:var(--ochre);font-weight:700;margin-bottom:4px;">游戏工坊 · 实时 1v1 房间 #4821</div>
+                      <div style="font-family:var(--font-serif);font-size:17px;font-weight:900;margin-bottom:6px;">火柴人羽毛球</div>
+                      <div style="font-size:12px;color:var(--night-soft);margin-bottom:10px;">万向摇杆 + 高远吊球 + 跳起扣杀</div>
+                      <a href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener" style="display:block;text-align:center;padding:9px;border-radius:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;">立刻应战（网页也能玩）↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="iphone-tabbar">
+                <button data-world-jump="world" type="button">世界</button>
+                <button class="active" data-world-jump="utopia" type="button">乌托邦</button>
+                <button data-world-jump="eden" type="button">伊甸园</button>
+                <button data-world-jump="shelter" type="button">避难所</button>
+                <button data-world-jump="treehole" type="button">树洞</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PASSPORT STAMP DESK -->
+  <section class="stamp-desk-section" id="stamp-desk">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">手痒了？<br>直接在官网盖满一整页通关章。</h2>
+        <p class="sec-desc">小黑旅最上头的仪式感就是每到一站亲手盖下一枚印泥章。挑一枚喜欢的刻章，在右边护照纸上随便点，听凭手气歪斜落墨。</p>
+      </div>
+
+      <div class="stamp-desk">
+        <div class="ephemera-panel">
+          <img src="./assets/ephemera-spread.webp" alt="手绘旅行地图、车票、罗盘与实拍宝丽来平铺插画">
+          <div>
+            <h3 style="font-family:var(--font-serif);font-size:22px;margin:0 0 6px;">真纸感，不假精致</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-soft);">App 里的「已打卡」印章全部源自 600dpi 真实刻章扫描，浅色深墨、暗夜粉白，拒绝干瘪的矢量圆圈贴图。</p>
+          </div>
+        </div>
+
+        <div class="stamp-canvas-card">
+          <div class="stamp-toolbar">
+            <div class="stamp-choices" id="stampChoices">
+              <button class="stamp-choice active" data-stamp="donkey" type="button">小黑旅特批</button>
+              <button class="stamp-choice" data-stamp="seoul" type="button">首尔·圣水</button>
+              <button class="stamp-choice" data-stamp="tokyo" type="button">东京·夜行</button>
+              <button class="stamp-choice" data-stamp="jeju" type="button">济州·追风</button>
+              <button class="stamp-choice" data-stamp="settled" type="button">AA 已结清</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--red);">点纸面盖章 ↓</span>
+          </div>
+
+          <div class="passport-sheet" id="passportSheet" role="region" aria-label="互动通关盖章纸">
+            <div class="passport-watermark">点任意位置<br>落墨盖章</div>
+          </div>
+
+          <div class="stamp-footer">
+            <span id="stampCountText">当前已盖 <strong style="color:var(--ink)">2</strong> 枚通关章</span>
+            <button class="stamp-clear-btn" id="clearStampsBtn" type="button">换一张新护照页</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIDNIGHT TERMINAL ARCADE -->
+  <section class="arcade-band" id="arcade">
+    <div class="wrap arcade-grid">
+      <div>
+        <h2 class="sec-title" style="color:var(--night-ink);">
+          候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--ochre);">开一局黑。</span>
+        </h2>
+        <p class="sec-desc" style="color:var(--night-soft);margin-top:14px;">
+          小黑旅树洞内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点右边按钮在浏览器里就能直接开打。
+        </p>
+
+        <div class="arcade-list">
+          <a class="arcade-row" href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener">
+            <div>
+              <h3>火柴人羽毛球 · 1v1 实时联机</h3>
+              <p>经典 4399 手感复刻：万向摇杆、背后挑高远球、网前搓吊与凌空暴扣。</p>
+            </div>
+            <span class="arcade-play-pill">网页试玩 ↗</span>
+          </a>
+
+          <a class="arcade-row" href="https://ygq7913.github.io/games/sky-sketch.html" target="_blank" rel="noopener">
+            <div>
+              <h3>云端手帐 · 陀螺仪弹跳冲榜</h3>
+              <p>手绘水彩小黑驴一路踩云、蹭弹簧向上狂飙，手机端直接倾斜机身控制。</p>
+            </div>
+            <span class="arcade-play-pill">网页试玩 ↗</span>
+          </a>
+
+          <div class="arcade-row">
+            <div>
+              <h3>旅伴多人桌游厅 · 6 款原生棋牌</h3>
+              <p>五子棋、跳棋、国际象棋、飞行棋、四子棋、扫雷接力，群聊一键拉队。</p>
+            </div>
+            <span class="arcade-tag-pill">iOS App 内置</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arcade-art-stage" id="arcadeTiltStage">
+        <div class="arcade-art-card" id="arcadeTiltCard">
+          <img src="./assets/arcade-night.webp" alt="黑底丝网印插画：跃起扣杀的火柴人羽毛球、云端跳跃小黑驴与围棋骰子">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOARDING PASS DOWNLOAD & LIVE CHANGELOG -->
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">登机口已开放。<br>每次更新，云端实时同步。</h2>
+        <p class="sec-desc">App 内自带「关于与更新」一键查新，这里也会直接同步香港服务器上的最新发版记录与 IPA 下载入口。</p>
+      </div>
+
+      <div class="boarding-pass">
+        <div class="pass-main">
+          <div class="pass-header">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;">当前线上最新发行</div>
+              <div class="pass-version-big" id="latestVersionText">v1.20.232 · #462</div>
+            </div>
+            <span class="pass-live-badge" id="changelogSourceBadge">已同步云端日志</span>
+          </div>
+
+          <div class="release-timeline" id="releaseTimeline">
+            <!-- Populated by live /api/app/changelog with instant fallback -->
+          </div>
+        </div>
+
+        <div class="pass-stub">
+          <div>
+            <div class="stub-code">BOARDING PASS · DONKEY IOS</div>
+            <h3 class="stub-title">拿走最新版<br>直接装上手机</h3>
+            <p style="margin:0;font-size:14px;color:rgba(20,20,17,0.82);">
+              支持手机号验证码与 Google 账号快捷登录，支持简中 / 繁中 / 英 / 韩 / 日五国语言。
+            </p>
+          </div>
+
+          <div class="stub-actions">
+            <a class="stub-btn" id="ipaDownloadBtn" href="https://47.86.19.25/download/latest.ipa">下载最新 IPA 安装包 ↓</a>
+            <button class="stub-btn alt" id="copyIpaBtn" type="button">复制 IPA 下载链接</button>
+            <a class="stub-btn alt" href="https://github.com/YGQ7913/xiaoheilyu" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+          </div>
+
+          <div>
+            <svg class="barcode-svg" viewBox="0 0 260 44" aria-hidden="true">
+              <g fill="#141411">
+                <rect x="0" y="0" width="5" height="44"/><rect x="8" y="0" width="2" height="44"/><rect x="13" y="0" width="6" height="44"/>
+                <rect x="23" y="0" width="2" height="44"/><rect x="28" y="0" width="4" height="44"/><rect x="36" y="0" width="7" height="44"/>
+                <rect x="46" y="0" width="2" height="44"/><rect x="52" y="0" width="5" height="44"/><rect x="61" y="0" width="3" height="44"/>
+                <rect x="68" y="0" width="2" height="44"/><rect x="74" y="0" width="8" height="44"/><rect x="86" y="0" width="2" height="44"/>
+                <rect x="92" y="0" width="4" height="44"/><rect x="100" y="0" width="6" height="44"/><rect x="110" y="0" width="2" height="44"/>
+                <rect x="116" y="0" width="3" height="44"/><rect x="123" y="0" width="7" height="44"/><rect x="134" y="0" width="2" height="44"/>
+                <rect x="140" y="0" width="5" height="44"/><rect x="149" y="0" width="2" height="44"/><rect x="155" y="0" width="6" height="44"/>
+                <rect x="165" y="0" width="4" height="44"/><rect x="173" y="0" width="2" height="44"/><rect x="179" y="0" width="7" height="44"/>
+                <rect x="190" y="0" width="3" height="44"/><rect x="197" y="0" width="5" height="44"/><rect x="206" y="0" width="2" height="44"/>
+                <rect x="212" y="0" width="6" height="44"/><rect x="222" y="0" width="3" height="44"/><rect x="229" y="0" width="2" height="44"/>
+                <rect x="235" y="0" width="8" height="44"/><rect x="247" y="0" width="3" height="44"/><rect x="254" y="0" width="6" height="44"/>
+              </g>
+            </svg>
+            <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-top:4px;">
+              <span>DONKEY-462</span>
+              <span>BRAVE NEW WORLD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (Keeps full Google OAuth compliance links) -->
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <div class="footer-sig" lang="en">Yu presents</div>
+        <p class="footer-note">
+          小黑旅（Xiaoheilyu / Donkey）仅读取必要基础资料用于旅伴身份识别与行程同步，绝不向第三方出售用户数据。
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://ygq7913.github.io/games/" target="_blank" rel="noopener">游戏工坊网页版</a>
+        <a href="https://ygq7913.github.io/privacy.html">隐私权政策（Privacy Policy）</a>
+        <a href="https://ygq7913.github.io/terms.html">服务条款（Terms of Service）</a>
+        <a href="mailto:1063705436ygq@gmail.com">1063705436ygq@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    /* ================= 1. INTERACTIVE 3D ORTHOGRAPHIC GLOBE ================= */
+    const CITIES = {
+      seoul: { code: 'ICN', label: 'SEOUL', coord: '37.57°N · 126.98°E · 首尔圣水洞', gate: 'GATE B12', lat: 37.57, lon: 126.98 },
+      tokyo: { code: 'HND', label: 'TOKYO', coord: '35.68°N · 139.65°E · 东京涩谷夜行', gate: 'GATE A07', lat: 35.68, lon: 139.65 },
+      osaka: { code: 'KIX', label: 'OSAKA', coord: '34.69°N · 135.50°E · 大阪道顿堀', gate: 'GATE C19', lat: 34.69, lon: 135.50 },
+      jeju:  { code: 'CJU', label: 'JEJU',  coord: '33.49°N · 126.53°E · 济州咸德海风', gate: 'GATE D04', lat: 33.49, lon: 126.53 },
+      hk:    { code: 'HKG', label: 'HONG KONG', coord: '22.32°N · 114.17°E · 维港日落码头', gate: 'GATE E21', lat: 22.32, lon: 114.17 },
+    };
+
+    const globeCanvas = document.getElementById('heroGlobe');
+    const gctx = globeCanvas.getContext('2d');
+    let rotLon = 127;
+    let rotLat = 26;
+    let targetLon = 127;
+    let targetLat = 26;
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+    let activeCityKey = 'seoul';
+
+    // Generate dense Fibonacci dotted globe surface for crisp dark-cartography look
+    const globeDots = [];
+    const N_DOTS = 540;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N_DOTS; i++) {
+      const y = 1 - (i / (N_DOTS - 1)) * 2;
+      const theta = golden * i;
+      const lat = Math.asin(y) * 180 / Math.PI;
+      const lon = ((theta * 180 / Math.PI) % 360 + 540) % 360 - 180;
+      const land =
+        (lat > 8 && lat < 58 && lon > 72 && lon < 145) ||
+        (lat > -38 && lat < -10 && lon > 112 && lon < 155) ||
+        (lat > 36 && lat < 66 && lon > -10 && lon < 55) ||
+        (lat > 14 && lat < 58 && lon > -125 && lon < -65) ||
+        (lat > -35 && lat < 30 && lon > -16 && lon < 48);
+      globeDots.push({ lat, lon, land });
+    }
+
+    function project3D(latDeg, lonDeg, radius, cx, cy) {
+      const lat = latDeg * Math.PI / 180;
+      const lon = (lonDeg - rotLon) * Math.PI / 180;
+      const tilt = rotLat * Math.PI / 180;
+      const x0 = Math.cos(lat) * Math.sin(lon);
+      const y0 = -Math.sin(lat);
+      const z0 = Math.cos(lat) * Math.cos(lon);
+      // Tilt viewer toward northern hemisphere (positive rotLat brings north latitude down toward center!)
+      const y1 = y0 * Math.cos(tilt) + z0 * Math.sin(tilt);
+      const z1 = -y0 * Math.sin(tilt) + z0 * Math.cos(tilt);
+      return { x: cx + x0 * radius, y: cy + y1 * radius, z: z1 };
+    }
+
+    function drawGlobe() {
+      const w = globeCanvas.width, h = globeCanvas.height;
+      const cx = w / 2, cy = h / 2, R = w * 0.43;
+      gctx.clearRect(0, 0, w, h);
+
+      if (!dragging) {
+        rotLon += (targetLon - rotLon) * 0.08 + 0.14;
+        targetLon += 0.14;
+        rotLat += (targetLat - rotLat) * 0.08;
+      }
+
+      // Deep night-atlas sphere with subtle specular depth
+      gctx.save();
+      const grad = gctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
+      grad.addColorStop(0, '#272a36');
+      grad.addColorStop(1, '#121318');
+      gctx.beginPath();
+      gctx.arc(cx, cy, R, 0, Math.PI * 2);
+      gctx.fillStyle = grad;
+      gctx.fill();
+      gctx.lineWidth = 2.6;
+      gctx.strokeStyle = 'rgba(244, 240, 228, 0.32)';
+      gctx.stroke();
+
+      // Latitude & longitude graticules
+      gctx.strokeStyle = 'rgba(244, 240, 228, 0.11)';
+      gctx.lineWidth = 1.2;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        gctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = project3D(lat, lon, R, cx, cy);
+          if (p.z > 0) {
+            if (!started) { gctx.moveTo(p.x, p.y); started = true; }
+            else gctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        gctx.stroke();
+      }
+      for (let lon = -150; lon <= 180; lon += 30) {
+        gctx.beginPath();
+        let started = false;
+        for (let lat = -84; lat <= 84; lat += 6) {
+          const p = project3D(lat, lon, R, cx, cy);
+          if (p.z > 0) {
+            if (!started) { gctx.moveTo(p.x, p.y); started = true; }
+            else gctx.lineTo(p.x, p.y);
+          } else started = false;
+        }
+        gctx.stroke();
+      }
+
+      // Halftone land & ocean dots
+      for (const d of globeDots) {
+        const p = project3D(d.lat, d.lon, R, cx, cy);
+        if (p.z > -0.02) {
+          const alpha = Math.max(0.15, p.z);
+          gctx.beginPath();
+          gctx.arc(p.x, p.y, d.land ? 3.1 : 1.35, 0, Math.PI * 2);
+          gctx.fillStyle = d.land
+            ? `rgba(244, 240, 228, ${(0.35 + alpha * 0.6).toFixed(2)})`
+            : `rgba(110, 148, 255, ${(0.12 + alpha * 0.22).toFixed(2)})`;
+          gctx.fill();
+        }
+      }
+
+      // Flight arc + flying comet between HK and active city
+      const cA = CITIES.hk;
+      const cB = CITIES[activeCityKey === 'hk' ? 'tokyo' : activeCityKey];
+      gctx.beginPath();
+      let arcStarted = false;
+      for (let t = 0; t <= 1.001; t += 0.04) {
+        const lat = cA.lat + (cB.lat - cA.lat) * t;
+        const lon = cA.lon + (cB.lon - cA.lon) * t;
+        const lift = Math.sin(t * Math.PI) * 26;
+        const p = project3D(lat, lon, R + lift, cx, cy);
+        if (p.z > 0) {
+          if (!arcStarted) { gctx.moveTo(p.x, p.y); arcStarted = true; }
+          else gctx.lineTo(p.x, p.y);
+        } else arcStarted = false;
+      }
+      gctx.strokeStyle = '#f2be38';
+      gctx.lineWidth = 3.2;
+      gctx.setLineDash([7, 5]);
+      gctx.stroke();
+      gctx.setLineDash([]);
+
+      // Animated plane comet along flight arc
+      const ct = (performance.now() * 0.00045) % 1;
+      const cometP = project3D(
+        cA.lat + (cB.lat - cA.lat) * ct,
+        cA.lon + (cB.lon - cA.lon) * ct,
+        R + Math.sin(ct * Math.PI) * 26,
+        cx, cy
+      );
+      if (cometP.z > 0) {
+        gctx.beginPath();
+        gctx.arc(cometP.x, cometP.y, 5, 0, Math.PI * 2);
+        gctx.fillStyle = '#fff';
+        gctx.fill();
+      }
+
+      // City Pins + Crisp Airport Codes
+      const pulse = (Math.sin(performance.now() * 0.006) + 1) * 0.5;
+      gctx.font = '700 18px "JetBrains Mono", monospace';
+      for (const [key, city] of Object.entries(CITIES)) {
+        const p = project3D(city.lat, city.lon, R, cx, cy);
+        if (p.z > 0.08) {
+          const isAct = key === activeCityKey;
+          if (isAct) {
+            gctx.beginPath();
+            gctx.arc(p.x, p.y, 12 + pulse * 10, 0, Math.PI * 2);
+            gctx.fillStyle = `rgba(230, 59, 46, ${(0.45 - pulse * 0.3).toFixed(2)})`;
+            gctx.fill();
+          }
+          gctx.beginPath();
+          gctx.arc(p.x, p.y, isAct ? 7.2 : 4.8, 0, Math.PI * 2);
+          gctx.fillStyle = isAct ? '#e63b2e' : '#5882ff';
+          gctx.fill();
+          gctx.lineWidth = 2.2;
+          gctx.strokeStyle = '#f4f0e4';
+          gctx.stroke();
+          if (isAct) {
+            gctx.fillStyle = '#f2be38';
+            gctx.fillText(city.code, p.x + 12, p.y + 6);
+          }
+        }
+      }
+      gctx.restore();
+      requestAnimationFrame(drawGlobe);
+    }
+    requestAnimationFrame(drawGlobe);
+
+    globeCanvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      globeCanvas.setPointerCapture(e.pointerId);
+    });
+    globeCanvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      rotLon -= (e.clientX - lastX) * 0.65;
+      rotLat = Math.max(-55, Math.min(55, rotLat + (e.clientY - lastY) * 0.45));
+      targetLon = rotLon;
+      targetLat = rotLat;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    globeCanvas.addEventListener('pointerup', () => { dragging = false; });
+    globeCanvas.addEventListener('pointercancel', () => { dragging = false; });
+
+    document.querySelectorAll('.city-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.city;
+        activeCityKey = key;
+        const c = CITIES[key];
+        targetLon = c.lon;
+        targetLat = Math.max(12, Math.min(42, c.lat * 0.72));
+        document.querySelectorAll('.city-pill').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('flightCode').textContent = c.code;
+        document.getElementById('flightCoord').textContent = c.coord;
+        document.getElementById('flightGate').textContent = c.gate;
+        document.getElementById('globeCityLabel').textContent = c.label;
+      });
+    });
+
+    document.getElementById('heroSealBounce').addEventListener('click', () => {
+      showToast('手刻红章已落墨！下面还有整张护照纸随便你盖 ↓');
+    });
+
+    /* ================= 2. 5 WORLDS INTERACTIVE PHONE STAGE ================= */
+    const worldTabs = document.querySelectorAll('.world-tab');
+    const screenPanes = document.querySelectorAll('.screen-pane');
+    const tabbarBtns = document.querySelectorAll('[data-world-jump]');
+    const iphoneScreen = document.getElementById('iphoneScreen');
+
+    let edenStreamTimer = null;
+    const EDEN_SAMPLE = `已为你排好 2 日「圣水洞暴走 + 汉江晚风」离线快闪路线：\n\nDay 1 · 红砖咖啡与烤肉\n10:30 圣水站 3 号口集合 → 先拿盐面包\n14:20 演武场街买手店逐家打卡\n19:00 碳烤韩牛（已自动写入避难所预算）\n\nDay 2 · 汉江拉面与落日\n16:30 汝矣岛汉江公园租野餐垫\n18:40 现场煮拉面，拍实况照片发到「世界」`;
+
+    function runEdenStream() {
+      const box = document.getElementById('edenStreamBox');
+      clearInterval(edenStreamTimer);
+      box.textContent = '';
+      let i = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'eden-cursor';
+      box.appendChild(cursor);
+      edenStreamTimer = setInterval(() => {
+        if (i >= EDEN_SAMPLE.length) {
+          clearInterval(edenStreamTimer);
+          return;
+        }
+        cursor.insertAdjacentText('beforebegin', EDEN_SAMPLE[i++]);
+        box.scrollTop = box.scrollHeight;
+      }, 24);
+    }
+
+    function switchWorld(key) {
+      worldTabs.forEach(t => t.classList.toggle('active', t.dataset.world === key));
+      screenPanes.forEach(p => p.classList.toggle('active', p.dataset.pane === key));
+      tabbarBtns.forEach(b => b.classList.toggle('active', b.dataset.worldJump === key));
+      iphoneScreen.classList.toggle('dark-ui', key === 'treehole');
+      if (key === 'eden') runEdenStream();
+    }
+
+    worldTabs.forEach(t => t.addEventListener('click', () => switchWorld(t.dataset.world)));
+    tabbarBtns.forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.worldJump)));
+    document.getElementById('edenReplayBtn').addEventListener('click', runEdenStream);
+
+    // Utopia Stamp Interaction inside phone
+    let miniStamped = false;
+    document.getElementById('miniStampBtn').addEventListener('click', () => {
+      miniStamped = !miniStamped;
+      document.getElementById('miniStampLayer').classList.toggle('stamped', miniStamped);
+      document.getElementById('miniStampBtn').textContent = miniStamped ? '已打卡！再点一下撤销印章' : '按一下：盖「已打卡」手刻章';
+      document.getElementById('miniStampHint').textContent = miniStamped ? '✓ 刚刚落墨，已记入本次路书进度' : '无信号也能盖章，联网自动同步给旅伴';
+    });
+
+    // Shelter Live Split Calculator inside phone
+    let splitItems = [
+      { name: '圣水洞烤肉', cny: 420 },
+      { name: '盐面包 + 冰美式', cny: 156 },
+      { name: 'AREX 机场快线', cny: 168 }
+    ];
+    let splitPeople = 3;
+
+    function renderSplit() {
+      const sum = splitItems.reduce((a, b) => a + b.cny, 0);
+      const each = sum / splitPeople;
+      document.getElementById('splitPeopleLabel').textContent = `${splitPeople} 人均摊`;
+      document.getElementById('splitTotal').textContent = `¥ ${each.toFixed(1)}`;
+      document.getElementById('splitSummary').textContent = `总支出折合 ¥ ${sum.toFixed(1)} · 共 ${splitItems.length} 笔`;
+      const list = document.getElementById('splitList');
+      list.innerHTML = splitItems.slice(-4).reverse().map(it =>
+        `<div class="split-row"><span>${it.name}</span><span style="font-family:var(--font-mono)">¥${it.cny}</span></div>`
+      ).join('');
+    }
+    document.querySelectorAll('[data-add-item]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        splitItems.push({ name: btn.dataset.addItem, cny: Number(btn.dataset.addCny) });
+        renderSplit();
+      });
+    });
+    document.querySelectorAll('[data-people]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        splitPeople = Number(btn.dataset.people);
+        document.querySelectorAll('[data-people]').forEach(b => b.classList.toggle('active', b === btn));
+        renderSplit();
+      });
+    });
+
+    // World Photo Stack Flip inside phone
+    let topPhoto = 0;
+    const photoCards = Array.from(document.querySelectorAll('#photoDeck .photo-card'));
+    function layoutPhotoDeck() {
+      photoCards.forEach((card, i) => {
+        const isFront = i === topPhoto;
+        card.style.zIndex = isFront ? 3 : 1;
+        card.style.transform = isFront ? 'rotate(-1.5deg) translateY(0)' : 'rotate(4deg) translate(8px, 10px) scale(0.95)';
+        card.style.opacity = isFront ? '1' : '0.72';
+      });
+    }
+    layoutPhotoDeck();
+    function flipPhoto() {
+      topPhoto = (topPhoto + 1) % photoCards.length;
+      layoutPhotoDeck();
+    }
+    document.getElementById('photoDeck').addEventListener('click', flipPhoto);
+    document.getElementById('flipPhotoBtn').addEventListener('click', flipPhoto);
+
+    /* ================= 3. INTERACTIVE PASSPORT STAMP DESK ================= */
+    const STAMP_DEFS = {
+      donkey: {
+        color: '#e63b2e',
+        svg: `<svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="50" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="14 3 40 3"/><circle cx="56" cy="56" r="41" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="56" y="46" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="20" fill="currentColor">小黑旅</text><text x="56" y="67" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="700" font-size="13" fill="currentColor">特批通行</text><text x="56" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" fill="currentColor">2026·APPROVED</text></svg>`
+      },
+      seoul: {
+        color: '#1b4dff',
+        svg: `<svg width="128" height="78" viewBox="0 0 128 78"><rect x="3" y="3" width="122" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="3.6"/><rect x="9" y="9" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="64" y="36" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="currentColor">首尔 · 圣水洞</text><text x="64" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="currentColor">ICN ENTRY · OK</text></svg>`
+      },
+      tokyo: {
+        color: '#141411',
+        svg: `<svg width="114" height="114" viewBox="0 0 114 114"><polygon points="57,4 106,30 106,84 57,110 8,84 8,30" fill="none" stroke="currentColor" stroke-width="3.6"/><polygon points="57,12 99,34 99,80 57,102 15,80 15,34" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="57" y="52" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="currentColor">东京夜行</text><text x="57" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="currentColor">HND · LATE</text></svg>`
+      },
+      jeju: {
+        color: '#1b4dff',
+        svg: `<svg width="122" height="84" viewBox="0 0 122 84"><ellipse cx="61" cy="42" rx="56" ry="36" fill="none" stroke="currentColor" stroke-width="3.6"/><ellipse cx="61" cy="42" rx="48" ry="29" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="61" y="40" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="currentColor">济州追海风</text><text x="61" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="currentColor">CJU · WINDY</text></svg>`
+      },
+      settled: {
+        color: '#e63b2e',
+        svg: `<svg width="132" height="68" viewBox="0 0 132 68"><rect x="3" y="3" width="126" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><line x1="12" y1="16" x2="120" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="52" x2="120" y2="52" stroke="currentColor" stroke-width="1.5"/><text x="66" y="41" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="20" fill="currentColor">全员 AA 结清</text></svg>`
+      }
+    };
+
+    let currentStampKey = 'donkey';
+    let stampCount = 0;
+    const passportSheet = document.getElementById('passportSheet');
+
+    function placeStamp(xPct, yPct, key) {
+      const def = STAMP_DEFS[key] || STAMP_DEFS.donkey;
+      const el = document.createElement('div');
+      el.className = 'stamped-mark';
+      const rot = (Math.random() * 28 - 14).toFixed(1) + 'deg';
+      el.style.left = xPct + '%';
+      el.style.top = yPct + '%';
+      el.style.color = def.color;
+      el.style.setProperty('--rot', rot);
+      el.innerHTML = def.svg;
+      passportSheet.appendChild(el);
+      stampCount++;
+      document.getElementById('stampCountText').innerHTML = `当前已盖 <strong style="color:var(--ink)">${stampCount}</strong> 枚通关章`;
+    }
+
+    // Pre-stamp 2 tasteful marks so the passport feels alive immediately
+    placeStamp(24, 34, 'donkey');
+    placeStamp(74, 62, 'seoul');
+
+    document.querySelectorAll('.stamp-choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStampKey = btn.dataset.stamp;
+        document.querySelectorAll('.stamp-choice').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    passportSheet.addEventListener('click', (e) => {
+      const rect = passportSheet.getBoundingClientRect();
+      const xPct = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+      const yPct = Math.max(12, Math.min(88, ((e.clientY - rect.top) / rect.height) * 100));
+      placeStamp(xPct, yPct, currentStampKey);
+    });
+
+    document.getElementById('clearStampsBtn').addEventListener('click', () => {
+      passportSheet.querySelectorAll('.stamped-mark').forEach(n => n.remove());
+      stampCount = 0;
+      document.getElementById('stampCountText').innerHTML = `空白护照页已铺好，点上面开盖！`;
+    });
+
+    /* ================= 4. ARCADE ART 3D TILT ================= */
+    const tiltStage = document.getElementById('arcadeTiltStage');
+    const tiltCard = document.getElementById('arcadeTiltCard');
+    tiltStage.addEventListener('pointermove', (e) => {
+      const r = tiltStage.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -10;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      tiltCard.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) scale(1.02)`;
+    });
+    tiltStage.addEventListener('pointerleave', () => {
+      tiltCard.style.transform = 'rotateX(0) rotateY(0) scale(1)';
+    });
+
+    /* ================= 5. LIVE CLOUD CHANGELOG WITH INSTANT FALLBACK ================= */
+    const FALLBACK_CHANGELOG = {
+      latestVersion: '1.20.232',
+      latestBuild: 462,
+      downloadURL: 'https://47.86.19.25/download/latest.ipa',
+      releases: [
+        {
+          version: '1.20.232',
+          build: 462,
+          date: '2026-12-22',
+          title: '内置「关于与更新」与云端实时更新日志',
+          highlights: [
+            '树洞左上角设置新增「关于与更新」，随时一键检查线上最新版并获取 IPA 链接',
+            '内置完整历史更新日志时间轴，云端实时同步发版说明，离线自动展示本机缓存'
+          ]
+        },
+        {
+          version: '1.20.231',
+          build: 461,
+          date: '2026-12-22',
+          title: '全 App 左边缘侧滑返回全面适配',
+          highlights: [
+            '乌托邦与避难所全部子页、旅伴主页、动态详情与游戏大厅均支持 1:1 跟手左边缘侧滑退回'
+          ]
+        },
+        {
+          version: '1.20.230',
+          build: 460,
+          date: '2026-12-22',
+          title: 'iOS 26 弹窗排版修复与多人棋牌小队解锁',
+          highlights: [
+            '删除会话与退出群聊弹窗改为居中提醒，告别底栏遮挡；修复房主离线时的旧小队卡死'
+          ]
+        }
+      ]
+    };
+
+    let currentDownloadURL = FALLBACK_CHANGELOG.downloadURL;
+
+    function renderChangelog(data, isLive) {
+      currentDownloadURL = data.downloadURL || FALLBACK_CHANGELOG.downloadURL;
+      document.getElementById('navBuildTag').textContent = `v${data.latestVersion}`;
+      document.getElementById('latestVersionText').textContent = `v${data.latestVersion} · #${data.latestBuild}`;
+      document.getElementById('ipaDownloadBtn').href = currentDownloadURL;
+      document.getElementById('changelogSourceBadge').textContent = isLive ? '● 香港节点实时同步' : '● 最新发行记录';
+      const timeline = document.getElementById('releaseTimeline');
+      timeline.innerHTML = (data.releases || []).slice(0, 3).map((rel, idx) => `
+        <article class="release-item">
+          <div class="release-item-head">
+            <span>v${rel.version} · Build ${rel.build}${idx === 0 ? ' · LATEST' : ''}</span>
+            <span style="color:var(--ink-soft)">${rel.date}</span>
+          </div>
+          <h4>${rel.title}</h4>
+          <ul>${(rel.highlights || []).map(h => `<li>${h}</li>`).join('')}</ul>
+        </article>
+      `).join('');
+    }
+
+    renderChangelog(FALLBACK_CHANGELOG, false);
+    fetch('https://47.86.19.25/api/app/changelog', { mode: 'cors' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => { if (data && data.latestVersion) renderChangelog(data, true); })
+      .catch(() => { /* Keep instant fallback cleanly */ });
+
+    document.getElementById('copyIpaBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentDownloadURL);
+        showToast('已复制最新 IPA 下载链接！');
+      } catch {
+        showToast(currentDownloadURL);
+      }
+    });
+  </script>
 </body>
 </html>
