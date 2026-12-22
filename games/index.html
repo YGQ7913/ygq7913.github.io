@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小黑旅 · 游戏工坊</title>
+<style>
+  :root {
+    --paper: #F7F4EE;
+    --card: #FFFDF9;
+    --ink: #1B1917;
+    --muted: #6E6860;
+    --line: rgba(27, 25, 23, 0.10);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px; margin: 0 auto;
+    padding: max(env(safe-area-inset-top, 24px), 36px) 20px max(env(safe-area-inset-bottom, 24px), 48px);
+  }
+  header { margin-bottom: 28px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+  }
+  .lead {
+    margin: 10px 0 0; font-size: 15px; color: var(--muted); line-height: 1.6;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+  }
+  .card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 22px; text-decoration: none; color: inherit;
+    box-shadow: 0 4px 18px rgba(27, 25, 23, 0.04);
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(27, 25, 23, 0.24);
+    box-shadow: 0 10px 26px rgba(27, 25, 23, 0.08);
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--paper); border: 1px solid var(--line);
+    font-size: 12px; font-weight: 700; color: var(--ink);
+  }
+  .version { font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .card p { margin: 8px 0 18px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .controls {
+    font-size: 12px; color: var(--muted); padding: 10px 12px;
+    background: var(--paper); border-radius: 12px; margin-bottom: 16px; line-height: 1.5;
+  }
+  .cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 44px; border-radius: 12px; background: var(--ink); color: #FAF8F4;
+    font-size: 14px; font-weight: 700;
+  }
+  footer {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-size: 13px; color: var(--muted);
+  }
+  footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Donkey Game Studio</div>
+    <h1>小黑旅 · 游戏工坊</h1>
+    <p class="lead">直接点击即可在电脑或手机浏览器全屏开玩，无需安装，打开即用。</p>
+  </header>
+
+  <main class="grid">
+    <a class="card" href="./stickman-badminton.html">
+      <div>
+        <div class="card-top">
+          <span class="badge">横屏 · 动作对战</span>
+          <span class="version">v1.3.0</span>
+        </div>
+        <h2>火柴人羽毛球</h2>
+        <p>经典 4399 手感，真鹅毛球空气阻力，支持高远球、网前吊球、跳杀与背后高角度挑球。</p>
+        <div class="controls">
+          <strong>电脑键盘：</strong>A/D 移动 · W 起跳 · J/空格 挥拍 · S 吊球 · K 必杀<br>
+          <strong>手机触屏：</strong>左手万向摇杆 · 右手吊球 / 挥拍（建议横屏）
+        </div>
+      </div>
+      <span class="cta">立即开始 →</span>
+    </a>
+
+    <a class="card" href="./sky-sketch.html">
+      <div>
+        <div class="card-top">
+          <span class="badge">竖屏 · 休闲弹跳</span>
+          <span class="version">v1.1.0</span>
+        </div>
+        <h2>云端手帐</h2>
+        <p>手绘小黑驴向上弹跳，踩云朵与弹簧板一路冲向高空，记录你的最高海拔。</p>
+        <div class="controls">
+          <strong>电脑键盘：</strong>← / → 或 A / D 左右移动<br>
+          <strong>手机触屏：</strong>右上角可切体感倾斜或触屏左右滑动
+        </div>
+      </div>
+      <span class="cta">立即开始 →</span>
+    </a>
+  </main>
+
+  <footer>
+    <span>小黑旅（Donkey）热装游戏匣网页版</span>
+    <a href="../">返回小黑旅主页</a>
+  </footer>
+</div>
+</body>
+</html>
