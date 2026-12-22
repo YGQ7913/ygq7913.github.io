@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小黑旅 — 勇气很大，世界很小</title>
   <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的离线旅行路书、实况手帐、共同账本与候机开黑游戏工坊 iOS 应用。">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ygq7913.github.io/">
+  <meta property="og:title" content="小黑旅 — 勇气很大，世界很小">
+  <meta property="og:description" content="把整趟野游、离线认路与候机开黑，都装进口袋。iOS 原生 120Hz 离线旅行路书、旅伴 AA 账本、实况动态与 1v1 游戏工坊。">
+  <meta property="og:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="小黑旅 — 勇气很大，世界很小">
+  <meta name="twitter:description" content="离线认路路书 · 旅伴共同账本 · 实况手帐动态 · 候机 1v1 游戏工坊。">
+  <meta name="twitter:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -145,6 +156,26 @@
     .nav-links a:hover {
       background: rgba(20, 20, 17, 0.07);
       color: var(--ink);
+    }
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-toggle {
+      border: 1.5px solid rgba(20, 20, 17, 0.28);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      transition: background 160ms, border-color 160ms;
+    }
+    .lang-toggle:hover {
+      background: var(--ochre);
+      border-color: var(--ink);
     }
     .nav-cta {
       display: inline-flex;
@@ -1061,13 +1092,32 @@
     }
     .stamp-footer {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 12px 18px;
       border-top: 1px solid rgba(20, 20, 17, 0.12);
       font-size: 13px;
       color: var(--ink-soft);
     }
+    .stamp-footer-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stamp-export-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--red);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: transform 160ms var(--ease-spring), background 160ms;
+    }
+    .stamp-export-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
     .stamp-clear-btn {
       border: 1px solid rgba(20, 20, 17, 0.3);
       background: transparent;
@@ -1078,6 +1128,53 @@
       border-radius: 999px;
     }
     .stamp-clear-btn:hover { background: var(--ink); color: #fff; }
+    .release-more-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(20, 20, 17, 0.3);
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 160ms, border-color 160ms;
+    }
+    .release-more-btn:hover {
+      background: var(--paper);
+      border-color: var(--ink);
+    }
+    .install-guide {
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      background: rgba(251, 248, 240, 0.92);
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .install-guide summary {
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .install-guide summary::-webkit-details-marker { display: none; }
+    .install-guide summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .install-guide[open] summary::after { content: "−"; }
+    .install-guide ol {
+      margin: 10px 0 2px;
+      padding-left: 18px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+    .install-guide li { margin-bottom: 4px; }
 
     /* ================= LIGHT PAPER ARCADE SECTION ================= */
     .arcade-band {
@@ -1388,11 +1485,17 @@
     }
     @media (max-width: 560px) {
       .wrap { width: calc(100% - 28px); }
-      .topbar { padding: 7px 8px 7px 12px; }
+      .topbar { padding: 7px 8px 7px 12px; gap: 8px; }
       .brand-build { display: none; }
-      .hero { padding: 20px 0 42px; }
+      .nav-cta { padding: 8px 12px; font-size: 12.5px; }
+      .lang-toggle { padding: 6px 9px; font-size: 11px; }
+      .hero { padding: 18px 0 36px; }
+      .hero-wordmark { width: clamp(160px, 50vw, 210px); }
+      .hero-headline { font-size: 27px; }
       .hero-actions { flex-direction: column; }
       .btn-primary, .btn-secondary { justify-content: center; width: 100%; }
+      .marquee-viewport { padding: 8px 0 44px; }
+      .marquee-item { font-size: 15px; }
       .world-tab { padding: 14px 14px; }
       .world-tab-tag { display: none; }
       .iphone { height: 560px; }
@@ -1412,19 +1515,22 @@
     <nav class="topbar" aria-label="主导航">
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
-        <span class="brand-name">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.233</span>
+        <span class="brand-name" data-i18n="brand">小黑旅</span>
+        <span class="brand-build" id="navBuildTag">v1.20.234</span>
       </a>
       <div class="nav-links">
-        <a href="#worlds">五座世界</a>
-        <a href="#stamp-desk">通关盖章桌</a>
-        <a href="#arcade">候机游戏工坊</a>
-        <a href="#download">登机口 & 日志</a>
+        <a href="#worlds" data-i18n="nav_worlds">五座世界</a>
+        <a href="#stamp-desk" data-i18n="nav_stamps">通关盖章桌</a>
+        <a href="#arcade" data-i18n="nav_arcade">候机游戏工坊</a>
+        <a href="#download" data-i18n="nav_download">登机口 & 日志</a>
       </div>
-      <a class="nav-cta" href="#download">
-        <span>下载 iOS 版</span>
-        <span aria-hidden="true">↓</span>
-      </a>
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggleBtn" type="button" aria-label="Switch language">EN</button>
+        <a class="nav-cta" href="#download">
+          <span data-i18n="nav_cta">下载 iOS 版</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </nav>
   </div>
 
@@ -1452,20 +1558,20 @@
           </div>
         </div>
 
-        <h2 class="hero-headline">
+        <h2 class="hero-headline" id="heroHeadline">
           把整趟野游、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
         </h2>
-        <p class="hero-copy">
+        <p class="hero-copy" data-i18n="hero_copy">
           别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好逐站认路牌、实时共写的多币种账本、丝滑实况动态，还有等车时随手开一局的火柴人羽毛球。
         </p>
 
         <div class="hero-actions">
           <a class="btn-primary" href="#download">
-            <span>领取登机牌 · 下载 iOS 版</span>
+            <span data-i18n="hero_cta1">领取登机牌 · 下载 iOS 版</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
           <a class="btn-secondary" href="https://ygq7913.github.io/games/" target="_blank" rel="noopener">
-            <span>网页直接试玩小游戏</span>
+            <span data-i18n="hero_cta2">网页直接试玩小游戏</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -1760,7 +1866,10 @@
 
           <div class="stamp-footer">
             <span id="stampCountText">当前已盖 <strong style="color:var(--ink)">2</strong> 枚通关章</span>
-            <button class="stamp-clear-btn" id="clearStampsBtn" type="button">换一张新护照页</button>
+            <div class="stamp-footer-btns">
+              <button class="stamp-export-btn" id="exportPassportBtn" type="button" data-i18n="export_passport">导出我的护照页 ↓</button>
+              <button class="stamp-clear-btn" id="clearStampsBtn" type="button" data-i18n="clear_stamps">换一张新护照页</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1825,30 +1934,39 @@
         <div class="pass-main">
           <div class="pass-header">
             <div>
-              <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;">当前线上最新发行</div>
-              <div class="pass-version-big" id="latestVersionText">v1.20.233 · #463</div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;" data-i18n="latest_label">当前线上最新发行</div>
+              <div class="pass-version-big" id="latestVersionText">v1.20.234 · #464</div>
             </div>
-            <span class="pass-live-badge" id="changelogSourceBadge">已同步云端日志</span>
+            <span class="pass-live-badge" id="changelogSourceBadge">● 同源实时同步</span>
           </div>
 
           <div class="release-timeline" id="releaseTimeline">
-            <!-- Populated by live /api/app/changelog with instant fallback -->
+            <!-- Populated by same-origin ./changelog.json with instant fallback -->
           </div>
+          <button class="release-more-btn" id="toggleReleasesBtn" type="button" hidden>展开全部更新日志</button>
         </div>
 
         <div class="pass-stub">
           <div>
             <div class="stub-code">BOARDING PASS · DONKEY IOS</div>
-            <h3 class="stub-title">拿走最新版<br>直接装上手机</h3>
-            <p style="margin:0;font-size:14px;color:rgba(20,20,17,0.82);">
+            <h3 class="stub-title" id="stubTitle">拿走最新版<br>直接装上手机</h3>
+            <p style="margin:0;font-size:14px;color:rgba(20,20,17,0.82);" data-i18n="stub_desc">
               支持手机号验证码与 Google 账号快捷登录，支持简中 / 繁中 / 英 / 韩 / 日五国语言。
             </p>
           </div>
 
           <div class="stub-actions">
-            <a class="stub-btn" id="ipaDownloadBtn" href="https://47.86.19.25/download/latest.ipa">下载最新 IPA 安装包 ↓</a>
-            <button class="stub-btn alt" id="copyIpaBtn" type="button">复制 IPA 下载链接</button>
-            <a class="stub-btn alt" href="https://github.com/YGQ7913/xiaoheilyu" target="_blank" rel="noopener">查看 GitHub 仓库 ↗</a>
+            <a class="stub-btn" id="ipaDownloadBtn" href="https://47.86.19.25/download/latest.ipa" data-i18n="dl_ipa">下载最新 IPA 安装包 ↓</a>
+            <button class="stub-btn alt" id="copyIpaBtn" type="button" data-i18n="copy_ipa">复制 IPA 下载链接</button>
+            <a class="stub-btn alt" href="https://github.com/YGQ7913/xiaoheilyu" target="_blank" rel="noopener" data-i18n="view_gh">查看 GitHub 仓库 ↗</a>
+            <details class="install-guide">
+              <summary data-i18n="guide_title">拿到 IPA 怎么装进 iPhone？</summary>
+              <ol>
+                <li data-i18n="guide_s1">下载完成后保存 `.ipa` 文件（若浏览器提示裸 IP 证书提醒，选“继续访问”即可）。</li>
+                <li data-i18n="guide_s2">有 TrollStore（巨魔）可直接分享导入永久安装；普通机型可用 SideStore / AltStore 或电脑端爱思助手免费自签安装。</li>
+                <li data-i18n="guide_s3">首次打开若提示未受信任开发者，前往「设置 → 通用 → VPN 与设备管理」点信任即可畅玩。</li>
+              </ol>
+            </details>
           </div>
 
           <div>
@@ -1868,7 +1986,7 @@
               </g>
             </svg>
             <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-top:4px;">
-              <span>DONKEY-463</span>
+              <span id="stubBuildCode">DONKEY-464</span>
               <span>BRAVE NEW WORLD</span>
             </div>
           </div>
@@ -1898,6 +2016,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    let currentLang = 'zh';
     const toastEl = document.getElementById('toast');
     let toastTimer = null;
     function showToast(msg) {
@@ -2256,21 +2375,25 @@
 
     let currentStampKey = 'donkey';
     let stampCount = 0;
+    const placedStamps = [];
     const passportSheet = document.getElementById('passportSheet');
 
     function placeStamp(xPct, yPct, key) {
       const def = STAMP_DEFS[key] || STAMP_DEFS.donkey;
       const el = document.createElement('div');
       el.className = 'stamped-mark';
-      const rot = (Math.random() * 28 - 14).toFixed(1) + 'deg';
+      const rotDeg = Number((Math.random() * 28 - 14).toFixed(1));
       el.style.left = xPct + '%';
       el.style.top = yPct + '%';
       el.style.color = def.color;
-      el.style.setProperty('--rot', rot);
+      el.style.setProperty('--rot', rotDeg + 'deg');
       el.innerHTML = def.svg;
       passportSheet.appendChild(el);
+      placedStamps.push({ xPct, yPct, key, rotDeg });
       stampCount++;
-      document.getElementById('stampCountText').innerHTML = `当前已盖 <strong style="color:var(--ink)">${stampCount}</strong> 枚通关章`;
+      document.getElementById('stampCountText').innerHTML = currentLang === 'en'
+        ? `<strong style="color:var(--ink)">${stampCount}</strong> passport stamps collected`
+        : `当前已盖 <strong style="color:var(--ink)">${stampCount}</strong> 枚通关章`;
     }
 
     // Pre-stamp 2 tasteful marks so the passport feels alive immediately
@@ -2293,8 +2416,66 @@
 
     document.getElementById('clearStampsBtn').addEventListener('click', () => {
       passportSheet.querySelectorAll('.stamped-mark').forEach(n => n.remove());
+      placedStamps.length = 0;
       stampCount = 0;
-      document.getElementById('stampCountText').innerHTML = `空白护照页已铺好，点上面开盖！`;
+      document.getElementById('stampCountText').innerHTML = currentLang === 'en'
+        ? `Fresh passport sheet ready — tap above to stamp!`
+        : `空白护照页已铺好，点上面开盖！`;
+    });
+
+    document.getElementById('exportPassportBtn').addEventListener('click', async () => {
+      const cw = 1200, ch = 800;
+      const canvas = document.createElement('canvas');
+      canvas.width = cw;
+      canvas.height = ch;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fbf8ef';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = '#141411';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(26, 26, cw - 52, ch - 52);
+      ctx.strokeStyle = 'rgba(20, 20, 17, 0.08)';
+      ctx.lineWidth = 1.5;
+      for (let y = 110; y < ch - 90; y += 44) {
+        ctx.beginPath(); ctx.moveTo(52, y); ctx.lineTo(cw - 52, y); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(20, 20, 17, 0.14)';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText('XIAOHEILYU · TRAVEL PASSPORT', 58, 76);
+      ctx.fillText(new Date().toISOString().slice(0, 10), cw - 208, 76);
+
+      const loadSvgImg = (svgStr, color) => new Promise((resolve) => {
+        const colored = svgStr.replace(/currentColor/g, color);
+        const blob = new Blob([colored], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+        img.src = url;
+      });
+
+      for (const st of placedStamps) {
+        const def = STAMP_DEFS[st.key] || STAMP_DEFS.donkey;
+        const img = await loadSvgImg(def.svg, def.color);
+        if (!img) continue;
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.translate(60 + (st.xPct / 100) * (cw - 120), 100 + (st.yPct / 100) * (ch - 200));
+        ctx.rotate((st.rotDeg * Math.PI) / 180);
+        const scale = 1.65;
+        ctx.drawImage(img, (-img.width * scale) / 2, (-img.height * scale) / 2, img.width * scale, img.height * scale);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = '#4c4940';
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText(`STAMPS: ${placedStamps.length}  ·  ygq7913.github.io  ·  BRAVE NEW WORLD`, 58, ch - 52);
+
+      const a = document.createElement('a');
+      a.download = 'xiaoheilyu-passport.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast(currentLang === 'en' ? 'Passport PNG downloaded!' : '已导出你的专属通关护照 PNG！');
     });
 
     /* ================= 4. ARCADE ART 3D TILT ================= */
@@ -2310,12 +2491,23 @@
       tiltCard.style.transform = 'rotateX(0) rotateY(0) scale(1)';
     });
 
-    /* ================= 5. LIVE CLOUD CHANGELOG WITH INSTANT FALLBACK ================= */
+    /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.233',
-      latestBuild: 463,
+      latestVersion: '1.20.234',
+      latestBuild: 464,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.234',
+          build: 464,
+          date: '2026-12-22',
+          title: '全 App 惰性列表流畅度升级、内嵌官网浏览与 30fps 语音波形',
+          highlights: [
+            '游戏大厅、表情包列表与动态详情评论区全面升级为惰性复用列表，告别长内容掉帧',
+            '「关于与更新」点击官方网站与隐私政策改为 App 内无缝弹出浏览，看完左滑即可返回',
+            '树洞录音波形提频至 30fps 更跟手，《云端手帐》陀螺仪采集移至后台线程并加入微幅去抖'
+          ]
+        },
         {
           version: '1.20.233',
           build: 463,
@@ -2335,29 +2527,26 @@
             '树洞左上角设置新增「关于与更新」，随时一键检查线上最新版并获取 IPA 链接',
             '内置完整历史更新日志时间轴，云端实时同步发版说明，离线自动展示本机缓存'
           ]
-        },
-        {
-          version: '1.20.231',
-          build: 461,
-          date: '2026-12-22',
-          title: '全 App 左边缘侧滑返回全面适配',
-          highlights: [
-            '乌托邦与避难所全部子页、旅伴主页、动态详情与游戏大厅均支持 1:1 跟手左边缘侧滑退回'
-          ]
         }
       ]
     };
 
     let currentDownloadURL = FALLBACK_CHANGELOG.downloadURL;
+    let activeChangelog = FALLBACK_CHANGELOG;
+    let showAllReleases = false;
 
-    function renderChangelog(data, isLive) {
+    function renderChangelog(data, sourceLabel) {
+      activeChangelog = data;
       currentDownloadURL = data.downloadURL || FALLBACK_CHANGELOG.downloadURL;
       document.getElementById('navBuildTag').textContent = `v${data.latestVersion}`;
       document.getElementById('latestVersionText').textContent = `v${data.latestVersion} · #${data.latestBuild}`;
+      document.getElementById('stubBuildCode').textContent = `DONKEY-${data.latestBuild}`;
       document.getElementById('ipaDownloadBtn').href = currentDownloadURL;
-      document.getElementById('changelogSourceBadge').textContent = isLive ? '● 香港节点实时同步' : '● 最新发行记录';
+      document.getElementById('changelogSourceBadge').textContent = sourceLabel;
+      const list = data.releases || [];
+      const shown = showAllReleases ? list : list.slice(0, 3);
       const timeline = document.getElementById('releaseTimeline');
-      timeline.innerHTML = (data.releases || []).slice(0, 3).map((rel, idx) => `
+      timeline.innerHTML = shown.map((rel, idx) => `
         <article class="release-item">
           <div class="release-item-head">
             <span>v${rel.version} · Build ${rel.build}${idx === 0 ? ' · LATEST' : ''}</span>
@@ -2367,21 +2556,104 @@
           <ul>${(rel.highlights || []).map(h => `<li>${h}</li>`).join('')}</ul>
         </article>
       `).join('');
+      const toggleBtn = document.getElementById('toggleReleasesBtn');
+      if (list.length > 3) {
+        toggleBtn.hidden = false;
+        toggleBtn.textContent = showAllReleases
+          ? (currentLang === 'en' ? 'Collapse history ↑' : '收起早期更新日志 ↑')
+          : (currentLang === 'en' ? `Show all ${list.length} releases ↓` : `展开全部 ${list.length} 个历史版本 ↓`);
+      } else {
+        toggleBtn.hidden = true;
+      }
     }
 
-    renderChangelog(FALLBACK_CHANGELOG, false);
-    fetch('https://47.86.19.25/api/app/changelog', { mode: 'cors' })
+    document.getElementById('toggleReleasesBtn').addEventListener('click', () => {
+      showAllReleases = !showAllReleases;
+      renderChangelog(activeChangelog, document.getElementById('changelogSourceBadge').textContent);
+    });
+
+    renderChangelog(FALLBACK_CHANGELOG, '● 最新发行记录');
+    fetch('./changelog.json', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(data => { if (data && data.latestVersion) renderChangelog(data, true); })
+      .then(data => { if (data && data.latestVersion) renderChangelog(data, '● 同源实时同步'); })
       .catch(() => { /* Keep instant fallback cleanly */ });
 
     document.getElementById('copyIpaBtn').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(currentDownloadURL);
-        showToast('已复制最新 IPA 下载链接！');
+        showToast(currentLang === 'en' ? 'IPA download link copied!' : '已复制最新 IPA 下载链接！');
       } catch {
         showToast(currentDownloadURL);
       }
+    });
+
+    /* ================= 6. BILINGUAL (中 / EN) SWITCHER ================= */
+    const I18N = {
+      zh: {
+        brand: '小黑旅',
+        nav_worlds: '五座世界',
+        nav_stamps: '通关盖章桌',
+        nav_arcade: '候机游戏工坊',
+        nav_download: '登机口 & 日志',
+        nav_cta: '下载 iOS 版',
+        hero_headline: '把整趟野游、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。',
+        hero_copy: '别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好逐站认路牌、实时共写的多币种账本、丝滑实况动态，还有等车时随手开一局的火柴人羽毛球。',
+        hero_cta1: '领取登机牌 · 下载 iOS 版',
+        hero_cta2: '网页直接试玩小游戏',
+        export_passport: '导出我的护照页 ↓',
+        clear_stamps: '换一张新护照页',
+        latest_label: '当前线上最新发行',
+        stub_title: '拿走最新版<br>直接装上手机',
+        stub_desc: '支持手机号验证码与 Google 账号快捷登录，支持简中 / 繁中 / 英 / 韩 / 日五国语言。',
+        dl_ipa: '下载最新 IPA 安装包 ↓',
+        copy_ipa: '复制 IPA 下载链接',
+        view_gh: '查看 GitHub 仓库 ↗',
+        guide_title: '拿到 IPA 怎么装进 iPhone？',
+        guide_s1: '下载完成后保存 `.ipa` 文件（若浏览器提示裸 IP 证书提醒，选“继续访问”即可）。',
+        guide_s2: '有 TrollStore（巨魔）可直接分享导入永久安装；普通机型可用 SideStore / AltStore 或电脑端爱思助手免费自签安装。',
+        guide_s3: '首次打开若提示未受信任开发者，前往「设置 → 通用 → VPN 与设备管理」点信任即可畅玩。'
+      },
+      en: {
+        brand: 'Donkey',
+        nav_worlds: '5 Worlds',
+        nav_stamps: 'Stamp Desk',
+        nav_arcade: 'Arcade Hub',
+        nav_download: 'Download',
+        nav_cta: 'Get iOS App',
+        hero_headline: 'Offline <span class="hl-red">roadbooks</span>, group splits<br>&amp; <span class="hl-pill">gate-side games</span> in one pocket.',
+        hero_copy: 'Stop digging through chaotic chat threads for addresses. Donkey packs native offline signboards, live multi-currency trip ledgers, silky Live Photo feeds, and 1v1 badminton for airport layovers.',
+        hero_cta1: 'Boarding Pass · Download iOS',
+        hero_cta2: 'Play Web Mini-Games Now',
+        export_passport: 'Export Passport PNG ↓',
+        clear_stamps: 'Fresh Sheet',
+        latest_label: 'Latest Release',
+        stub_title: 'Grab the IPA<br>Install on iPhone',
+        stub_desc: 'Sign in with Phone OTP or Google. Built natively for iOS in 5 languages (ZH-Hans, ZH-Hant, EN, KO, JA).',
+        dl_ipa: 'Download Latest IPA ↓',
+        copy_ipa: 'Copy IPA Download Link',
+        view_gh: 'View GitHub Repo ↗',
+        guide_title: 'How to install the IPA on iPhone?',
+        guide_s1: 'Save the `.ipa` file (if Safari warns about the direct IP certificate, tap Continue).',
+        guide_s2: 'Install permanently via TrollStore, or sideload freely using SideStore / AltStore / Sideloadly.',
+        guide_s3: 'On first launch, go to Settings → General → VPN & Device Management and trust your certificate.'
+      }
+    };
+
+    document.getElementById('langToggleBtn').addEventListener('click', (e) => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      const dict = I18N[currentLang];
+      e.target.textContent = currentLang === 'zh' ? 'EN' : '中文';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById('heroHeadline').innerHTML = dict.hero_headline;
+      document.getElementById('stubTitle').innerHTML = dict.stub_title;
+      document.getElementById('stampCountText').innerHTML = currentLang === 'en'
+        ? `<strong style="color:var(--ink)">${stampCount}</strong> passport stamps collected`
+        : `当前已盖 <strong style="color:var(--ink)">${stampCount}</strong> 枚通关章`;
+      renderChangelog(activeChangelog, currentLang === 'en' ? '● Live Synced' : '● 同源实时同步');
     });
   </script>
 </body>
