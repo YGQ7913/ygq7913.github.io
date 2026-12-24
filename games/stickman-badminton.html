@@ -1626,7 +1626,7 @@
   const r1 = n => Math.round(n * 10) / 10;
 
   // Match & Rally State
-  const GAME_VERSION = '1.11.0';
+  const GAME_VERSION = '1.12.0';
   let score1 = 0;
   let score2 = 0;
   let server = 1; // 1 = left, 2 = right
@@ -1944,6 +1944,8 @@
     p2.vy = 0;
     p2.onGround = true;
     p2.swingTimer = 0;
+    p2.aiReactPause = 0;
+    p2.aiTargetErr = 0;
     p2.aiReactionDelay = selectedMode === 'ai-easy' ? 28 : selectedMode === 'ai-pro' ? 18 : selectedMode === 'ai-hell' ? 7 : 11;
 
     const srv = server === 1 ? p1 : p2;
@@ -2370,10 +2372,11 @@
     const frontDepth = (extraTight ? 54 : 72) + Math.min(68, dxNet * 0.16) + Math.random() * 14;
     const dxLand = dxNet + frontDepth;
     const yLand = SHUTTLE_FLOOR_Y;
-    const safeClear = dxNet < 35 ? 14 : 16;
+    const safeClear = extraTight ? 9 : (dxNet < 55 ? 10 : 11);
     const yNet = sy < NET_TOP_Y - 28
-      ? Math.min(NET_TOP_Y - 12, sy + (NET_TOP_Y - 12 - sy) * 0.62)
+      ? Math.min(NET_TOP_Y - 10, sy + (NET_TOP_Y - 10 - sy) * 0.68)
       : NET_TOP_Y - safeClear;
+    const targetClear = NET_TOP_Y - yNet;
 
     const m1 = (yNet - sy) / dxNet;
     const m2 = (yLand - sy) / dxLand;
@@ -2397,7 +2400,9 @@
       const netClear = r.netY !== null ? (NET_TOP_Y - r.netY) : -99;
       const actualDepth = (r.landX - NET_X) * d;
       const apexOver = Math.max(0, (SAFE_APEX_Y + 12) - r.minY);
-      const score = (netClear < 9 ? (9 - netClear) * 65 : 0)
+      const excessLoft = Math.max(0, netClear - (targetClear + 4));
+      const score = (netClear < 7.5 ? (7.5 - netClear) * 70 : 0)
+        + excessLoft * 6.5
         + apexOver * 24
         + Math.abs(actualDepth - frontDepth)
         + (actualDepth < 28 ? (28 - actualDepth) * 30 : 0)
@@ -2406,18 +2411,18 @@
         bestScore = score;
         best = {vx: d * vxMag, vy};
       }
-      if (netClear >= 10 && apexOver === 0 && actualDepth >= 32 && Math.abs(actualDepth - frontDepth) < 12) break;
+      if (netClear >= 8 && netClear <= targetClear + 4 && apexOver === 0 && actualDepth >= 32 && Math.abs(actualDepth - frontDepth) < 12) break;
 
       const errNet = (r.netY ?? (NET_TOP_Y + 40)) - yNet;
       const errLand = actualDepth - frontDepth;
       if (apexOver > 0) {
         vy += Math.min(1.6, 0.55 + apexOver * 0.03);
         vxMag = Math.max(minVx, vxMag * 0.94);
-      } else if (netClear < 10) {
+      } else if (netClear < 8) {
         vy = Math.max(maxUpVy, vy - 0.82);
         if (dxNet < 55) vxMag = Math.max(minVx, vxMag * 0.88);
       } else {
-        vy = Math.max(maxUpVy, vy - Math.max(-2.0, Math.min(2.0, errNet * 0.042)));
+        vy = Math.max(maxUpVy, vy - Math.max(-2.0, Math.min(2.0, errNet * 0.048)));
         vxMag = Math.max(minVx, Math.min(19.5, vxMag - Math.max(-1.6, Math.min(1.6, errLand * 0.024))));
       }
     }
@@ -2565,6 +2570,43 @@
     return best;
   }
 
+  // Brisk flat/slightly-lifted defensive counter-block against an incoming hard smash:
+  // NEVER fires a downward fake-smash (vy <= 0.2 guaranteed); skims flat into mid-deep court (~400-560ms)
+  // so a well-executed jump smash keeps realistic offensive pressure without ballooning!
+  function solveDefensiveCounter(sx, sy, d, targetDepth = 255) {
+    const maxAllowedDepth = (COURT_R - 22) - NET_X; // 392px
+    const depth = Math.max(180, Math.min(maxAllowedDepth - 22, targetDepth));
+    const speed = 15.2;
+    const clearLimitY = NET_TOP_Y - 12;
+
+    // Solve angle in [-0.72, 0.015] rad (strictly flat or slightly lifted, NEVER downward smash!)
+    let best = null;
+    let bestScore = Infinity;
+    for (let i = 0; i <= 24; i++) {
+      const ang = -0.72 + (i / 24) * 0.735;
+      const vx = d * Math.cos(ang) * speed;
+      const vy = Math.sin(ang) * speed;
+      const r = simShotTrajectory(sx, sy, vx, vy, d);
+      const actualDepth = (r.landX - NET_X) * d;
+      const netClear = r.netY !== null ? (NET_TOP_Y - r.netY) : -99;
+      const apexOver = Math.max(0, SAFE_APEX_Y - r.minY);
+      const score = (netClear < 11 ? (11 - netClear) * 80 : 0)
+        + apexOver * 35
+        + (actualDepth > maxAllowedDepth ? (actualDepth - maxAllowedDepth) * 45 : 0)
+        + (actualDepth < 140 ? (140 - actualDepth) * 35 : 0)
+        + (r.frames < 22 ? (22 - r.frames) * 20 : 0)
+        + Math.abs(actualDepth - depth);
+      if (score < bestScore) {
+        bestScore = score;
+        best = {vx, vy, r};
+      }
+    }
+    if (!best || best.r.netY === null || best.r.netY > clearLimitY + 2 || best.r.minY < SAFE_APEX_Y) {
+      return solveClearShot(sx, sy, d, depth, false);
+    }
+    return {vx: best.vx, vy: best.vy};
+  }
+
   function queueSwing(plr, mode = 'auto') {
     if (phase !== 'playing' || rallyState === 'point-pause') return;
     const normMode = (mode === 'super' || mode === true)
@@ -2607,7 +2649,7 @@
     plr.swingSuper = resolvedMode === 'super';
     plr.swingBackhand = rallyState === 'live' && ((shuttle.x - plr.x) * plr.dir < -18);
     plr.swingConsumed = false;
-    const hellCdTrim = (plr.side === 2 && selectedMode === 'ai-hell') ? 5 : 0;
+    const hellCdTrim = (plr.side === 2 && selectedMode === 'ai-hell') ? 2 : 0;
     plr.cooldown = Math.max(5, plr.spec.cooldown - 4 - hellCdTrim);
 
     // Serve: Swing = Deep High Serve; Drop/S = Deceptive Tight Short Serve!
@@ -2706,14 +2748,18 @@
     const nearNet = distToNet < 95;
     const canAirSmash = airborne && !behindHighLob && (nearNet ? aboveNetTape : shuttle.y <= NET_TOP_Y + 10);
     const canGroundKill = !airborne && !behindBody && aboveNetTape && !moveBack && !incomingHardSmash;
+    // Physically honest Super eligibility (fair for both P1 and P2):
+    // Cannot trigger a Thunder Super from a floor-scraping rescue (y > NET_TOP_Y + 38), behind-the-body rescue,
+    // or flat-footed while blocking an incoming hard smash!
+    const canSuper = superActive && !behindHighLob && shuttle.y <= NET_TOP_Y + 38 && (!incomingHardSmash || airborne);
     const isLowBall = shuttle.y >= FLOOR_Y - 82; // knee-to-waist low ball (below net tape height)
     const isSweetSpot = plr.swingTimer >= 10 && plr.swingTimer <= 18;
     const timingMul = isSweetSpot ? 1.0 : 0.91;
 
     let executedKind = 'clear';
-    const bossSmashMul = (!isP1 && selectedMode === 'ai-hell') ? 1.05 : 1.0;
+    const bossSmashMul = (!isP1 && selectedMode === 'ai-hell') ? 1.10 : 1.0;
 
-    if (superActive) {
+    if (canSuper) {
       plr.power = 0;
       executedKind = 'super';
       const superSpd = Math.min(isP1 ? 26.8 : (selectedMode === 'ai-hell' ? 27.2 : 26.4), 25.8 * plr.spec.smashMul * bossSmashMul);
@@ -2805,8 +2851,22 @@
       spawnCallout(shuttle.x, shuttle.y - 14, t('callDrop'), '#3B5249');
       window.DonkeyArcade?.playSound('racket-drop');
       window.DonkeyArcade?.haptic('light');
-    } else if (moveForward && !isLowBall || (incomingHardSmash && !airborne && !moveBack)) {
-      // Pressing forward on a mid-chest ball (or crisp standing counter-drive off an incoming hard smash!)
+    } else if (incomingHardSmash && !airborne && !moveBack) {
+      // Standing defense against an incoming blistering smash/super:
+      // NEVER launches a downward counter-kill; returns a realistic flat defensive block-drive into mid-deep court!
+      executedKind = 'drive';
+      const defDepth = nearNet ? (220 + Math.random() * 40) : (255 + Math.random() * 45);
+      const launch = solveDefensiveCounter(shuttle.x, shuttle.y, d, defDepth);
+      shuttle.vx = launch.vx;
+      shuttle.vy = launch.vy;
+      shuttle.isSmash = false;
+      shuttle.isSuper = false;
+      plr.power = Math.min(100, plr.power + 16);
+      spawnParticles(shuttle.x, shuttle.y, '#FAF7F0', 7, 3.0);
+      window.DonkeyArcade?.playSound('racket-clear');
+      window.DonkeyArcade?.haptic('medium');
+    } else if (moveForward && !isLowBall) {
+      // Pressing forward on a normal mid-chest ball -> crisp flat attacking drive
       executedKind = 'drive';
       const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, 18.8 * Math.min(1.06, plr.spec.smashMul) * timingMul, 14, nearNet ? 235 : 270, 14);
       shuttle.vx = launch.vx;
@@ -2818,10 +2878,14 @@
       window.DonkeyArcade?.playSound('racket-clear');
       window.DonkeyArcade?.haptic('medium');
     } else {
-      // Deep backcourt HIGH CLEAR (or AI forced half-court passive pop-up when stretched low at the net!)
+      // Deep backcourt HIGH CLEAR (or AI forced mid-court pop-up when stretched into a low desperate dig!)
       executedKind = 'clear';
-      const aiStretchedLow = !isP1 && selectedMode !== '2p' && selectedMode !== 'ai-hell' && shuttle.y > FLOOR_Y - 62 && distToNet < 145;
-      const clearDepth = aiStretchedLow ? (175 + Math.random() * 55) : (295 + Math.random() * 55);
+      const aiStretchedLow = !isP1 && selectedMode !== '2p' && selectedMode !== 'online'
+        && ((selectedMode === 'ai-hell' && shuttle.y > FLOOR_Y - 50 && Math.abs(plr.vx) > 3.8)
+          || (selectedMode !== 'ai-hell' && shuttle.y > FLOOR_Y - 62 && distToNet < 155));
+      const clearDepth = aiStretchedLow
+        ? (selectedMode === 'ai-hell' ? (190 + Math.random() * 55) : (170 + Math.random() * 55))
+        : (295 + Math.random() * 55);
       const launch = solveClearShot(shuttle.x, shuttle.y, d, clearDepth);
       shuttle.vx = launch.vx;
       shuttle.vy = launch.vy;
@@ -2836,19 +2900,34 @@
       window.DonkeyArcade?.haptic('medium');
     }
 
-    // Hell Boss builds rage faster for relentless Thunder Smash pressure!
+    // Hell Boss builds rage modestly faster, without spamming Super every 3 hits
     if (!isP1 && selectedMode === 'ai-hell' && executedKind !== 'super') {
-      plr.power = Math.min(100, plr.power + 10);
+      plr.power = Math.min(100, plr.power + 4);
     }
 
-    // Calibrated AI reaction pause across the 4 difficulty tiers (Easy -> Pro -> Master -> Hell)
-    if (isP1 && selectedMode !== '2p' && selectedMode !== 'online' && (executedKind === 'drop' || executedKind === 'smash' || executedKind === 'super')) {
+    // Calibrated human-like AI reaction pause & depth-judgment noise across all 4 tiers:
+    // Rewards genuine front-back wrong-footing, sharp hairpin drops, and point-blank net jump smashes!
+    if (isP1 && selectedMode !== '2p' && selectedMode !== 'online') {
       const tier = selectedMode === 'ai-easy' ? 0 : selectedMode === 'ai-pro' ? 1 : selectedMode === 'ai-hell' ? 3 : 2;
-      p2.aiReactPause = executedKind === 'drop'
-        ? (tier === 0 ? 18 : tier === 1 ? 7 : tier === 2 ? 3 : 0)
+      const isOffense = executedKind === 'drop' || executedKind === 'smash' || executedKind === 'super';
+      const steepNetJumpSmash = airborne && (executedKind === 'smash' || executedKind === 'super') && distToNet < 120 && shuttle.vy > 6.0;
+      const wrongFooted = (executedKind === 'drop' && p2.x > 660)
+        || ((executedKind === 'smash' || executedKind === 'super' || executedKind === 'clear') && p2.x < 575);
+      const baseReact = executedKind === 'drop'
+        ? (tier === 0 ? 19 : tier === 1 ? 12 : tier === 2 ? 9.0 : 7.0)
         : executedKind === 'super'
-          ? (tier === 0 ? 16 : tier === 1 ? 7 : tier === 2 ? 4 : 0)
-          : (tier === 0 ? 14 : tier === 1 ? 5 : tier === 2 ? 2 : 0);
+          ? (tier === 0 ? 18 : tier === 1 ? 13 : tier === 2 ? 10.0 : 8.0)
+          : executedKind === 'smash'
+            ? (tier === 0 ? 16 : tier === 1 ? 11 : tier === 2 ? 8.5 : 6.5)
+            : (tier === 0 ? 12 : tier === 1 ? 7 : tier === 2 ? 4.5 : 3.0);
+      const netSmashExtra = steepNetJumpSmash ? (tier === 3 ? 5.0 : 5.5) : 0;
+      const wrongFootExtra = wrongFooted ? (tier === 3 ? 3.5 : 4.5) : 0;
+      p2.aiReactPause = baseReact + netSmashExtra + wrongFootExtra;
+
+      const errAmp = isOffense
+        ? (tier === 0 ? 54 : tier === 1 ? 42 : tier === 2 ? 32 : 24)
+        : (tier === 0 ? 38 : tier === 1 ? 28 : tier === 2 ? 18 : 12);
+      p2.aiTargetErr = (Math.random() * 2 - 1) * errAmp;
     }
 
     if (isP1 && selectedMode === 'online') {
@@ -2905,21 +2984,21 @@
       return;
     }
 
-    const incoming = shuttle.vx > 0 || shuttle.x > NET_X - 24;
+    const incoming = shuttle.lastHitter !== 2 && (shuttle.vx > 0 || shuttle.x > NET_X - 24);
     const p1AtNet = p1.x > 325;
-    const speedFactor = tier === 0 ? 0.60 : tier === 1 ? 0.84 : tier === 2 ? 1.00 : 1.22;
+    const speedFactor = tier === 0 ? 0.58 : tier === 1 ? 0.78 : tier === 2 ? 0.90 : 1.00;
 
     if (!incoming) {
       // Dynamic defensive base recovery: tighten forward if P1 is camping at the net ready to kill!
-      const baseHome = tier === 3 ? (p1AtNet ? 598 : 648) : (tier === 2 ? (p1AtNet ? 618 : 668) : (tier === 1 ? (p1AtNet ? 640 : 688) : 695));
+      const baseHome = tier === 3 ? (p1AtNet ? 616 : 660) : (tier === 2 ? (p1AtNet ? 628 : 672) : (tier === 1 ? (p1AtNet ? 644 : 688) : 695));
       const diff = baseHome - p2.x;
       if (Math.abs(diff) > 10) {
-        p2.aiMoveAxis = Math.sign(diff) * Math.min(1, Math.abs(diff) / 36) * (tier === 0 ? 0.56 : speedFactor * 0.94);
+        p2.aiMoveAxis = Math.sign(diff) * Math.min(1, Math.abs(diff) / 36) * (tier === 0 ? 0.54 : speedFactor * 0.92);
       }
       return;
     }
 
-    const predictedX = predictShuttleTargetForAI();
+    const predictedX = predictShuttleTargetForAI() + (p2.aiTargetErr || 0);
     // Stand slightly behind contact point (tighter on fast smashes so low dig lands right in front of racket!)
     const standOffset = shuttle.isSmash ? (tier === 3 ? 10 : 14) : (tier === 3 ? 16 : 20);
     const idealStandX = Math.max(NET_X + 36, Math.min(COURT_R - 22, predictedX + standOffset));
@@ -2956,23 +3035,35 @@
 
     if (shuttle.lastHitter !== 2 && legalSide && (inForehand || inBackhand)) {
       if (tier === 0 && shuttle.isSmash && Math.random() < 0.30) return;
-      if (tier >= 1 && p2.power >= 100) {
+      const incomingHard = shuttle.isSmash || shuttle.isSuper;
+      const aiCanSuper = tier >= 1 && p2.power >= 100 && shuttle.y <= NET_TOP_Y + 36 && (!incomingHard || !p2.onGround);
+      if (aiCanSuper) {
         triggerSwing(p2, 'super');
       } else if (tier === 3) {
-        // 🔥 Hell Boss: ALWAYS smash/kill high balls FIRST, surgically punish net-campers on low balls with deep clears,
-        // and slice razor-tight hairpin drops when P1 retreats to backcourt!
+        // 🔥 Hell Boss: ALWAYS smash/kill high balls FIRST, flat counter-drive on smash defense instead of feeding
+        // free high clears, surgically punish net-campers with deep clears, and slice razor-tight drops when P1 is deep!
         const p1DeepBack = p1.x < 245;
-        const canPunishSmash = !p2.onGround || shuttle.y <= NET_TOP_Y - 6;
-        if (canPunishSmash && Math.random() < 0.88) {
+        const canPunishSmash = (!p2.onGround || shuttle.y <= NET_TOP_Y - 6) && !incomingHard;
+        if (canPunishSmash && Math.random() < 0.92) {
           triggerSwing(p2, 'auto');  // blistering jump smash / net kill!
-        } else if (p1AtNet && Math.random() < 0.88) {
+        } else if (incomingHard) {
+          if (p1AtNet && Math.random() < 0.62) {
+            triggerSwing(p2, 'clear'); // lift over net-camper's head
+          } else if (shuttle.y >= FLOOR_Y - 82 && Math.random() < 0.35) {
+            triggerSwing(p2, 'drop');  // soft net block off low smash dig
+          } else {
+            triggerSwing(p2, 'auto');  // crisp flat defensive counter-drive (never downward smash!)
+          }
+        } else if (p1AtNet && shuttle.y > NET_TOP_Y - 4 && Math.random() < 0.86) {
           triggerSwing(p2, 'clear'); // deep baseline clear RIGHT over net-camper's head!
         } else if (p1DeepBack && Math.random() < 0.78) {
           triggerSwing(p2, 'drop');  // razor-tight hairpin drop when P1 is pinned deep!
-        } else if (Math.random() < 0.34) {
+        } else if (shuttle.y >= FLOOR_Y - 82 && Math.random() < 0.58) {
+          triggerSwing(p2, 'clear'); // crisp deep clear from low knee digs
+        } else if (Math.random() < 0.32) {
           triggerSwing(p2, 'drop');
         } else {
-          triggerSwing(p2, 'clear');
+          triggerSwing(p2, 'auto');  // attacking flat drive / smash instead of feeding passive lobs!
         }
       } else if (tier === 2) {
         // AI Master: smash high balls, punish net-campers on low balls with deep clears, mix drops
@@ -3074,7 +3165,7 @@
 
   function stepPlayer(plr, moveDir, dt60) {
     if (moveDir !== 0) {
-      const accel = Math.min(1, (plr.side === 2 && selectedMode === 'ai-hell' ? 0.76 : 0.62) * dt60);
+      const accel = Math.min(1, (plr.side === 2 && selectedMode === 'ai-hell' ? 0.68 : 0.62) * dt60);
       plr.vx += (moveDir * plr.spec.speed - plr.vx) * accel;
       if (plr.onGround) plr.walkPhase += Math.abs(plr.vx) * 0.070 * dt60;
     } else {
