@@ -1626,7 +1626,7 @@
   const r1 = n => Math.round(n * 10) / 10;
 
   // Match & Rally State
-  const GAME_VERSION = '1.10.0';
+  const GAME_VERSION = '1.11.0';
   let score1 = 0;
   let score2 = 0;
   let server = 1; // 1 = left, 2 = right
@@ -2355,11 +2355,11 @@
           netY = py + (y - py) * frac;
         }
         if (y >= SHUTTLE_FLOOR_Y && vy > 0) {
-          return {landX: x, netY, minY};
+          return {landX: x, netY, minY, frames: f + (s + 1) * 0.25};
         }
       }
     }
-    return {landX: x, netY, minY};
+    return {landX: x, netY, minY, frames: 260};
   }
 
   // Exact Net-Skimming Drop Shot solver: works from ANY legal contact point (tight net digs to backcourt drops),
@@ -2425,9 +2425,10 @@
   }
 
   // Exact Net-Clearing Smash, Net Kill & Flat Drive solver:
-  // Handles tight above-net kills (even 4px from net tape!), mid-court jump smashes & flat drives —
-  // 100% clears net tape, stays cleanly below HUD, and bites inside opponent's court with true feather drag!
-  function solveSmashOrDrive(sx, sy, d, baseSpeed, marginPx = 11, customDepth = null) {
+  // Handles tight above-net kills, mid-court jump smashes & flat drives —
+  // 100% clears net tape, stays cleanly below HUD, obeys realistic minimum flight time (no 85ms impossible lasers!),
+  // and bites inside opponent's court with true feather drag!
+  function solveSmashOrDrive(sx, sy, d, baseSpeed, marginPx = 11, customDepth = null, minFlightFrames = 13) {
     const dxNet = Math.max(4, (NET_X - sx) * d);
     const aboveNetPx = NET_TOP_Y - sy;
     const isTightNetKill = dxNet < 95 && aboveNetPx >= 5;
@@ -2438,10 +2439,10 @@
       targetDepth = customDepth;
     } else if (isTightNetKill) {
       // Steep put-away into front-mid court scaled cleanly with height above the 1.52m net tape
-      targetDepth = Math.max(76, Math.min(185, 168 - aboveNetPx * 1.05 + dxNet * 0.34 + (Math.random() - 0.5) * 18));
+      targetDepth = Math.max(108, Math.min(205, 185 - aboveNetPx * 0.85 + dxNet * 0.34 + (Math.random() - 0.5) * 18));
     } else {
       const heightAdv = Math.max(0, (NET_TOP_Y + 18) - sy);
-      targetDepth = Math.max(118, Math.min(340, 255 - heightAdv * 0.80 + dxNet * 0.24 + (Math.random() - 0.5) * 26));
+      targetDepth = Math.max(128, Math.min(340, 258 - heightAdv * 0.78 + dxNet * 0.24 + (Math.random() - 0.5) * 26));
     }
 
     const aimX = NET_X + d * targetDepth;
@@ -2471,15 +2472,19 @@
     let ang = solved.ang;
 
     const landDepth = (solved.res.landX - NET_X) * d;
-    if (solved.res.minY < SAFE_APEX_Y || landDepth > maxAllowedDepth) {
-      let sLo = 9.0, sHi = speed;
+    if (solved.res.minY < SAFE_APEX_Y || landDepth > maxAllowedDepth || solved.res.frames < minFlightFrames) {
+      let sLo = 7.5, sHi = speed;
       let bestCandidate = solved;
       let bestSpd = sLo;
-      for (let it = 0; it < 10; it++) {
+      for (let it = 0; it < 11; it++) {
         const sMid = (sLo + sHi) * 0.5;
         const st = solveAngleForSpeed(sMid, directAng);
         const depthMid = (st.res.landX - NET_X) * d;
-        const valid = st.res.minY >= SAFE_APEX_Y && depthMid <= maxAllowedDepth && st.res.netY !== null && st.res.netY <= clearLimitY;
+        const valid = st.res.minY >= SAFE_APEX_Y
+          && depthMid <= maxAllowedDepth
+          && st.res.frames >= minFlightFrames
+          && st.res.netY !== null
+          && st.res.netY <= clearLimitY;
         if (valid) {
           sLo = sMid;
           bestCandidate = st;
@@ -2695,21 +2700,24 @@
 
     // Physically honest smash eligibility:
     // - Near the net (distToNet < 95): you can ONLY smash/net-kill if the shuttle is physically ABOVE the net tape!
-    // - Mid/back court (distToNet >= 95): jump smash works down to slightly below tape height (NET_TOP_Y + 12) as a drive-smash.
+    // - Standing defense against an incoming blistering smash/super CANNOT flat-footed counter-kill straight down:
+    //   it turns into a realistic flat counter-drive, block drop, or defensive clear!
+    const incomingHardSmash = shuttle.isSmash || shuttle.isSuper;
     const nearNet = distToNet < 95;
     const canAirSmash = airborne && !behindHighLob && (nearNet ? aboveNetTape : shuttle.y <= NET_TOP_Y + 10);
-    const canGroundKill = !airborne && !behindBody && aboveNetTape && !moveBack;
+    const canGroundKill = !airborne && !behindBody && aboveNetTape && !moveBack && !incomingHardSmash;
     const isLowBall = shuttle.y >= FLOOR_Y - 82; // knee-to-waist low ball (below net tape height)
     const isSweetSpot = plr.swingTimer >= 10 && plr.swingTimer <= 18;
     const timingMul = isSweetSpot ? 1.0 : 0.91;
 
     let executedKind = 'clear';
-    const bossSmashMul = (!isP1 && selectedMode === 'ai-hell') ? 1.10 : 1.0;
+    const bossSmashMul = (!isP1 && selectedMode === 'ai-hell') ? 1.05 : 1.0;
 
     if (superActive) {
       plr.power = 0;
       executedKind = 'super';
-      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, 29.0 * plr.spec.smashMul * bossSmashMul, 11);
+      const superSpd = Math.min(isP1 ? 26.8 : (selectedMode === 'ai-hell' ? 27.2 : 26.4), 25.8 * plr.spec.smashMul * bossSmashMul);
+      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, superSpd, 11, null, 11.5);
       shuttle.vx = launch.vx;
       shuttle.vy = launch.vy;
       shuttle.isSmash = true;
@@ -2765,11 +2773,11 @@
       window.DonkeyArcade?.playSound('racket-clear');
       window.DonkeyArcade?.haptic('medium');
     } else if (canAirSmash || canGroundKill) {
-      // True Smash / Steep Net Kill — guaranteed to clear net tape cleanly!
+      // True Smash / Steep Net Kill — guaranteed to clear net tape cleanly & obey human-reactable flight floor!
       executedKind = 'smash';
       const highApex = airborne && shuttle.y < NET_TOP_Y - 12;
-      const rawSpd = (highApex ? (24.5 + Math.random() * 1.4) : (22.0 + Math.random() * 1.2)) * plr.spec.smashMul * timingMul * bossSmashMul;
-      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, rawSpd, nearNet ? 8 : 12);
+      const rawSpd = Math.min(24.8, (highApex ? (23.6 + Math.random() * 1.2) : (21.4 + Math.random() * 1.1)) * plr.spec.smashMul * timingMul * bossSmashMul);
+      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, rawSpd, nearNet ? 8 : 12, null, 13);
       shuttle.vx = launch.vx;
       shuttle.vy = launch.vy;
       shuttle.isSmash = true;
@@ -2797,10 +2805,10 @@
       spawnCallout(shuttle.x, shuttle.y - 14, t('callDrop'), '#3B5249');
       window.DonkeyArcade?.playSound('racket-drop');
       window.DonkeyArcade?.haptic('light');
-    } else if (moveForward && !isLowBall) {
-      // Pressing forward on a mid-chest ball -> fast net-skimming FLAT DRIVE / NET PUSH
+    } else if (moveForward && !isLowBall || (incomingHardSmash && !airborne && !moveBack)) {
+      // Pressing forward on a mid-chest ball (or crisp standing counter-drive off an incoming hard smash!)
       executedKind = 'drive';
-      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, 18.8 * Math.min(1.08, plr.spec.smashMul) * timingMul, 14, nearNet ? 235 : 270);
+      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, 18.8 * Math.min(1.06, plr.spec.smashMul) * timingMul, 14, nearNet ? 235 : 270, 14);
       shuttle.vx = launch.vx;
       shuttle.vy = launch.vy;
       shuttle.isSmash = false;
