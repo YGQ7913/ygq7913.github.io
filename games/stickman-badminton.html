@@ -455,6 +455,25 @@
     font-size: 34px;
     font-weight: 900;
   }
+  .replay-copy-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px dashed rgba(27, 25, 23, 0.28);
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--ink-sub);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .replay-copy-btn:active { transform: scale(0.98); }
+  .replay-copy-btn.is-copied {
+    border-style: solid;
+    border-color: #3B5249;
+    color: #2B4239;
+    background: rgba(78, 122, 99, 0.12);
+  }
 
   /* Online 1v1 Lobby & Toast */
   .online-grid {
@@ -689,6 +708,7 @@
         <button type="button" class="pill-opt" id="btn-back-select" data-i18n="changeChar">换角色/难度</button>
         <button type="button" class="cta-btn" id="btn-resume" data-i18n="resumeMatch">继续比赛</button>
       </div>
+      <button type="button" class="replay-copy-btn" id="btn-copy-replay-pause" data-i18n="copyReplay">📋 复制本局复盘（本地数据）</button>
     </div>
   </div>
 
@@ -706,6 +726,7 @@
         <button type="button" class="pill-opt" id="btn-over-menu" data-i18n="changeChar">换角色/难度</button>
         <button type="button" class="cta-btn" id="btn-rematch" data-i18n="rematchBtn">再来一局</button>
       </div>
+      <button type="button" class="replay-copy-btn" id="btn-copy-replay-over" data-i18n="copyReplay">📋 复制本局复盘（本地数据）</button>
     </div>
   </div>
 
@@ -1229,6 +1250,8 @@
       callClear: '高远球',
       callBackLob: '背后高挑!',
       callServe: '按「挥拍」发高球 · 「吊球/S」发网前小球',
+      copyReplay: '📋 复制本局复盘（本地数据）',
+      copiedReplay: '✓ 已复制复盘，直接粘贴发我即可',
       winsRecord: (w, s) => `累计胜场 ${w} · 最高评定 ${s} 分`
     },
     'zh-Hant': {
@@ -1289,6 +1312,8 @@
       callClear: '高遠球',
       callBackLob: '背後高挑!',
       callServe: '按「揮拍」發高球 · 「吊球/S」發小球',
+      copyReplay: '📋 複製本局復盤（本機資料）',
+      copiedReplay: '✓ 已複製復盤，直接貼上即可',
       winsRecord: (w, s) => `累計勝場 ${w} · 最高評定 ${s} 分`
     },
     en: {
@@ -1349,6 +1374,8 @@
       callClear: 'CLEAR',
       callBackLob: 'HIGH LOB!',
       callServe: 'SWING: Deep Serve · DROP/S: Short Serve',
+      copyReplay: '📋 Copy Match Telemetry (Local)',
+      copiedReplay: '✓ Replay copied to clipboard',
       winsRecord: (w, s) => `Wins: ${w} · Best Rating: ${s}`
     },
     ko: {
@@ -1409,6 +1436,8 @@
       callClear: '하이 클리어',
       callBackLob: '백핸드 하이로브!',
       callServe: '스윙: 롱서브 · 드롭/S: 숏서브',
+      copyReplay: '📋 경기 리플레이 데이터 복사',
+      copiedReplay: '✓ 복사되었습니다',
       winsRecord: (w, s) => `누적 ${w}승 · 최고 점수 ${s}`
     },
     ja: {
@@ -1469,6 +1498,8 @@
       callClear: 'ハイクリア',
       callBackLob: '背面ハイロブ!',
       callServe: 'スイング: ロング · ドロップ/S: ショート',
+      copyReplay: '📋 試合リプレイ記録をコピー',
+      copiedReplay: '✓ コピーしました',
       winsRecord: (w, s) => `通算 ${w} 勝 · 最高評価 ${s}`
     }
   };
@@ -1595,6 +1626,7 @@
   const r1 = n => Math.round(n * 10) / 10;
 
   // Match & Rally State
+  const GAME_VERSION = '1.10.0';
   let score1 = 0;
   let score2 = 0;
   let server = 1; // 1 = left, 2 = right
@@ -1608,6 +1640,116 @@
   let shakeAmp = 0;
   let netFlex = 0;
   let netFlexVel = 0;
+
+  // 100% Local On-Device Match Replay Telemetry (zero server upload; copied only when user taps Copy!)
+  const matchLog = {
+    startedAt: '',
+    mode: 'ai-pro',
+    p1Char: 'donkey',
+    p2Char: 'robot',
+    rallies: [],
+    activeShots: [],
+    lastNetEvent: '',
+    lastEndReason: 'floor'
+  };
+  function resetMatchLog() {
+    matchLog.startedAt = new Date().toLocaleTimeString('zh-CN', {hour12: false});
+    matchLog.mode = selectedMode;
+    matchLog.p1Char = p1.charId;
+    matchLog.p2Char = p2.charId;
+    matchLog.rallies = [];
+    matchLog.activeShots = [];
+    matchLog.lastNetEvent = '';
+    matchLog.lastEndReason = 'floor';
+  }
+  function logShot(side, kind, sx, sy, vx, vy, airborne) {
+    matchLog.activeShots.push({
+      n: currentRallyHits,
+      s: side === 1 ? 'P1' : 'P2',
+      k: kind,
+      x: Math.round(sx),
+      y: Math.round(sy),
+      vx: r1(vx),
+      vy: r1(vy),
+      air: airborne ? 1 : 0,
+      p1x: Math.round(p1.x),
+      p2x: Math.round(p2.x)
+    });
+    if (matchLog.activeShots.length > 24) matchLog.activeShots.shift();
+  }
+  function commitRallyLog(winnerSide) {
+    const shots = matchLog.activeShots.slice(-6);
+    matchLog.rallies.push({
+      idx: matchLog.rallies.length + 1,
+      w: winnerSide === 1 ? 'P1' : 'P2',
+      sc: `${score1}:${score2}`,
+      hits: currentRallyHits,
+      end: matchLog.lastEndReason || 'floor',
+      net: matchLog.lastNetEvent || '',
+      lx: Math.round(shuttle.x),
+      p1: `${Math.round(p1.x)},${p1.onGround ? 'G' : Math.round(FLOOR_Y - p1.y)}`,
+      p2: `${Math.round(p2.x)},${p2.onGround ? 'G' : Math.round(FLOOR_Y - p2.y)}`,
+      shots
+    });
+    if (matchLog.rallies.length > 24) matchLog.rallies.shift();
+    matchLog.activeShots = [];
+    matchLog.lastNetEvent = '';
+    matchLog.lastEndReason = 'floor';
+    try { localStorage.setItem('donkey.badminton.lastReport', buildMatchReplayText()); } catch {}
+  }
+  function buildMatchReplayText() {
+    const lines = [
+      `[小黑旅·羽毛球复盘 v${GAME_VERSION}] ${matchLog.startedAt}`,
+      `模式:${matchLog.mode} | 角色:${matchLog.p1Char} vs ${matchLog.p2Char} | 比分:${score1}:${score2} | 扣杀:${smashesLanded} | 最长:${longestRally}拍 | 视口:${viewW}x${viewH}@${viewDpr}x`
+    ];
+    for (const r of matchLog.rallies) {
+      const netTag = r.net ? ` [${r.net}]` : '';
+      lines.push(`R${r.idx} ${r.w}赢(${r.sc}) ${r.hits}拍 落点x=${r.lx}(${r.end})${netTag} | P1(${r.p1}) P2(${r.p2})`);
+      for (const sh of r.shots) {
+        lines.push(`  #${sh.n} ${sh.s} ${sh.k}${sh.air ? '(跳)' : ''} @(${sh.x},${sh.y}) v(${sh.vx},${sh.vy}) [P1:${sh.p1x} P2:${sh.p2x}]`);
+      }
+    }
+    if (matchLog.activeShots.length > 0) {
+      lines.push(`R${matchLog.rallies.length + 1} 进行中(${score1}:${score2}) ${currentRallyHits}拍 | 球@(${Math.round(shuttle.x)},${Math.round(shuttle.y)}) P1(${Math.round(p1.x)},${p1.onGround ? 'G' : Math.round(FLOOR_Y - p1.y)}) P2(${Math.round(p2.x)},${p2.onGround ? 'G' : Math.round(FLOOR_Y - p2.y)})`);
+      for (const sh of matchLog.activeShots.slice(-8)) {
+        lines.push(`  #${sh.n} ${sh.s} ${sh.k}${sh.air ? '(跳)' : ''} @(${sh.x},${sh.y}) v(${sh.vx},${sh.vy}) [P1:${sh.p1x} P2:${sh.p2x}]`);
+      }
+    }
+    return lines.join('\n');
+  }
+  function copyTextRobust(text, btn) {
+    const done = () => {
+      if (btn) {
+        btn.classList.add('is-copied');
+        btn.textContent = t('copiedReplay');
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          btn.textContent = t('copyReplay');
+        }, 2200);
+      }
+      showNetToast(t('copiedReplay'), 2200);
+      window.DonkeyArcade?.haptic('light');
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      } catch {}
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
 
   function makePlayer(side, charId) {
     const spec = FIGHTERS[charId] || FIGHTERS.donkey;
@@ -1857,6 +1999,7 @@
     particles = [];
     callouts = [];
     applyTexts();
+    resetMatchLog();
     // Seat 1 always serves first: locally server=1 for Seat 1, server=2 for Seat 2!
     setupServe(netState.seat === 1 ? 1 : 2);
 
@@ -1895,6 +2038,7 @@
     particles = [];
     callouts = [];
     applyTexts();
+    resetMatchLog();
     const divEl = document.getElementById('score-divider');
     if (divEl) divEl.textContent = '7PT';
     setupServe(1);
@@ -2062,6 +2206,7 @@
       }
       currentRallyHits++;
       if (currentRallyHits > longestRally) longestRally = currentRallyHits;
+      logShot(2, p.srv ? (p.k === 'drop' ? 'serve-drop' : 'serve-clear') : (p.k || 'hit'), shuttle.x, shuttle.y, shuttle.vx, shuttle.vy, !p2.onGround);
 
       p2.swingDuration = 19;
       p2.swingTimer = 19;
@@ -2477,6 +2622,7 @@
       shuttle.isSmash = false;
       shuttle.isSuper = false;
       shuttle.lastHitter = plr.side;
+      logShot(plr.side, wantShortServe ? 'serve-drop' : 'serve-clear', shuttle.x, shuttle.y, shuttle.vx, shuttle.vy, false);
       plr.power = Math.min(100, plr.power + 10);
       if (wantShortServe) spawnCallout(shuttle.x, shuttle.y - 14, t('callDrop'), '#3B5249');
       spawnParticles(shuttle.x, shuttle.y, '#FAF7F0', 7, 3.2);
@@ -2700,6 +2846,7 @@
     if (isP1 && selectedMode === 'online') {
       sendNetHit(executedKind, false);
     }
+    logShot(plr.side, executedKind, shuttle.x, shuttle.y, shuttle.vx, shuttle.vy, airborne);
 
     updateScoreHUD();
   }
@@ -2858,6 +3005,7 @@
       p2.celebrate = 1.0;
     }
     server = winnerSide;
+    commitRallyLog(winnerSide);
     updateScoreHUD();
     window.DonkeyArcade?.playSound(winnerSide === 1 ? 'coin' : 'hit');
     window.DonkeyArcade?.haptic(winnerSide === 1 ? 'medium' : 'light');
@@ -3079,6 +3227,7 @@
           if (crossY >= NET_TOP_Y - 2) {
             if (crossY <= NET_TOP_Y + 7) {
               // Hit top white BWF tape cord! Classic dramatic net-cord trickle!
+              matchLog.lastNetEvent = `tape@${Math.round(crossY)}`;
               shuttle.vx *= 0.38;
               shuttle.vy = -Math.max(1.9, Math.abs(shuttle.vy) * 0.28);
               shuttle.y = NET_TOP_Y - 5;
@@ -3089,6 +3238,7 @@
             } else {
               // Blocked by taut net mesh (or illegal under-net fault) -> drops dead on striker's side
               const hitMesh = crossY <= NET_MESH_BOTTOM_Y + 4;
+              matchLog.lastNetEvent = `${hitMesh ? 'mesh' : 'undernet'}@${Math.round(crossY)}`;
               if (hitMesh) netFlexVel += Math.sign(shuttle.vx) * 6.5;
               shuttle.x = prevX < NET_X ? NET_X - 6 : NET_X + 6;
               shuttle.y = crossY;
@@ -3108,15 +3258,18 @@
           spawnParticles(shuttle.x, FLOOR_Y - 3, shuttle.isSuper ? '#B03227' : '#FAF7F0', 10, 3.2);
           // Check in-bounds vs out-of-bounds!
           let winner;
+          matchLog.lastEndReason = 'floor';
           if (shuttle.x < NET_X) {
             // Landed on Left (P1) half: if out past P1 baseline (< COURT_L) and lastHitter was P2, P1 wins OUT call!
             winner = (shuttle.x < COURT_L && shuttle.lastHitter === 2) ? 1 : 2;
             if (shuttle.x < COURT_L && shuttle.lastHitter === 2) {
+              matchLog.lastEndReason = 'out';
               spawnCallout(shuttle.x + 24, FLOOR_Y - 34, 'OUT!', '#B03227');
             }
           } else {
             winner = (shuttle.x > COURT_R && shuttle.lastHitter === 1) ? 2 : 1;
             if (shuttle.x > COURT_R && shuttle.lastHitter === 1) {
+              matchLog.lastEndReason = 'out';
               spawnCallout(shuttle.x - 24, FLOOR_Y - 34, 'OUT!', '#B03227');
             }
           }
@@ -4244,6 +4397,7 @@
     if (copyBtn) copyBtn.hidden = true;
   }
   function openSelectMenu() {
+    clearMatchOverTimer();
     leaveOnlineRoom();
     phase = 'select';
     document.getElementById('screen-pause').hidden = true;
@@ -4256,6 +4410,12 @@
   }
 
   document.getElementById('btn-start').onclick = startMatch;
+  document.getElementById('btn-copy-replay-pause').onclick = e => {
+    copyTextRobust(buildMatchReplayText(), e.currentTarget);
+  };
+  document.getElementById('btn-copy-replay-over').onclick = e => {
+    copyTextRobust(buildMatchReplayText(), e.currentTarget);
+  };
   document.getElementById('btn-rematch').onclick = () => {
     if (selectedMode === 'online') {
       if (!netState.ready) { openOnlineLobby(); return; }
