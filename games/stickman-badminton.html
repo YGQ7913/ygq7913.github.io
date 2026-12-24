@@ -1809,7 +1809,7 @@
   const r1 = n => Math.round(n * 10) / 10;
 
   // Match & Rally State
-  const GAME_VERSION = '1.16.0';
+  const GAME_VERSION = '1.18.0';
   let score1 = 0;
   let score2 = 0;
   let server = 1; // 1 = left, 2 = right
@@ -2032,6 +2032,10 @@
       vy: 0,
       onGround: true,
       walkPhase: 0,
+      airBlend: 0,        // smooth 0..1 visual blend between ground stride & airborne pose
+      squashY: 1,         // spring-damped takeoff stretch / landing cushion squash
+      squashVel: 0,
+      landDip: 0,         // visual hip cushion dip on landing (zero gameplay lock)
       swingTimer: 0,      // > 0 during active swing animation (19 -> 0)
       swingDuration: 19,
       swingMode: 'auto',  // 'auto' | 'drop' | 'super'
@@ -2604,6 +2608,9 @@
     plr.vy = plr.spec.jumpVy;
     plr.onGround = false;
     plr.jumpBuffer = 0;
+    plr.squashY = 1.15;
+    plr.squashVel = 0.035;
+    plr.landDip = 0;
     spawnParticles(plr.x, FLOOR_Y - 2, 'rgba(120,104,84,0.45)', 6, 2.4);
     window.DonkeyArcade?.haptic('light');
   }
@@ -2920,9 +2927,10 @@
 
   function tryConsumeBufferedSwing(plr) {
     if (plr.swingBuffer <= 0 || phase !== 'playing' || rallyState === 'point-pause') return;
-    // Allow snappy swing-cancel on follow-through frames once a hit was already made!
+    // Allow snappy swing-cancel on late follow-through frames (both after a hit OR after a whiffed early swing!)
     const ready = (plr.cooldown <= 0 && plr.swingTimer <= 0) ||
-      (plr.swingConsumed && plr.swingTimer <= 5 && plr.cooldown <= 3);
+      (plr.swingConsumed && plr.swingTimer <= 5 && plr.cooldown <= 3) ||
+      (!plr.swingConsumed && plr.swingTimer <= 4 && plr.cooldown <= 2);
     if (!ready) return;
 
     const resolvedMode = plr.swingBufferMode === 'super'
@@ -2978,30 +2986,35 @@
   }
 
   function checkRacketContact(plr) {
-    if (rallyState !== 'live' || plr.swingTimer <= 0 || plr.swingConsumed) return;
-    // Honest active swing arc (frames 19..5 = ~250ms) so early static follow-through doesn't magnetically catch late balls
-    if (plr.swingTimer < 5) return;
-    if (shuttle.lastHitter === plr.side) return;
+    if (rallyState !== 'live' || plr.swingTimer <= 0 || plr.swingConsumed) return false;
+    // Match active hitbox to full visible racket sweep (frames 19..2) so late visual sweeps NEVER phantom-miss!
+    if (plr.swingTimer < 2) return false;
+    if (shuttle.lastHitter === plr.side) return false;
 
     const d = plr.dir;
     const aboveNetTape = shuttle.y <= NET_TOP_Y - 6;
     // Strict net-plane legality: never reach through the net mesh onto opponent's side!
     // Above the tape, allow tight net kills right up to 2px before NET_X; below the tape, stay 8px on your own side.
     const legalNetMargin = aboveNetTape ? 2 : 8;
-    if (d > 0 && shuttle.x > NET_X - legalNetMargin) return;
-    if (d < 0 && shuttle.x < NET_X + legalNetMargin) return;
+    if (d > 0 && shuttle.x > NET_X - legalNetMargin) return false;
+    if (d < 0 && shuttle.x < NET_X + legalNetMargin) return false;
 
     const shoulderX = plr.x + d * 6;
     const shoulderY = plr.y - 65;
     const relForward = (shuttle.x - shoulderX) * d;
     const relY = shuttle.y - shoulderY;
 
-    // Two physically aligned elliptical racket swing arcs matched to the realistic 50px badminton racket
-    // 1. Forehand / Overhead / Front-dig arc (front reach ~86px, overhead ~80px, low front ~64px)
-    const forehandNorm = ((relForward - 22) / 64) ** 2 + ((relY + 8) / 72) ** 2;
-    // 2. Backhand / Behind-body rescue arc (reaches up to -76px behind shoulder for classic 4399 behind-the-back high lob)
-    const backhandNorm = ((relForward + 24) / 52) ** 2 + ((relY - 4) / 64) ** 2;
-    if (forehandNorm > 1.0 && backhandNorm > 1.0) return;
+    // Two physically aligned elliptical racket swing arcs + low-lunge floor-dig capsule matched to the 50px drawn racket:
+    // Eliminates visual "racket clearly touched the shuttle but registered a miss" blindspots on low drops & fast smashes!
+    const isHumanSide = plr.side === 1 || selectedMode === '2p';
+    const fRx = isHumanSide ? 72 : 66;
+    const fRy = isHumanSide ? 78 : 73;
+    const bRx = isHumanSide ? 58 : 53;
+    const bRy = isHumanSide ? 70 : 65;
+    const forehandNorm = ((relForward - 24) / fRx) ** 2 + ((relY + 4) / fRy) ** 2;
+    const backhandNorm = ((relForward + 25) / bRx) ** 2 + ((relY - 4) / bRy) ** 2;
+    const lowFloorDig = isHumanSide && plr.onGround && shuttle.y >= FLOOR_Y - 58 && relForward >= -22 && relForward <= 86;
+    if (forehandNorm > 1.0 && backhandNorm > 1.0 && !lowFloorDig) return false;
 
     const behindBody = relForward < -18;
     plr.swingBackhand = behindBody;
@@ -3277,6 +3290,7 @@
     logShot(plr.side, executedKind, shuttle.x, shuttle.y, shuttle.vx, shuttle.vy, airborne);
 
     updateScoreHUD();
+    return true;
   }
 
   // Exact 4-substep aerodynamic trajectory solver for AI:
@@ -3629,12 +3643,18 @@
   }
 
   function stepPlayer(plr, moveDir, dt60) {
+    // True framerate-independent exponential acceleration (identical silky feel at 60Hz, 90Hz & 120Hz ProMotion!)
     if (moveDir !== 0) {
-      const accel = Math.min(1, (plr.side === 2 && selectedMode === 'ai-hell' ? 0.78 : (plr.side === 2 && selectedMode === 'ai-master' ? 0.66 : 0.62)) * dt60);
-      plr.vx += (moveDir * plr.spec.speed - plr.vx) * accel;
+      const baseRate = plr.side === 2 && selectedMode === 'ai-hell'
+        ? 1.38
+        : (plr.side === 2 && selectedMode === 'ai-master' ? 1.08 : 0.98);
+      const rate = plr.onGround ? baseRate : baseRate * 0.86;
+      const alpha = 1 - Math.exp(-rate * dt60);
+      plr.vx += (moveDir * plr.spec.speed - plr.vx) * alpha;
       if (plr.onGround) plr.walkPhase += Math.abs(plr.vx) * 0.070 * dt60;
     } else {
-      plr.vx *= Math.pow(0.56, dt60);
+      const friction = plr.onGround ? 0.54 : 0.72;
+      plr.vx *= Math.pow(friction, dt60);
     }
 
     plr.x += plr.vx * dt60;
@@ -3644,26 +3664,62 @@
     if (plr.x < minX) { plr.x = minX; plr.vx = 0; }
     if (plr.x > maxX) { plr.x = maxX; plr.vx = 0; }
 
+    const isHuman = plr.side === 1 || selectedMode === '2p';
+    const jumpHeld = plr.side === 1
+      ? (keys.p1Jump || (selectedMode !== '2p' && keys.p2Jump) || (keys.joyActive && keys.joyDy < -0.52))
+      : (selectedMode === '2p' && keys.p2Jump);
+
     if (!plr.onGround) {
-      // Crisp asymmetric jump arc: snappy rise + fast-fall landing (even snappier after mid-air swing!)
-      // Eliminates sluggish moon-gravity "jump recovery lag" so consecutive jumps feel razor-responsive!
-      const fallMul = plr.vy >= 0 ? (plr.swingConsumed ? 1.68 : 1.45) : 1.0;
-      plr.vy += PLAYER_GRAVITY * fallMul * dt60;
-      plr.y += plr.vy * dt60;
+      // Silky Variable Jump Height (quick tap = crisp nimble hop; hold = full soaring jump smash!)
+      if (isHuman && !jumpHeld && plr.vy < -3.0 && !plr.swingConsumed) {
+        plr.vy *= Math.pow(0.86, dt60);
+      }
+
+      // C1-continuous smoothstep gravity curve + buoyant apex hang + exact Velocity-Verlet integration:
+      // ZERO jagged gravity cliff at apex, identical sub-pixel arc at 60Hz and 120Hz!
+      const prevVy = plr.vy;
+      let gravMul = 1.0;
+      if (Math.abs(prevVy) < 2.6) {
+        // Gentle buoyant apex clarity right at peak jump for effortless smash timing
+        const u = Math.abs(prevVy) / 2.6;
+        gravMul = 0.82 + 0.18 * (u * u * (3 - 2 * u));
+      } else if (prevVy > 0) {
+        // Smooth ramp into snappy fast-fall (even quicker after mid-air swing!)
+        const t = Math.min(1, (prevVy - 2.6) / 5.5);
+        const s = t * t * (3 - 2 * t);
+        const targetFall = plr.swingConsumed ? 1.54 : 1.38;
+        gravMul = 1.0 + (targetFall - 1.0) * s;
+      }
+
+      const accY = PLAYER_GRAVITY * gravMul;
+      plr.vy += accY * dt60;
+      plr.y += (prevVy + plr.vy) * 0.5 * dt60;
+
       if (plr.y >= FLOOR_Y) {
+        const impact = Math.min(1, Math.max(0.25, plr.vy / 13.5));
         plr.y = FLOOR_Y;
         plr.vy = 0;
         plr.onGround = true;
+        // Soft visual knee-absorb cushion (0ms gameplay stun — can re-jump or sprint on the very same frame!)
+        plr.squashY = 1 - 0.14 * impact;
+        plr.squashVel = -0.02 * impact;
+        plr.landDip = 5.5 * impact;
         spawnParticles(plr.x, FLOOR_Y - 1, 'rgba(120,104,84,0.35)', 4, 1.8);
       }
     }
 
+    // Smooth visual pose transitions (zero 1-frame snap on takeoff or landing!)
+    const targetAir = plr.onGround ? 0 : 1;
+    plr.airBlend += (targetAir - plr.airBlend) * (1 - Math.exp(-0.36 * dt60));
+    const springSub = Math.min(1.5, dt60);
+    plr.squashVel += ((1 - plr.squashY) * 0.34 - plr.squashVel * 0.44) * springSub;
+    plr.squashY = Math.max(0.80, Math.min(1.22, plr.squashY + plr.squashVel * springSub));
+    if (plr.landDip > 0.05) plr.landDip *= Math.pow(0.68, dt60);
+    else plr.landDip = 0;
+
     if (plr.swingTimer > 0) plr.swingTimer = Math.max(0, plr.swingTimer - dt60);
     if (plr.cooldown > 0) plr.cooldown = Math.max(0, plr.cooldown - dt60);
     // Hold-to-rejump + generous pre-landing jump buffer: NEVER drops jump inputs on landing!
-    const jumpHeld = plr.side === 1
-      ? (keys.p1Jump || (selectedMode !== '2p' && keys.p2Jump) || (keys.joyActive && keys.joyDy < -0.55))
-      : (selectedMode === '2p' && keys.p2Jump);
     if (plr.onGround && (plr.jumpBuffer > 0 || jumpHeld) && rallyState !== 'point-pause') {
       executeJump(plr);
     } else if (plr.jumpBuffer > 0) {
@@ -3828,6 +3884,12 @@
               window.DonkeyArcade?.playSound('net-hit');
             }
           }
+        }
+
+        // Continuous substep racket-contact check BEFORE floor contact:
+        // Prevents 30+ speed Hell smashes/supers from tunneling right through an active swinging racket onto the floor!
+        if (checkRacketContact(p1) || (selectedMode !== 'online' && checkRacketContact(p2))) {
+          break;
         }
 
         // Floor Contact -> Rally Point Decided!
@@ -4151,21 +4213,26 @@
     ctx.ellipse(x, FLOOR_Y + 4, 22 * shadowScale, 5.2 * shadowScale, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // Articulated body coordinates & gentle dynamic torso lean
+    // Articulated body coordinates, smooth air-blend, squash & stretch, and dynamic torso lean
+    const airB = plr.airBlend ?? (plr.onGround ? 0 : 1);
+    const sy = plr.squashY ?? 1;
+    const sx = 1 / Math.sqrt(sy);
+    const dip = plr.landDip || 0;
     const swingLeanSign = plr.swingBackhand ? -0.14 : 0.13;
-    const lean = Math.max(-0.20, Math.min(0.20, plr.vx * 0.020)) +
+    const airArcLean = airB * d * Math.max(-0.08, Math.min(0.10, -plr.vy * 0.008));
+    const lean = Math.max(-0.22, Math.min(0.22, plr.vx * 0.020 + airArcLean)) +
       (plr.swingTimer > 0 ? d * Math.sin((1 - plr.swingTimer / plr.swingDuration) * Math.PI) * swingLeanSign : 0);
-    const bounceBob = plr.onGround ? Math.abs(Math.sin(plr.walkPhase)) * 2.2 : 0;
+    const bounceBob = (1 - airB) * Math.abs(Math.sin(plr.walkPhase)) * 2.2;
     const hipX = x;
-    const hipY = y - 30 - bounceBob;
+    const hipY = y - 30 - bounceBob + dip;
 
-    // Transform local sprite offsets (relative to hip anchor, facing +X) into rotated world coords
+    // Transform local sprite offsets (relative to hip anchor, facing +X) into rotated + squashed world coords
     const bodyTilt = lean * 0.65 + (plr.celebrate > 0 ? -d * 0.12 : 0);
     const cosT = Math.cos(bodyTilt);
     const sinT = Math.sin(bodyTilt);
     const bodyLocalToWorld = (fracX, fracY) => {
-      const lx = (fracX - spec.hipFracX) * spec.bodyW * d;
-      const ly = (fracY - spec.hipFracY) * spec.bodyH;
+      const lx = (fracX - spec.hipFracX) * spec.bodyW * sx * d;
+      const ly = (fracY - spec.hipFracY) * spec.bodyH * sy;
       return {
         x: hipX + lx * cosT - ly * sinT,
         y: hipY + lx * sinT + ly * cosT
@@ -4181,34 +4248,44 @@
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
 
-    // 1. Articulated Color-Matched Legs + Striped Crew Socks + Retro Court Sneakers (behind shorts hem)
+    // 1. Articulated Color-Matched Legs + Striped Crew Socks + Retro Court Sneakers
+    // Smoothly blends ground stride <-> velocity-driven airborne tuck/scissor/landing reach (ZERO 1-frame snap!)
+    const vyNorm = Math.max(-1, Math.min(1, plr.vy / 11)); // -1 rising, 0 apex scissor, +1 falling reach
     for (const legSign of [-1, 1]) {
       const isBack = legSign === -1;
       const legHipX = hipX + d * (isBack ? -5.5 : 5.5);
       const legHipY = hipY + 1;
-      let kneeX, kneeY, footX, footY;
-      if (!plr.onGround) {
-        // Dynamic airborne jump-smash scissor pose!
-        const forwardLeg = legSign === 1;
-        kneeX = legHipX + d * (forwardLeg ? 11 : -8);
-        kneeY = legHipY + (forwardLeg ? 12 : 14);
-        footX = kneeX + d * (forwardLeg ? 3 : -10);
-        footY = kneeY + (forwardLeg ? 14 : 11);
-      } else if (Math.abs(plr.vx) > 0.45) {
+
+      // Ground stance / running stride pose (with subtle landing knee bend)
+      let gKneeX, gKneeY, gFootX, gFootY;
+      if (Math.abs(plr.vx) > 0.45) {
         const ph = plr.walkPhase + (legSign === 1 ? 0 : Math.PI);
         const stride = Math.sin(ph);
         const lift = Math.max(0, -Math.cos(ph)) * 7.5;
-        kneeX = legHipX + stride * 10 + d * 2.5;
-        kneeY = legHipY + 14.5 - lift * 0.45;
-        footX = legHipX + stride * 15;
-        footY = y - lift;
+        gKneeX = legHipX + stride * 10 + d * 2.5;
+        gKneeY = legHipY + 14.5 - lift * 0.45 + dip * 0.35;
+        gFootX = legHipX + stride * 15;
+        gFootY = y - lift;
       } else {
-        // Athletic ready stance
-        kneeX = legHipX + d * (isBack ? -2 : 4);
-        kneeY = legHipY + 14.5;
-        footX = legHipX + d * (isBack ? -4 : 5);
-        footY = y;
+        gKneeX = legHipX + d * (isBack ? -2 - dip * 0.45 : 4 + dip * 0.55);
+        gKneeY = legHipY + 14.5 - dip * 0.2;
+        gFootX = legHipX + d * (isBack ? -4 : 5);
+        gFootY = y;
       }
+
+      // Dynamic velocity-driven airborne pose: takeoff push -> apex scissor-kick -> extended landing reach!
+      const forwardLeg = legSign === 1;
+      const apexAmt = Math.max(0, 1 - Math.abs(vyNorm));
+      const fallAmt = Math.max(0, vyNorm);
+      const aKneeX = legHipX + d * (forwardLeg ? (5 + apexAmt * 7 - fallAmt * 2) : (-3 - apexAmt * 6 + fallAmt * 2));
+      const aKneeY = legHipY + (forwardLeg ? (13 - apexAmt * 2 + fallAmt * 3) : (14 + apexAmt * 0.5 + fallAmt * 2));
+      const aFootX = aKneeX + d * (forwardLeg ? (1 + apexAmt * 3 + fallAmt * 2) : (-4 - apexAmt * 7 + fallAmt * 4));
+      const aFootY = aKneeY + (forwardLeg ? (13 - apexAmt * 1 + fallAmt * 3) : (12 - apexAmt * 1.5 + fallAmt * 3.5));
+
+      const kneeX = gKneeX + (aKneeX - gKneeX) * airB;
+      const kneeY = gKneeY + (aKneeY - gKneeY) * airB;
+      const footX = gFootX + (aFootX - gFootX) * airB;
+      const footY = gFootY + (aFootY - gFootY) * airB;
 
       const fillCol = isBack ? spec.limbDark : spec.limbColor;
       drawInkedLimb(legHipX, legHipY, kneeX, kneeY, 5.2, fillCol);
@@ -4238,8 +4315,10 @@
       drawCourtSneaker(footX, footY, d, spec, isBack);
     }
 
-    // 2. Non-racket balance arm (drawn naturally behind torso from back sleeve!)
-    const offArmAng = !plr.onGround ? -d * 0.78 : -d * 0.42 - Math.sin(plr.walkPhase) * 0.25;
+    // 2. Non-racket balance arm (smoothly blended between ground stride & airborne poise!)
+    const groundOffArm = -d * 0.42 - Math.sin(plr.walkPhase) * 0.25;
+    const airOffArm = -d * (0.76 - vyNorm * 0.16);
+    const offArmAng = groundOffArm + (airOffArm - groundOffArm) * airB;
     const offElbX = backSh.x + Math.sin(offArmAng) * 12;
     const offElbY = backSh.y + 11;
     const offHandX = offElbX + Math.sin(offArmAng) * 10 - d * 3;
@@ -4363,12 +4442,12 @@
     ctx.fill();
     ctx.stroke();
 
-    // 3. Hand-Painted Watercolor Head + Vintage Polo Jersey + Shorts (seamless unified upper body!)
+    // 3. Hand-Painted Watercolor Head + Vintage Polo Jersey + Shorts (with silky area-preserving squash & stretch!)
     const bodyImg = imgs[spec.bodySprite];
     ctx.save();
     ctx.translate(hipX, hipY);
     ctx.rotate(bodyTilt);
-    ctx.scale(d, 1); // Sprites naturally face RIGHT (+1); flip cleanly for P2 (-1)
+    ctx.scale(d * sx, sy); // Sprites naturally face RIGHT (+1); flip cleanly for P2 (-1) + spring squash/stretch!
     if (bodyImg && bodyImg.complete && bodyImg.naturalWidth > 0) {
       ctx.drawImage(
         bodyImg,
@@ -5057,13 +5136,14 @@
 
   window.addEventListener('donkey-arcade-restart', () => startMatch());
 
-  // Smooth 60/120Hz Delta-Time Game Loop (EMA-filtered frame pacing eliminates iOS WKWebView micro-stutter!)
+  // Glass-Smooth 60/120Hz ProMotion Delta-Time Game Loop (crisp low-lag pacing, zero rubber-band wobble!)
   let lastTime = performance.now();
   let smoothMs = 16.6667;
   function frameLoop(now) {
-    const rawMs = Math.min(34, Math.max(4, now - lastTime));
+    const rawMs = Math.min(28, Math.max(3, now - lastTime));
     lastTime = now;
-    smoothMs = smoothMs * 0.72 + rawMs * 0.28;
+    // Fast adaptation for Apple ProMotion 60Hz <-> 120Hz transitions without multi-frame lag
+    smoothMs = Math.abs(rawMs - smoothMs) > 6 ? rawMs : (smoothMs * 0.30 + rawMs * 0.70);
     const dt60 = smoothMs / 16.6667;
     if (phase === 'playing') update(dt60);
     render();
