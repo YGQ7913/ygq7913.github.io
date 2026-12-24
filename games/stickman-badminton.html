@@ -1114,7 +1114,7 @@
   const NET_TOP_Y = FLOOR_Y - NET_HEIGHT;        // 340 (real 1.52m BWF net)
   const NET_MESH_BOTTOM_Y = NET_TOP_Y + 48;      // 388 (real 0.76m mesh, open below)
   const SAFE_APEX_Y = 76;                        // Target max arc height (below top HUD, zero ceiling bounce!)
-  const PLAYER_GRAVITY = 0.62;
+  const PLAYER_GRAVITY = 0.74;
   const AERO_DRAG = 0.00215;                     // Authentic goose-feather aerodynamic drag
   const GRAVITY = 0.34;
   const WIN_POINTS = 7;
@@ -1124,7 +1124,7 @@
       id: 'donkey',
       bodySprite: 'bodyDonkey',
       speed: 9.2,
-      jumpVy: -11.0,
+      jumpVy: -12.0,
       smashMul: 1.05,
       cooldown: 15,
       bandColor: '#B03227',
@@ -1147,7 +1147,7 @@
       id: 'westie',
       bodySprite: 'bodyWestie',
       speed: 10.3,
-      jumpVy: -11.6,
+      jumpVy: -12.65,
       smashMul: 0.97,
       cooldown: 13,
       bandColor: '#4E7A63',
@@ -1170,7 +1170,7 @@
       id: 'robot',
       bodySprite: 'bodyRobot',
       speed: 8.4,
-      jumpVy: -10.4,
+      jumpVy: -11.4,
       smashMul: 1.18,
       cooldown: 17,
       bandColor: '#C68B2C',
@@ -1626,7 +1626,7 @@
   const r1 = n => Math.round(n * 10) / 10;
 
   // Match & Rally State
-  const GAME_VERSION = '1.14.0';
+  const GAME_VERSION = '1.15.0';
   let score1 = 0;
   let score2 = 0;
   let server = 1; // 1 = left, 2 = right
@@ -2321,7 +2321,7 @@
 
   function queueJump(plr) {
     if (phase !== 'playing' || rallyState === 'point-pause') return;
-    plr.jumpBuffer = 10; // ~166ms landing/combo buffer
+    plr.jumpBuffer = 18; // generous ~300ms pre-landing buffer so rapid jump presses NEVER get dropped!
     if (plr.onGround) executeJump(plr);
   }
 
@@ -2584,30 +2584,33 @@
     const maxAllowedDepth = (COURT_R - 22) - NET_X; // 392px
     const depth = Math.max(180, Math.min(maxAllowedDepth - 22, targetDepth));
     const isHell = selectedMode === 'ai-hell';
-    const speed = isHell ? 18.0 : 15.2;
+    const baseSpeed = isHell ? 18.0 : 15.2;
     const minFrames = isHell ? 17 : 22;
     const clearLimitY = NET_TOP_Y - 12;
 
-    // Solve angle in [-0.72, 0.015] rad (strictly flat or slightly lifted, NEVER downward smash!)
+    // Solve angle in [-0.78, 0.015] rad across full & compact speeds (strictly flat/lifted, NEVER downward smash!)
+    const candidateSpeeds = sy > NET_TOP_Y - 6 ? [baseSpeed, baseSpeed * 0.76, baseSpeed * 0.62] : [baseSpeed];
     let best = null;
     let bestScore = Infinity;
-    for (let i = 0; i <= 24; i++) {
-      const ang = -0.72 + (i / 24) * 0.735;
-      const vx = d * Math.cos(ang) * speed;
-      const vy = Math.sin(ang) * speed;
-      const r = simShotTrajectory(sx, sy, vx, vy, d);
-      const actualDepth = (r.landX - NET_X) * d;
-      const netClear = r.netY !== null ? (NET_TOP_Y - r.netY) : -99;
-      const apexOver = Math.max(0, SAFE_APEX_Y - r.minY);
-      const score = (netClear < 11 ? (11 - netClear) * 80 : 0)
-        + apexOver * 35
-        + (actualDepth > maxAllowedDepth ? (actualDepth - maxAllowedDepth) * 45 : 0)
-        + (actualDepth < 140 ? (140 - actualDepth) * 35 : 0)
-        + (r.frames < minFrames ? (minFrames - r.frames) * 20 : 0)
-        + Math.abs(actualDepth - depth);
-      if (score < bestScore) {
-        bestScore = score;
-        best = {vx, vy, r};
+    for (const speed of candidateSpeeds) {
+      for (let i = 0; i <= 24; i++) {
+        const ang = -0.78 + (i / 24) * 0.795;
+        const vx = d * Math.cos(ang) * speed;
+        const vy = Math.sin(ang) * speed;
+        const r = simShotTrajectory(sx, sy, vx, vy, d);
+        const actualDepth = (r.landX - NET_X) * d;
+        const netClear = r.netY !== null ? (NET_TOP_Y - r.netY) : -99;
+        const apexOver = Math.max(0, SAFE_APEX_Y - r.minY);
+        const score = (netClear < 11 ? (11 - netClear) * 80 : 0)
+          + apexOver * 35
+          + (actualDepth > maxAllowedDepth ? (actualDepth - maxAllowedDepth) * 45 : 0)
+          + (actualDepth < 140 ? (140 - actualDepth) * 35 : 0)
+          + (r.frames < minFrames ? (minFrames - r.frames) * 20 : 0)
+          + Math.abs(actualDepth - depth);
+        if (score < bestScore) {
+          bestScore = score;
+          best = {vx, vy, r};
+        }
       }
     }
     if (!best || best.r.netY === null || best.r.netY > clearLimitY + 2 || best.r.minY < SAFE_APEX_Y) {
@@ -2810,9 +2813,9 @@
       shuttle.vy = launch.vy;
       shuttle.isSmash = true;
       shuttle.isSuper = true;
-      hitStopTimer = 0.065;
-      shakeTimer = 0.24;
-      shakeAmp = 7.5;
+      hitStopTimer = 0.022;
+      shakeTimer = 0.20;
+      shakeAmp = 6.5;
       if (isP1) smashesLanded++;
       spawnParticles(shuttle.x, shuttle.y, '#B03227', 18, 6.2);
       spawnCallout(shuttle.x, shuttle.y - 18, t('callSuper'), '#B03227');
@@ -2878,9 +2881,9 @@
       shuttle.isSmash = true;
       shuttle.isSuper = false;
       plr.power = Math.min(100, plr.power + 24);
-      hitStopTimer = highApex ? 0.044 : 0.026;
-      shakeTimer = highApex ? 0.15 : 0.09;
-      shakeAmp = highApex ? 4.6 : 2.8;
+      hitStopTimer = highApex ? 0.014 : 0.008;
+      shakeTimer = highApex ? 0.13 : 0.08;
+      shakeAmp = highApex ? 4.2 : 2.6;
       if (isP1) smashesLanded++;
       const label = (!airborne || nearNet) ? t('callKill') : highApex ? t('callSmash') : t('callDriveSmash');
       spawnParticles(shuttle.x, shuttle.y, '#D96B27', 13, 5.0);
@@ -3134,9 +3137,9 @@
         p2.aiMoveAxis = Math.sign(deltaX) * urgency * speedFactor;
       }
 
-      // Proactive Jump Smash timing: leap ~12-16 frames before shuttle reaches apex strike zone so AI crushes it at peak jump!
+      // Proactive Jump Smash timing: leap ~11-14 frames before shuttle reaches apex strike zone (matched to snappy 0.74 gravity!)
       const distToShuttleX = Math.abs(shuttle.x - p2.x);
-      const timedAirJump = huntingJumpSmash && pred.airFrames <= 15 && pred.airFrames >= 4
+      const timedAirJump = huntingJumpSmash && pred.airFrames <= 13 && pred.airFrames >= 4
         && Math.abs((pred.airX + 14) - p2.x) < (tier === 1 ? 42 : 68);
       const directHighBall = !shuttle.isSmash && Math.abs(shuttle.vx) < (tier === 3 ? 18.5 : 16.5) && shuttle.vy < 5.2 && shuttle.vy > -6.0
         && shuttle.y < NET_TOP_Y - (tier === 3 ? 8 : 14) && shuttle.y > 96
@@ -3322,7 +3325,10 @@
     if (plr.x > maxX) { plr.x = maxX; plr.vx = 0; }
 
     if (!plr.onGround) {
-      plr.vy += PLAYER_GRAVITY * dt60;
+      // Crisp asymmetric jump arc: snappy rise + fast-fall landing (even snappier after mid-air swing!)
+      // Eliminates sluggish moon-gravity "jump recovery lag" so consecutive jumps feel razor-responsive!
+      const fallMul = plr.vy >= 0 ? (plr.swingConsumed ? 1.68 : 1.45) : 1.0;
+      plr.vy += PLAYER_GRAVITY * fallMul * dt60;
       plr.y += plr.vy * dt60;
       if (plr.y >= FLOOR_Y) {
         plr.y = FLOOR_Y;
@@ -3334,9 +3340,15 @@
 
     if (plr.swingTimer > 0) plr.swingTimer = Math.max(0, plr.swingTimer - dt60);
     if (plr.cooldown > 0) plr.cooldown = Math.max(0, plr.cooldown - dt60);
-    if (plr.jumpBuffer > 0) {
-      if (plr.onGround) executeJump(plr);
-      else plr.jumpBuffer = Math.max(0, plr.jumpBuffer - dt60);
+    // Hold-to-rejump + generous pre-landing jump buffer: NEVER drops jump inputs on landing!
+    const jumpHeld = plr.side === 1
+      ? (keys.p1Jump || (selectedMode !== '2p' && keys.p2Jump) || (keys.joyActive && keys.joyDy < -0.55))
+      : (selectedMode === '2p' && keys.p2Jump);
+    if (plr.onGround && (plr.jumpBuffer > 0 || jumpHeld) && rallyState !== 'point-pause') {
+      executeJump(plr);
+    } else if (plr.jumpBuffer > 0) {
+      // Decay jumpBuffer at real 60Hz time (not sped-up Hell simDt) so buffer stays full 300ms!
+      plr.jumpBuffer = Math.max(0, plr.jumpBuffer - Math.min(dt60, 1.0));
     }
     if (plr.swingBuffer > 0) {
       tryConsumeBufferedSwing(plr);
@@ -3348,9 +3360,10 @@
   function update(dt60) {
     if (phase !== 'playing') return;
 
+    // Micro impact pause ONLY holds shuttle flight for 1 frame — NEVER freezes player jumping or movement mid-air!
+    const shuttleFrozen = hitStopTimer > 0;
     if (hitStopTimer > 0) {
-      hitStopTimer -= dt60 / 60;
-      return;
+      hitStopTimer = Math.max(0, hitStopTimer - dt60 / 60);
     }
     if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt60 / 60);
 
@@ -3444,7 +3457,7 @@
 
       // 4-5 aerodynamic physics substeps to prevent high-speed smash tunneling (5 in Hell Turbo mode)
       const subSteps = isHellMode ? 5 : 4;
-      const subDt = simDt / subSteps;
+      const subDt = shuttleFrozen ? 0 : (simDt / subSteps);
       for (let s = 0; s < subSteps; s++) {
         const prevX = shuttle.x;
         const prevY = shuttle.y;
@@ -4449,13 +4462,13 @@
     // 2) Any brisk upward flick (>4.5px) while above -0.22 ALSO jumps even if thumb stayed slightly high;
     // 3) Re-arms cleanly whenever thumb dips below -0.20 OR after landing cleanly on ground!
     const nowMs = performance.now();
-    const canRetrigger = nowMs - joyLastJumpAt > 170;
+    const canRetrigger = nowMs - joyLastJumpAt > 120;
     if (keys.joyDy > -0.20) {
       keys.joyJumpLatched = false;
     }
     const pushJump = keys.joyDy < -0.40 && !keys.joyJumpLatched;
-    const flickJump = upwardFlickPx > 4.5 && keys.joyDy < -0.22 && canRetrigger;
-    const holdRepeatJump = keys.joyDy < -0.72 && p1.onGround && canRetrigger && (nowMs - joyLastJumpAt > 260);
+    const flickJump = upwardFlickPx > 4.2 && keys.joyDy < -0.22 && canRetrigger;
+    const holdRepeatJump = keys.joyDy < -0.58 && p1.onGround && canRetrigger;
     if (pushJump || flickJump || holdRepeatJump) {
       keys.joyJumpLatched = true;
       joyLastJumpAt = nowMs;
