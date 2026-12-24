@@ -1635,6 +1635,7 @@
       power: 0,           // 0..100 rage meter
       celebrate: 0,
       aiTargetX: 705,
+      aiMoveAxis: 0,
       aiReactionDelay: 0,
       aiReactPause: 0
     };
@@ -1811,7 +1812,8 @@
   }
 
   function pickOpponentChar(p1Char, mode) {
-    if (mode === 'ai-hell' || mode === 'ai-master') return p1Char === 'robot' ? 'donkey' : 'robot';
+    if (mode === 'ai-hell') return p1Char === 'westie' ? 'donkey' : 'westie';
+    if (mode === 'ai-master') return p1Char === 'robot' ? 'donkey' : 'robot';
     if (mode === 'ai-easy') return p1Char === 'westie' ? 'donkey' : 'westie';
     return p1Char === 'donkey' ? 'robot' : 'donkey';
   }
@@ -2417,7 +2419,7 @@
     if (phase !== 'playing' || rallyState === 'point-pause') return;
     const normMode = (mode === 'super' || mode === true)
       ? (plr.power >= 100 ? 'super' : 'auto')
-      : (mode === 'drop' ? 'drop' : 'auto');
+      : (mode === 'drop' ? 'drop' : mode === 'clear' ? 'clear' : 'auto');
 
     // If an active swing hasn't hit yet and the user taps Drop/Super simultaneously, upgrade its intent immediately!
     if (plr.swingTimer > 12 && !plr.swingConsumed) {
@@ -2426,8 +2428,8 @@
         plr.swingSuper = true;
         return;
       }
-      if (normMode === 'drop' && plr.swingMode === 'auto') {
-        plr.swingMode = 'drop';
+      if ((normMode === 'drop' || normMode === 'clear') && plr.swingMode === 'auto') {
+        plr.swingMode = normMode;
         return;
       }
     }
@@ -2455,8 +2457,8 @@
     plr.swingSuper = resolvedMode === 'super';
     plr.swingBackhand = rallyState === 'live' && ((shuttle.x - plr.x) * plr.dir < -18);
     plr.swingConsumed = false;
-    const hellCdTrim = (plr.side === 2 && selectedMode === 'ai-hell') ? 4 : 0;
-    plr.cooldown = Math.max(7, plr.spec.cooldown - 4 - hellCdTrim);
+    const hellCdTrim = (plr.side === 2 && selectedMode === 'ai-hell') ? 5 : 0;
+    plr.cooldown = Math.max(5, plr.spec.cooldown - 4 - hellCdTrim);
 
     // Serve: Swing = Deep High Serve; Drop/S = Deceptive Tight Short Serve!
     if (rallyState === 'serve' && server === plr.side) {
@@ -2539,6 +2541,7 @@
     const moveForward = isP1 ? (activeMove1 > 0.25) : (activeMove2 < 0);
     const joyDownDrop = isP1 && keys.joyActive && keys.joyDy > 0.48;
     const explicitDrop = plr.swingMode === 'drop' || joyDownDrop;
+    const explicitClear = plr.swingMode === 'clear';
 
     // Behind-the-body rescue check:
     // Behind your body on the ground or deep behind head while jumping -> classic 4399 steep HIGH LOB!
@@ -2555,11 +2558,12 @@
     const timingMul = isSweetSpot ? 1.0 : 0.91;
 
     let executedKind = 'clear';
+    const bossSmashMul = (!isP1 && selectedMode === 'ai-hell') ? 1.10 : 1.0;
 
     if (superActive) {
       plr.power = 0;
       executedKind = 'super';
-      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, 29.0 * plr.spec.smashMul, 11);
+      const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, 29.0 * plr.spec.smashMul * bossSmashMul, 11);
       shuttle.vx = launch.vx;
       shuttle.vy = launch.vy;
       shuttle.isSmash = true;
@@ -2585,6 +2589,22 @@
       spawnCallout(shuttle.x, shuttle.y - 15, t('callDrop'), '#3B5249');
       window.DonkeyArcade?.playSound('racket-drop');
       window.DonkeyArcade?.haptic('light');
+    } else if (explicitClear) {
+      // Explicit Deep Baseline Clear (fast-arc crisp clear right over a net-camper's head!)
+      executedKind = 'clear';
+      const deepClearDepth = (!isP1 && selectedMode === 'ai-hell')
+        ? (335 + Math.random() * 40)
+        : (305 + Math.random() * 48);
+      const launch = solveClearShot(shuttle.x, shuttle.y, d, deepClearDepth, false);
+      shuttle.vx = launch.vx;
+      shuttle.vy = launch.vy;
+      shuttle.isSmash = false;
+      shuttle.isSuper = false;
+      plr.power = Math.min(100, plr.power + 15);
+      spawnParticles(shuttle.x, shuttle.y, '#FAF7F0', 8, 3.2);
+      if (Math.random() < 0.35) spawnCallout(shuttle.x, shuttle.y - 14, t('callClear'), '#4A433C');
+      window.DonkeyArcade?.playSound('racket-clear');
+      window.DonkeyArcade?.haptic('medium');
     } else if (behindHighLob) {
       // 4399 Signature BEHIND-THE-BODY HIGH-ANGLE LOB (背后高挑 / 反手挑高球)!
       executedKind = 'backlob';
@@ -2602,7 +2622,7 @@
       // True Smash / Steep Net Kill — guaranteed to clear net tape cleanly!
       executedKind = 'smash';
       const highApex = airborne && shuttle.y < NET_TOP_Y - 12;
-      const rawSpd = (highApex ? (24.5 + Math.random() * 1.4) : (22.0 + Math.random() * 1.2)) * plr.spec.smashMul * timingMul;
+      const rawSpd = (highApex ? (24.5 + Math.random() * 1.4) : (22.0 + Math.random() * 1.2)) * plr.spec.smashMul * timingMul * bossSmashMul;
       const launch = solveSmashOrDrive(shuttle.x, shuttle.y, d, rawSpd, nearNet ? 8 : 12);
       shuttle.vx = launch.vx;
       shuttle.vy = launch.vy;
@@ -2662,19 +2682,19 @@
       window.DonkeyArcade?.haptic('medium');
     }
 
-    // Hell Boss builds rage 35% faster for relentless Thunder Smash pressure!
+    // Hell Boss builds rage faster for relentless Thunder Smash pressure!
     if (!isP1 && selectedMode === 'ai-hell' && executedKind !== 'super') {
-      plr.power = Math.min(100, plr.power + 7);
+      plr.power = Math.min(100, plr.power + 10);
     }
 
-    // Realistic AI human reaction pause when P1 plays a deceptive Drop Shot, Jump Smash, or Super Smash!
+    // Calibrated AI reaction pause across the 4 difficulty tiers (Easy -> Pro -> Master -> Hell)
     if (isP1 && selectedMode !== '2p' && selectedMode !== 'online' && (executedKind === 'drop' || executedKind === 'smash' || executedKind === 'super')) {
       const tier = selectedMode === 'ai-easy' ? 0 : selectedMode === 'ai-pro' ? 1 : selectedMode === 'ai-hell' ? 3 : 2;
       p2.aiReactPause = executedKind === 'drop'
-        ? (tier === 0 ? 17 : tier === 1 ? 11 : tier === 2 ? 6 : 0)
+        ? (tier === 0 ? 18 : tier === 1 ? 7 : tier === 2 ? 3 : 0)
         : executedKind === 'super'
-          ? (tier === 0 ? 16 : tier === 1 ? 11 : tier === 2 ? 7 : 1)
-          : (tier === 0 ? 14 : tier === 1 ? 8 : tier === 2 ? 5 : 0);
+          ? (tier === 0 ? 16 : tier === 1 ? 7 : tier === 2 ? 4 : 0)
+          : (tier === 0 ? 14 : tier === 1 ? 5 : tier === 2 ? 2 : 0);
     }
 
     if (isP1 && selectedMode === 'online') {
@@ -2684,33 +2704,41 @@
     updateScoreHUD();
   }
 
-  // Predict shuttle landing X on right court via fast aerodynamic forward simulation
+  // Exact 4-substep aerodynamic prediction of where shuttle enters AI's optimal strike height
+  // (matches physics 1:1 so steep fast net kills are NEVER under-predicted by 50+ px!)
   function predictShuttleTargetForAI() {
     let sx = shuttle.x;
     let sy = shuttle.y;
     let svx = shuttle.vx;
     let svy = shuttle.vy;
-    for (let step = 0; step < 120; step++) {
-      const spd = Math.hypot(svx, svy);
-      const drag = AERO_DRAG * spd;
-      svx -= svx * drag;
-      svy += GRAVITY - svy * drag;
-      sx += svx;
-      sy += svy;
-      if (sy >= FLOOR_Y - 68 && svy > 0) break;
+    const targetY = shuttle.isSmash ? (FLOOR_Y - 46) : (FLOOR_Y - 68);
+    for (let step = 0; step < 150; step++) {
+      for (let s = 0; s < 4; s++) {
+        const dt = 0.25;
+        const spd = Math.hypot(svx, svy);
+        const drag = AERO_DRAG * spd;
+        svx -= svx * drag * dt;
+        svy += (GRAVITY - svy * drag) * dt;
+        sx += svx * dt;
+        sy += svy * dt;
+        if (sy >= targetY && svy > 0) {
+          return Math.max(NET_X + 38, Math.min(COURT_R - 22, sx));
+        }
+      }
     }
-    return Math.max(NET_X + 44, Math.min(COURT_R - 22, sx));
+    return Math.max(NET_X + 38, Math.min(COURT_R - 22, sx));
   }
 
   function updateAI(dt60) {
     if (selectedMode === '2p') return;
     const tier = selectedMode === 'ai-easy' ? 0 : selectedMode === 'ai-pro' ? 1 : selectedMode === 'ai-hell' ? 3 : 2;
+    p2.aiMoveAxis = 0;
 
     if (rallyState === 'serve') {
       if (server === 2) {
         p2.aiReactionDelay -= dt60;
         if (p2.aiReactionDelay <= 0) {
-          triggerSwing(p2, Math.random() < (tier === 3 ? 0.38 : 0.25) ? 'drop' : 'auto');
+          triggerSwing(p2, Math.random() < (tier === 3 ? 0.42 : 0.25) ? 'drop' : 'auto');
         }
       }
       return;
@@ -2719,80 +2747,97 @@
 
     if (p2.aiReactPause > 0) {
       p2.aiReactPause = Math.max(0, p2.aiReactPause - dt60);
-      p2.vx *= 0.82;
       return;
     }
 
-    const incoming = shuttle.vx > 0 || shuttle.x > NET_X - 20;
+    const incoming = shuttle.vx > 0 || shuttle.x > NET_X - 24;
+    const p1AtNet = p1.x > 325;
+    const speedFactor = tier === 0 ? 0.60 : tier === 1 ? 0.84 : tier === 2 ? 1.00 : 1.22;
+
     if (!incoming) {
-      // Recover toward smart base court center (classic badminton footwork!)
-      const homeX = tier === 3 ? 668 : 695;
-      const diff = homeX - p2.x;
-      if (Math.abs(diff) > 12) {
-        p2.vx = Math.sign(diff) * p2.spec.speed * (tier === 0 ? 0.58 : tier === 3 ? 1.02 : 0.82);
-      } else {
-        p2.vx *= 0.7;
+      // Dynamic defensive base recovery: tighten forward if P1 is camping at the net ready to kill!
+      const baseHome = tier === 3 ? (p1AtNet ? 598 : 648) : (tier === 2 ? (p1AtNet ? 618 : 668) : (tier === 1 ? (p1AtNet ? 640 : 688) : 695));
+      const diff = baseHome - p2.x;
+      if (Math.abs(diff) > 10) {
+        p2.aiMoveAxis = Math.sign(diff) * Math.min(1, Math.abs(diff) / 36) * (tier === 0 ? 0.56 : speedFactor * 0.94);
       }
       return;
     }
 
     const predictedX = predictShuttleTargetForAI();
-    // Stand ~20px behind contact point so shuttle arrives in front of AI's forehand/overhead!
-    const idealStandX = Math.min(COURT_R - 20, predictedX + (tier === 3 ? 16 : 20));
-    const speedFactor = tier === 0 ? 0.54 : tier === 1 ? 0.72 : tier === 2 ? 0.88 : 1.06;
+    // Stand slightly behind contact point (tighter on fast smashes so low dig lands right in front of racket!)
+    const standOffset = shuttle.isSmash ? (tier === 3 ? 10 : 14) : (tier === 3 ? 16 : 20);
+    const idealStandX = Math.max(NET_X + 36, Math.min(COURT_R - 22, predictedX + standOffset));
     const deltaX = idealStandX - p2.x;
 
-    if (Math.abs(deltaX) > (tier === 3 ? 6 : 10)) {
-      p2.vx = Math.sign(deltaX) * Math.min(Math.abs(deltaX) * (tier === 3 ? 0.34 : 0.25), p2.spec.speed * speedFactor);
-    } else {
-      p2.vx *= 0.65;
+    if (Math.abs(deltaX) > (tier === 3 ? 4 : 8)) {
+      const urgency = Math.min(1, Math.abs(deltaX) / (tier === 3 ? 16 : 28));
+      p2.aiMoveAxis = Math.sign(deltaX) * urgency * speedFactor;
     }
 
-    // Decide Jump Smash on high balls in AI court!
+    // Decide Jump Smash ONLY on genuine high floaty balls/clears (vx < 11.5, vy < 2.8, !isSmash) —
+    // NEVER jump over fast downward smashes or flat line drives!
     const distToShuttleX = Math.abs(shuttle.x - p2.x);
-    if (tier >= 1 && p2.onGround && shuttle.x > NET_X + (tier === 3 ? 44 : 60) &&
-        distToShuttleX < (tier === 3 ? 84 : 74) && shuttle.y < NET_TOP_Y - (tier === 3 ? 12 : 20) && shuttle.y > 105 && shuttle.vy > -3.5) {
-      if (Math.random() < (tier === 3 ? 0.92 : tier === 2 ? 0.82 : 0.42)) {
+    const isFloatyHighBall = !shuttle.isSmash && Math.abs(shuttle.vx) < 11.5 && shuttle.vy < 2.8 && shuttle.vy > -3.8
+      && shuttle.y < NET_TOP_Y - (tier === 3 ? 14 : 20) && shuttle.y > 105;
+    if (tier >= 1 && p2.onGround && shuttle.x > NET_X + (tier === 3 ? 42 : 58) &&
+        distToShuttleX < (tier === 3 ? 82 : 74) && isFloatyHighBall) {
+      if (Math.random() < (tier === 3 ? 0.95 : tier === 2 ? 0.84 : 0.45)) {
         triggerJump(p2);
       }
     }
 
-    // Swing when shuttle enters strike envelope
-    const dx = shuttle.x - (p2.x - 6);
-    const dy = shuttle.y - (p2.y - 65);
-    if (shuttle.x > NET_X + 6 && dx < 38 && dx > -80 && dy > -76 && dy < 66) {
-      if (tier === 0 && shuttle.isSmash && Math.random() < 0.24) return;
+    // Exact dual-ellipse racket strike check (with 0.5-frame velocity lead) so AI NEVER whiffs early on steep net smashes!
+    const leadX = shuttle.x + shuttle.vx * 0.5;
+    const leadY = shuttle.y + shuttle.vy * 0.5;
+    const shX = p2.x - 6;
+    const shY = p2.y - 65;
+    const relFwd = (shX - leadX); // P2 faces -1
+    const relY = leadY - shY;
+    const inForehand = ((relFwd - 22) / 64) ** 2 + ((relY + 8) / 72) ** 2 <= 1.06;
+    const inBackhand = ((relFwd + 24) / 52) ** 2 + ((relY - 4) / 64) ** 2 <= 1.04;
+    const aboveTape = shuttle.y <= NET_TOP_Y - 6;
+    const legalSide = shuttle.x > NET_X + (aboveTape ? 2 : 8);
+
+    if (shuttle.lastHitter !== 2 && legalSide && (inForehand || inBackhand)) {
+      if (tier === 0 && shuttle.isSmash && Math.random() < 0.30) return;
       if (tier >= 1 && p2.power >= 100) {
         triggerSwing(p2, 'super');
       } else if (tier === 3) {
-        // Hell Boss reads P1's exact court position to run P1 front-to-back relentlessly!
-        const p1DeepBack = p1.x < 235;
-        const p1AtNet = p1.x > 330;
+        // 🔥 Hell Boss: ALWAYS smash/kill high balls FIRST, surgically punish net-campers on low balls with deep clears,
+        // and slice razor-tight hairpin drops when P1 retreats to backcourt!
+        const p1DeepBack = p1.x < 245;
         const canPunishSmash = !p2.onGround || shuttle.y <= NET_TOP_Y - 6;
-        if (canPunishSmash && !p1AtNet && Math.random() < 0.78) {
-          triggerSwing(p2, 'auto'); // blistering jump smash / net kill
-        } else if (p1DeepBack && Math.random() < 0.72) {
-          triggerSwing(p2, 'drop'); // surgical hairpin drop when P1 is pinned deep!
-        } else if (p1AtNet) {
-          // Force deep clear over P1's head when P1 crowds the net!
-          const savedRight = keys.p2Right;
-          keys.p2Right = true;
-          triggerSwing(p2, 'auto');
-          keys.p2Right = savedRight;
-        } else if (Math.random() < 0.36) {
+        if (canPunishSmash && Math.random() < 0.88) {
+          triggerSwing(p2, 'auto');  // blistering jump smash / net kill!
+        } else if (p1AtNet && Math.random() < 0.88) {
+          triggerSwing(p2, 'clear'); // deep baseline clear RIGHT over net-camper's head!
+        } else if (p1DeepBack && Math.random() < 0.78) {
+          triggerSwing(p2, 'drop');  // razor-tight hairpin drop when P1 is pinned deep!
+        } else if (Math.random() < 0.34) {
           triggerSwing(p2, 'drop');
+        } else {
+          triggerSwing(p2, 'clear');
+        }
+      } else if (tier === 2) {
+        // AI Master: smash high balls, punish net-campers on low balls with deep clears, mix drops
+        if (p1AtNet && shuttle.y > NET_TOP_Y - 4 && Math.random() < 0.72) {
+          triggerSwing(p2, 'clear');
+        } else if (shuttle.y < FLOOR_Y - 76 && Math.abs(NET_X - p2.x) < 195 && Math.random() < 0.30) {
+          triggerSwing(p2, 'drop');
+        } else if (shuttle.y >= FLOOR_Y - 82 && Math.random() < 0.65) {
+          triggerSwing(p2, 'clear');
         } else {
           triggerSwing(p2, 'auto');
         }
-      } else if (tier >= 1 && shuttle.y < FLOOR_Y - 76 && Math.abs(NET_X - p2.x) < 190 && Math.random() < 0.28) {
-        triggerSwing(p2, 'drop');
       } else {
-        const aiLowUnderPressure = shuttle.y >= FLOOR_Y - 82 && Math.random() < 0.72;
-        if (aiLowUnderPressure) {
-          const savedRight = keys.p2Right;
-          keys.p2Right = true;
-          triggerSwing(p2, 'auto');
-          keys.p2Right = savedRight;
+        // AI Easy & Pro
+        if (tier === 1 && p1AtNet && shuttle.y > NET_TOP_Y - 4 && Math.random() < 0.50) {
+          triggerSwing(p2, 'clear');
+        } else if (tier >= 1 && shuttle.y < FLOOR_Y - 76 && Math.abs(NET_X - p2.x) < 190 && Math.random() < 0.28) {
+          triggerSwing(p2, 'drop');
+        } else if (shuttle.y >= FLOOR_Y - 82 && Math.random() < 0.72) {
+          triggerSwing(p2, 'clear');
         } else {
           triggerSwing(p2, 'auto');
         }
@@ -2873,9 +2918,8 @@
 
   function stepPlayer(plr, moveDir, dt60) {
     if (moveDir !== 0) {
-      const accel = Math.min(1, 0.62 * dt60);
-      const topSpeed = (plr.side === 2 && selectedMode === 'ai-hell') ? plr.spec.speed * 1.14 : plr.spec.speed;
-      plr.vx += (moveDir * topSpeed - plr.vx) * accel;
+      const accel = Math.min(1, (plr.side === 2 && selectedMode === 'ai-hell' ? 0.76 : 0.62) * dt60);
+      plr.vx += (moveDir * plr.spec.speed - plr.vx) * accel;
       if (plr.onGround) plr.walkPhase += Math.abs(plr.vx) * 0.070 * dt60;
     } else {
       plr.vx *= Math.pow(0.56, dt60);
@@ -2980,7 +3024,7 @@
       }
     } else {
       updateAI(dt60);
-      stepPlayer(p2, Math.abs(p2.vx) > 0.2 ? Math.sign(p2.vx) : 0, dt60);
+      stepPlayer(p2, p2.aiMoveAxis || 0, dt60);
     }
 
     if (rallyState === 'point-pause') {
