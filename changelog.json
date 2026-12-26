@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.283",
-  "latestBuild": 513,
+  "latestVersion": "1.20.284",
+  "latestBuild": 514,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.284",
+      "build": 514,
+      "date": "2026-12-26",
+      "title": "双旦限定开屏完整替换默认启动封面（杜绝连播两个开屏动画）并对齐原版 3.9s 从容节奏与 Yu presents 落款",
+      "highlights": [
+        "修复双旦限定开屏播完后又露出半段常规 HTML 启动封面（启动封面动效.html）的叠播问题：在双旦限定窗口且开关开启时，底层自动抑制默认 #app-startup-cover，冷启动只呈现唯一一套节日限定开屏，退场直达已加载就绪的「世界」首页；节后到期或关闭开关时无缝还原原版日常启动封面",
+        "开屏时长与节奏严格对齐原版启动封面：约 3.4 秒从容展开（插画与粒子浮现 → 小黑旅字标 → 双旦烫金字样 → 呼吸停顿）+ 495ms 平滑淡出（共约 3.9 秒），并延续原版底部克制的 Yu presents 落款，同时仍支持轻点屏幕任意位置即时跳过"
+      ]
+    },
     {
       "version": "1.20.283",
       "build": 513,
