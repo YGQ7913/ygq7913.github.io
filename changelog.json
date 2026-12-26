@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.285",
-  "latestBuild": 515,
+  "latestVersion": "1.20.286",
+  "latestBuild": 516,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,15 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.286",
+      "build": 516,
+      "date": "2026-12-27",
+      "title": "修复行程页「下一站（仁川落地）」大卡片点入返回后底色永久变浅的粘滞悬停缺陷",
+      "highlights": [
+        "根治 iOS WKWebView 触摸粘滞 :hover 缺陷：此前行程页顶部「下一站」主卡片（#resume-trip / .resume-trip）与主按钮在暗色模式下写了无设备限制的 :hover 浅灰底色（var(--app-outline)），点进站点详情再返回时 WebKit 将 :hover 永久粘在未销毁的单页 DOM 上，导致卡片一直发灰变浅；现将全站全部 :hover 样式严格收口至 @media (hover:hover) and (pointer:fine)（仅桌面鼠标生效），触摸屏仅保留按压瞬态 :active，松手与返回后立即精准恢复原色"
+      ]
+    },
     {
       "version": "1.20.285",
       "build": 515,
