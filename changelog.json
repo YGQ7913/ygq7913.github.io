@@ -1,9 +1,19 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.279",
-  "latestBuild": 509,
+  "latestVersion": "1.20.280",
+  "latestBuild": 510,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "releases": [
+    {
+      "version": "1.20.280",
+      "build": 510,
+      "date": "2026-12-26",
+      "title": "修复底部「视频 | 照片」液态玻璃胶囊比例与清晰度 + 120Hz 全程圆角画幅过渡零方角顿挫",
+      "highlights": [
+        "底部「视频 | 照片」液态玻璃切换器恢复紧凑 68×34 原生比例与高锐度文字：移除 ZStack 撑宽的 Capsule 层，改将 .glassEffect 直接绑定在固定尺寸常驻 Text 上并用 iOS 26 原生 Glass.identity 过渡，既保持文字视网膜级清晰不发暗，又彻底杜绝切换闪隐",
+        "彻底根治从视频 16:9 切回照片 4:3 时开头变直角、随后跳一下出圆角的卡顿感：拆除顶栏与快门行多余不透明黑幕（避免黑幕直切盖住正在缩小的 16:9 圆角），改用固定全屏画布 + Animatable ViewfinderApertureShape 逐帧 120Hz 插值 14pt 连续 R 角裁切，九宫格同步跟帧形变，从第 1 帧到结束始终保持圆润丝滑"
+      ]
+    },
     {
       "version": "1.20.279",
       "build": 509,
