@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小黑旅 — 勇气很大，世界很小</title>
-  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的离线旅行路书、实况手帐、共同账本与候机开黑游戏工坊 iOS 应用。">
+  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的 iOS 原生应用：内置 7 大品牌 3D LUT 胶片相机（真机械快门震感与原厂水印）、离线旅行路书、共同账本与候机游戏工坊。">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ygq7913.github.io/">
   <meta property="og:title" content="小黑旅 — 勇气很大，世界很小">
-  <meta property="og:description" content="把整趟野游、离线认路与候机开黑，都装进口袋。iOS 原生 120Hz 离线旅行路书、旅伴 AA 账本、实况动态与 1v1 游戏工坊。">
+  <meta property="og:description" content="把七台经典相机、离线认路与候机开黑，都装进口袋。iOS 原生 120Hz 胶片相机、离线旅行路书、旅伴 AA 账本与 1v1 游戏工坊。">
   <meta property="og:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="小黑旅 — 勇气很大，世界很小">
-  <meta name="twitter:description" content="离线认路路书 · 旅伴共同账本 · 实况手帐动态 · 候机 1v1 游戏工坊。">
+  <meta name="twitter:description" content="7 大品牌 3D LUT 胶片相机 · 离线认路路书 · 旅伴共同账本 · 候机 1v1 游戏工坊。">
   <meta name="twitter:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -485,29 +485,42 @@
       50% { opacity: 0.35; transform: scale(0.75); }
     }
 
-    /* Authentic Hand-Carved Check-in Seal Badge */
-    .hero-seal-badge {
+    /* Film Camera Roll Badge in Hero */
+    .hero-film-badge {
       position: absolute;
-      left: -6px;
-      top: 12px;
-      width: 102px;
-      height: 102px;
-      transform: rotate(-14deg);
-      pointer-events: auto;
+      left: -4px;
+      top: 14px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--red);
+      transform: rotate(-7deg);
       cursor: pointer;
-      transition: transform 260ms var(--ease-spring);
+      transition: transform 240ms var(--ease-spring);
       z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-decoration: none;
     }
-    .hero-seal-badge:hover {
-      transform: rotate(-4deg) scale(1.09);
+    .hero-film-badge:hover {
+      transform: rotate(-2deg) scale(1.06);
     }
-    .hero-seal-badge .seal-mask {
-      width: 100%;
-      height: 100%;
-      background: var(--red);
-      -webkit-mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
-      mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
-      opacity: 0.92;
+    .hero-film-badge .film-kicker {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ochre);
+    }
+    .hero-film-badge .film-label {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #fff;
     }
     .hero-sticker-tag {
       position: absolute;
@@ -771,27 +784,26 @@
       font-size: 14px;
       color: var(--ink-soft);
     }
-    .mini-stamp-layer {
-      position: absolute;
-      right: 10px;
-      top: 10px;
-      width: 78px;
-      height: 78px;
-      pointer-events: none;
-      opacity: 0;
-      transform: scale(1.7) rotate(-22deg);
-      transition: transform 280ms var(--ease-spring), opacity 180ms;
+    .mini-stop-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .mini-stamp-layer.stamped {
-      opacity: 0.9;
-      transform: scale(1) rotate(-11deg);
+    .mini-stop-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 17, 0.22);
+      background: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 150ms;
     }
-    .mini-stamp-layer .seal-mask {
-      width: 100%;
-      height: 100%;
-      background: var(--red);
-      -webkit-mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
-      mask: url("./assets/checkin-seal.webp") center/contain no-repeat;
+    .mini-stop-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
     }
     .phone-btn {
       width: 100%;
@@ -986,148 +998,233 @@
       color: var(--red);
     }
 
-    /* ================= INTERACTIVE PASSPORT STAMP DESK ================= */
-    .stamp-desk-section {
-      padding: 64px 0;
+    /* ================= INTERACTIVE 7-BRAND FILM CAMERA DARKROOM ================= */
+    .camera-lab-section {
+      padding: 68px 0;
     }
-    .stamp-desk {
+    .camera-lab-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
       gap: 28px;
       align-items: stretch;
     }
-    .ephemera-panel {
-      border: 1.5px solid var(--ink);
+    .camera-editorial-card {
+      border: 2px solid var(--ink);
       border-radius: 24px;
       background: var(--paper-hi);
-      padding: 22px;
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      overflow: hidden;
     }
-    .ephemera-panel img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid rgba(20, 20, 17, 0.1);
+    .camera-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--red);
+      margin-bottom: 6px;
     }
-    .stamp-canvas-card {
-      border: 1.5px solid var(--ink);
-      border-radius: 24px;
-      background: #fbf8ef;
+    .camera-editorial-title {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.2vw, 27px);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .camera-feature-list {
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 18px 42px rgba(20, 20, 17, 0.08);
+      gap: 11px;
     }
-    .stamp-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 18px;
-      border-bottom: 1.5px dashed rgba(20, 20, 17, 0.25);
+    .camera-feature-item {
+      padding: 13px 14px;
+      border-radius: 14px;
       background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.14);
     }
-    .stamp-choices {
+    .camera-feature-head {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
     }
-    .stamp-choice {
-      border: 1.5px solid rgba(20, 20, 17, 0.25);
+    .camera-feature-head strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .camera-feature-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--red);
+      white-space: nowrap;
+    }
+    .camera-feature-item p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .camera-stage-card {
+      border: 2px solid var(--ink);
+      border-radius: 24px;
       background: var(--paper-hi);
+      padding: 20px 22px 18px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .camera-brand-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .camera-brand-tab {
+      border: 1.5px solid rgba(20, 20, 17, 0.22);
+      background: var(--paper);
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 800;
-      padding: 6px 12px;
+      padding: 8px 4px;
       border-radius: 999px;
-      transition: all 160ms var(--ease-spring);
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: transform 160ms var(--ease-spring), background 160ms, color 160ms, border-color 160ms;
     }
-    .stamp-choice.active {
+    .camera-brand-tab:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .camera-brand-tab.active {
       background: var(--ink);
       color: var(--paper-hi);
       border-color: var(--ink);
-      transform: scale(1.04);
     }
-    .passport-sheet {
+    .camera-darkroom-mat {
       position: relative;
       flex: 1;
-      min-height: 360px;
-      padding: 20px;
-      cursor: crosshair;
-      overflow: hidden;
-      background-image:
-        radial-gradient(circle at 18% 24%, rgba(27, 77, 255, 0.045) 0, transparent 42%),
-        radial-gradient(circle at 82% 76%, rgba(230, 59, 46, 0.05) 0, transparent 45%),
-        repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(20, 20, 17, 0.05) 31px, rgba(20, 20, 17, 0.05) 32px);
-      user-select: none;
-    }
-    .passport-watermark {
-      position: absolute;
-      inset: 0;
+      border-radius: 18px;
+      background: #141416;
+      color: #fff;
+      padding: 22px;
       display: grid;
-      place-items: center;
-      pointer-events: none;
-      text-align: center;
-      color: rgba(20, 20, 17, 0.14);
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .camera-print-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .camera-print-img {
+      width: 100%;
+      max-width: 312px;
+      aspect-ratio: 760 / 940;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      transition: opacity 200ms ease, transform 220ms var(--ease-spring);
+      display: block;
+    }
+    .camera-print-img.flash-pulse {
+      animation: shutter-flash 260ms ease-out;
+    }
+    @keyframes shutter-flash {
+      0% { filter: brightness(1.55); transform: scale(0.985); }
+      100% { filter: brightness(1); transform: scale(1); }
+    }
+    .camera-spec-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .camera-spec-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #f35344;
+    }
+    .camera-spec-title {
       font-family: var(--font-serif);
-      font-size: clamp(22px, 2.8vw, 32px);
+      font-size: clamp(20px, 2vw, 25px);
       font-weight: 900;
-      letter-spacing: 0.14em;
+      margin: 0;
+      color: #fff;
+      line-height: 1.25;
     }
-    .stamped-mark {
-      position: absolute;
-      pointer-events: none;
-      transform-origin: center;
-      animation: stamp-slam 280ms var(--ease-spring) both;
-      mix-blend-mode: multiply;
+    .camera-spec-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.72);
     }
-    @keyframes stamp-slam {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(1.8) rotate(var(--rot)); }
-      70% { opacity: 0.94; transform: translate(-50%, -50%) scale(0.95) rotate(var(--rot)); }
-      100% { opacity: 0.88; transform: translate(-50%, -50%) scale(1) rotate(var(--rot)); }
-    }
-    .stamp-footer {
+    .camera-spec-rows {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px;
-      border-top: 1px solid rgba(20, 20, 17, 0.12);
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-    .stamp-footer-btns {
-      display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 8px;
-      flex-wrap: wrap;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .stamp-export-btn {
-      border: 1.5px solid var(--ink);
+    .camera-spec-row {
+      display: grid;
+      grid-template-columns: 66px minmax(0, 1fr);
+      gap: 10px;
+      font-size: 12px;
+      align-items: baseline;
+    }
+    .camera-spec-row span:first-child {
+      color: rgba(255, 255, 255, 0.48);
+      font-weight: 600;
+    }
+    .camera-spec-row span:last-child {
+      font-family: var(--font-mono);
+      color: rgba(255, 255, 255, 0.92);
+      word-break: break-word;
+    }
+    .camera-shutter-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
       background: var(--red);
       color: #fff;
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 6px 13px;
-      border-radius: 999px;
-      transition: transform 160ms var(--ease-spring), background 160ms;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 150ms var(--ease-spring), background 150ms;
     }
-    .stamp-export-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
-    .stamp-clear-btn {
-      border: 1px solid rgba(20, 20, 17, 0.3);
-      background: transparent;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
+    .camera-shutter-btn:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
     }
-    .stamp-clear-btn:hover { background: var(--ink); color: #fff; }
+    .camera-shutter-btn:active {
+      transform: scale(0.98);
+    }
+    .camera-stage-footnote {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
     .release-more-btn {
       margin-top: 14px;
       width: 100%;
@@ -1463,10 +1560,14 @@
     @media (max-width: 960px) {
       .hero-grid,
       .worlds-grid,
-      .stamp-desk,
+      .camera-lab-grid,
+      .camera-darkroom-mat,
       .arcade-grid,
       .boarding-pass {
         grid-template-columns: 1fr;
+      }
+      .camera-brand-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .pass-main {
         border-right: 0;
@@ -1480,7 +1581,7 @@
         bottom: -8px;
       }
       .globe-canvas { width: 138px; height: 138px; }
-      .hero-seal-badge { width: 82px; height: 82px; left: 4px; top: 4px; }
+      .hero-film-badge { left: 4px; top: 6px; padding: 6px 10px; }
       .hero-sticker-tag { right: 4px; top: 10px; font-size: 11px; }
     }
     @media (max-width: 560px) {
@@ -1516,11 +1617,11 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.234</span>
+        <span class="brand-build" id="navBuildTag">v1.20.269</span>
       </a>
       <div class="nav-links">
         <a href="#worlds" data-i18n="nav_worlds">五座世界</a>
-        <a href="#stamp-desk" data-i18n="nav_stamps">通关盖章桌</a>
+        <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
         <a href="#arcade" data-i18n="nav_arcade">候机游戏工坊</a>
         <a href="#download" data-i18n="nav_download">登机口 & 日志</a>
       </div>
@@ -1559,10 +1660,10 @@
         </div>
 
         <h2 class="hero-headline" id="heroHeadline">
-          把整趟野游、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
+          把七台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
         </h2>
         <p class="hero-copy" data-i18n="hero_copy">
-          别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好逐站认路牌、实时共写的多币种账本、丝滑实况动态，还有等车时随手开一局的火柴人羽毛球。
+          别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 7 大品牌实测 3D LUT 胶片相机（带真实机械快门震感与原厂商标水印）、离线逐站认路牌、多币种共同账本，还有等车时随手开一局的羽毛球和汪汪连连看。
         </p>
 
         <div class="hero-actions">
@@ -1595,12 +1696,13 @@
         </div>
       </div>
 
-      <!-- Hero Right: Risograph Donkey + Draggable 3D Globe + Real Stamp -->
+      <!-- Hero Right: Risograph Donkey + Draggable 3D Globe + Film Camera Tag -->
       <div class="hero-stage">
         <div class="hero-art-wrap">
-          <div class="hero-seal-badge" id="heroSealBounce" title="点一下试试盖章手感">
-            <div class="seal-mask" aria-hidden="true"></div>
-          </div>
+          <a class="hero-film-badge" href="#camera-lab" title="进入七大品牌胶片暗房试拍">
+            <span class="film-kicker">7 BODIES · 3D LUT</span>
+            <span class="film-label">七大胶片相机 ↓</span>
+          </a>
           <div class="hero-sticker-tag">iOS 原生 120Hz · 全离线可用</div>
           <img class="hero-art" src="./assets/hero-donkey.webp" alt="戴墨镜的小黑驴从贴满贴纸的复古行李箱里探头，装着地球仪、登机牌、拉面与羽毛球拍">
           <div class="globe-floating">
@@ -1620,22 +1722,22 @@
   <div class="marquee-band">
     <div class="marquee-track">
       <div class="marquee-item">
-        <span>离线无网照样认路</span><i class="marquee-diamond"></i>
-        <span>手刻红章一键打卡</span><i class="marquee-diamond gold"></i>
-        <span>旅伴多币种实时 AA</span><i class="marquee-diamond blue"></i>
-        <span>实况照片丝滑手势缩放</span><i class="marquee-diamond"></i>
+        <span>7 大品牌实测 3D LUT 胶片相机</span><i class="marquee-diamond"></i>
+        <span>一机一机械快门震感与原厂水印</span><i class="marquee-diamond gold"></i>
+        <span>离线无网照样认路</span><i class="marquee-diamond blue"></i>
+        <span>旅伴多币种实时 AA</span><i class="marquee-diamond"></i>
         <span>伊甸园 AI 流式排行程</span><i class="marquee-diamond gold"></i>
-        <span>树洞开黑 1v1 火柴人羽毛球</span><i class="marquee-diamond blue"></i>
-        <span>全 App 左边缘侧滑返回</span><i class="marquee-diamond"></i>
+        <span>1v1 羽毛球 & 汪汪连连看</span><i class="marquee-diamond blue"></i>
+        <span>全 App 原生液态玻璃交互</span><i class="marquee-diamond"></i>
       </div>
       <div class="marquee-item">
-        <span>离线无网照样认路</span><i class="marquee-diamond"></i>
-        <span>手刻红章一键打卡</span><i class="marquee-diamond gold"></i>
-        <span>旅伴多币种实时 AA</span><i class="marquee-diamond blue"></i>
-        <span>实况照片丝滑手势缩放</span><i class="marquee-diamond"></i>
+        <span>7 大品牌实测 3D LUT 胶片相机</span><i class="marquee-diamond"></i>
+        <span>一机一机械快门震感与原厂水印</span><i class="marquee-diamond gold"></i>
+        <span>离线无网照样认路</span><i class="marquee-diamond blue"></i>
+        <span>旅伴多币种实时 AA</span><i class="marquee-diamond"></i>
         <span>伊甸园 AI 流式排行程</span><i class="marquee-diamond gold"></i>
-        <span>树洞开黑 1v1 火柴人羽毛球</span><i class="marquee-diamond blue"></i>
-        <span>全 App 左边缘侧滑返回</span><i class="marquee-diamond"></i>
+        <span>1v1 羽毛球 & 汪汪连连看</span><i class="marquee-diamond blue"></i>
+        <span>全 App 原生液态玻璃交互</span><i class="marquee-diamond"></i>
       </div>
     </div>
   </div>
@@ -1657,9 +1759,9 @@
             </div>
             <div>
               <h3 class="world-tab-title">乌托邦 · 离线认路路书</h3>
-              <p class="world-tab-sub">地球飞入逐站卡片，地铁口没信号也能掏出原文站名牌，到点咔嚓盖红章。</p>
+              <p class="world-tab-sub">地球飞入逐站卡片，地铁口没信号也能直接亮出原文站名牌，按时间轴清爽推进整趟行程。</p>
             </div>
-            <span class="world-tab-tag">现场核对</span>
+            <span class="world-tab-tag">现场认路</span>
           </button>
 
           <button class="world-tab" data-world="shelter" type="button">
@@ -1689,10 +1791,10 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
             </div>
             <div>
-              <h3 class="world-tab-title">世界 · 旅伴实况手帐墙</h3>
-              <p class="world-tab-sub">原比例 Live Photo 与视频，轻触弹出、跟手缩放、划走不卡顿，只给同路人看。</p>
+              <h3 class="world-tab-title">世界 · 胶片相机与旅伴手帐墙</h3>
+              <p class="world-tab-sub">顶栏一键开 7 大品牌胶片相机，拍完自动存相册；九宫格发动态、原比例实况动图与精准定位。</p>
             </div>
-            <span class="world-tab-tag">实况动图</span>
+            <span class="world-tab-tag">7 机暗房</span>
           </button>
 
           <button class="world-tab" data-world="treehole" type="button">
@@ -1717,23 +1819,25 @@
                 <!-- PANE 1: UTOPIA -->
                 <div class="screen-pane active" data-pane="utopia">
                   <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft);font-weight:700;">
-                    <span>首尔 · 第 3 / 18 站</span>
-                    <span style="font-family:var(--font-mono)">14:20 — 16:00</span>
+                    <span id="miniStopProgress">首尔 · 第 3 / 18 站</span>
+                    <span style="font-family:var(--font-mono)" id="miniStopTime">14:20 — 16:00</span>
                   </div>
                   <div class="mini-signboard">
                     <div style="font-size:11px;font-weight:800;color:var(--red);">现场认路牌 · 离线已缓存</div>
-                    <div class="local-name">성수동 연무장길 45</div>
-                    <div class="zh-name">圣水洞演武场街 · 2 号线圣水站 3 号口直行 220m</div>
-                    <div class="mini-stamp-layer" id="miniStampLayer">
-                      <div class="seal-mask"></div>
-                    </div>
+                    <div class="local-name" id="miniStopLocal">성수동 연무장길 45</div>
+                    <div class="zh-name" id="miniStopZh">圣水洞演武场街 · 2 号线圣水站 3 号口直行 220m</div>
                   </div>
-                  <div style="padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(20,20,17,0.12);font-size:12.5px;color:var(--ink-soft);line-height:1.6;">
+                  <div class="mini-stop-pills" id="miniStopPills">
+                    <button class="mini-stop-pill active" data-stop="0" type="button">圣水洞</button>
+                    <button class="mini-stop-pill" data-stop="1" type="button">安国北村</button>
+                    <button class="mini-stop-pill" data-stop="2" type="button">汉江公园</button>
+                  </div>
+                  <div style="padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(20,20,17,0.12);font-size:12.5px;color:var(--ink-soft);line-height:1.6;" id="miniStopTip">
                     <strong style="color:var(--ink);display:block;margin-bottom:4px;">到站提示</strong>
                     看到红砖墙咖啡馆拐角就是入口，先领排队号再去隔壁买盐面包，15:30 后夕阳斜照最好拍。
                   </div>
-                  <button class="phone-btn" id="miniStampBtn" type="button">按一下：盖「已打卡」手刻章</button>
-                  <div style="font-size:11.5px;color:var(--ink-soft);text-align:center;" id="miniStampHint">无信号也能盖章，联网自动同步给旅伴</div>
+                  <button class="phone-btn" id="miniCopyAddrBtn" type="button">一键复制原文地址给司机</button>
+                  <div style="font-size:11.5px;color:var(--ink-soft);text-align:center;">全程免流量离线可读，支持面对面 180° 翻译</div>
                 </div>
 
                 <!-- PANE 2: SHELTER -->
@@ -1781,17 +1885,17 @@
                   </div>
                   <div class="photo-deck" id="photoDeck" title="点击切换下一张动态">
                     <div class="photo-card" data-idx="0">
-                      <img src="./assets/ephemera-spread.webp" alt="手帐实拍封面">
+                      <img src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 原厂水印实拍样张">
                       <div class="photo-card-meta">
-                        <span>汉江边吹风吃拉面</span>
-                        <span class="live-badge">LIVE 实况</span>
+                        <span>圣水洞午后 · 徕卡 Q3</span>
+                        <span class="live-badge">3D LUT</span>
                       </div>
                     </div>
                     <div class="photo-card" data-idx="1">
-                      <img src="./assets/hero-donkey.webp" alt="小黑驴出发快照">
+                      <img src="./assets/cam-sample-hasselblad-x2d.jpg" alt="哈苏 X2D II HNCS 原厂水印实拍样张">
                       <div class="photo-card-meta">
-                        <span>行李塞满准备起飞</span>
-                        <span class="live-badge">原比例无裁切</span>
+                        <span>街角日光 · 哈苏 X2D II</span>
+                        <span class="live-badge">原厂水印</span>
                       </div>
                     </div>
                   </div>
@@ -1831,45 +1935,91 @@
     </div>
   </section>
 
-  <!-- INTERACTIVE PASSPORT STAMP DESK -->
-  <section class="stamp-desk-section" id="stamp-desk">
+  <!-- INTERACTIVE 7-BRAND FILM CAMERA DARKROOM -->
+  <section class="camera-lab-section" id="camera-lab">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title">手痒了？<br>直接在官网盖满一整页通关章。</h2>
-        <p class="sec-desc">小黑旅最上头的仪式感就是每到一站亲手盖下一枚印泥章。挑一枚喜欢的刻章，在右边护照纸上随便点，听凭手气歪斜落墨。</p>
+        <h2 class="sec-title" id="cameraSecTitle">把七台经典相机，<br>装进你的 iPhone 随手拍。</h2>
+        <p class="sec-desc" data-i18n="camera_sec_desc">内置 7 套真机实测与官方固件 3D LUT 胶片色彩、一机一专属线性马达机械快门震感与 48kHz 快门声，冲印自带官方原厂商标水印。点右侧机种直接看影调、听快门声。</p>
       </div>
 
-      <div class="stamp-desk">
-        <div class="ephemera-panel">
-          <img src="./assets/ephemera-spread.webp" alt="手绘旅行地图、车票、罗盘与实拍宝丽来平铺插画">
+      <div class="camera-lab-grid">
+        <div class="camera-editorial-card">
           <div>
-            <h3 style="font-family:var(--font-serif);font-size:22px;margin:0 0 6px;">真纸感，不假精致</h3>
-            <p style="margin:0;font-size:14px;color:var(--ink-soft);">App 里的「已打卡」印章全部源自 600dpi 真实刻章扫描，浅色深墨、暗夜粉白，拒绝干瘪的矢量圆圈贴图。</p>
+            <div class="camera-kicker">FILM CAMERA · 7 BODIES</div>
+            <h3 class="camera-editorial-title" data-i18n="camera_card_title">不只是滤镜，是一整套相机手感</h3>
+          </div>
+
+          <div class="camera-feature-list">
+            <div class="camera-feature-item">
+              <div class="camera-feature-head">
+                <strong>01 · 实测 16-bit 3D LUT</strong>
+                <span class="camera-feature-tag">Metal 60fps</span>
+              </div>
+              <p>富士 FXN R / Classic Neg · 奥巴蓝 · 佳能 5D Mint · 理光 GR IV 官方固件正片 · 徕卡 Q3 Slide · 哈苏 X2D II HNCS。</p>
+            </div>
+            <div class="camera-feature-item">
+              <div class="camera-feature-head">
+                <strong>02 · 物理镜头与光学特质</strong>
+                <span class="camera-feature-tag">即拍即存相册</span>
+              </div>
+              <p>原生 13–100mm+ 多焦段、物理可变光圈与侧边相机键直控；黑柔、星芒、鱼眼、色差、Flash C 彩闪、ND 慢门与双重曝光。</p>
+            </div>
+            <div class="camera-feature-item">
+              <div class="camera-feature-head">
+                <strong>03 · 一机一机械快门震感 & 音效</strong>
+                <span class="camera-feature-tag">CoreHaptics</span>
+              </div>
+              <p>毫秒级马达模拟：理光零迟滞微弹、佳能 5D 三段大反光板、哈苏中画幅深沉共振，搭配 7 份 48kHz 物理建模快门声。</p>
+            </div>
+            <div class="camera-feature-item">
+              <div class="camera-feature-head">
+                <strong>04 · 官方原厂商标水印</strong>
+                <span class="camera-feature-tag">真实 EXIF</span>
+              </div>
+              <p>拒绝系统假字标，实装 Leica 红标、Canon、Fujifilm、Olympus、Ricoh、Hasselblad 矢量标与 7 段石英日期管。</p>
+            </div>
           </div>
         </div>
 
-        <div class="stamp-canvas-card">
-          <div class="stamp-toolbar">
-            <div class="stamp-choices" id="stampChoices">
-              <button class="stamp-choice active" data-stamp="donkey" type="button">小黑旅特批</button>
-              <button class="stamp-choice" data-stamp="seoul" type="button">首尔·圣水</button>
-              <button class="stamp-choice" data-stamp="tokyo" type="button">东京·夜行</button>
-              <button class="stamp-choice" data-stamp="jeju" type="button">济州·追风</button>
-              <button class="stamp-choice" data-stamp="settled" type="button">AA 已结清</button>
-            </div>
-            <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--red);">点纸面盖章 ↓</span>
+        <div class="camera-stage-card">
+          <div class="camera-brand-tabs" id="cameraBrandTabs" role="tablist" aria-label="选择 7 台品牌胶片相机">
+            <button class="camera-brand-tab" data-cam="fuji-fxn" type="button">FXN R</button>
+            <button class="camera-brand-tab" data-cam="fuji-cn" type="button">富士 CN</button>
+            <button class="camera-brand-tab" data-cam="olympus" type="button">奥林巴斯</button>
+            <button class="camera-brand-tab" data-cam="canon-5d" type="button">佳能 5D</button>
+            <button class="camera-brand-tab" data-cam="ricoh-gr" type="button">理光 GR</button>
+            <button class="camera-brand-tab active" data-cam="leica-q3" type="button">徕卡 Q3</button>
+            <button class="camera-brand-tab" data-cam="hasselblad-x2d" type="button">哈苏 X2D</button>
           </div>
 
-          <div class="passport-sheet" id="passportSheet" role="region" aria-label="互动通关盖章纸">
-            <div class="passport-watermark">点任意位置<br>落墨盖章</div>
+          <div class="camera-darkroom-mat">
+            <div class="camera-print-wrap">
+              <img class="camera-print-img" id="cameraPrintImg" src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 实测 3D LUT 与原厂白边水印样片">
+            </div>
+
+            <div class="camera-spec-panel">
+              <div class="camera-spec-code" id="camSpecCode">LEICA Q3 · SLIDE LOOK</div>
+              <h3 class="camera-spec-title" id="camSpecTitle">德味丝绒暗部与酒红发色</h3>
+              <p class="camera-spec-desc" id="camSpecDesc">源自开源 LeicaLab 16-bit 3D LUT。暗部深邃克制、暖红与肤色饱满润泽，成片自动套用 Leica FOTOS 原厂小红点白边水印。</p>
+
+              <div class="camera-spec-rows">
+                <div class="camera-spec-row"><span>色彩内核</span><span id="camSpecLut">LeicaLab Q3 Slide · 17³ 3D LUT</span></div>
+                <div class="camera-spec-row"><span>机械震感</span><span id="camSpecHaptic">0ms → 46ms 德系黄铜阻尼双击</span></div>
+                <div class="camera-spec-row"><span>原厂水印</span><span id="camSpecMark">Leica FOTOS 矢量红标白边</span></div>
+                <div class="camera-spec-row"><span>标配镜头</span><span id="camSpecLens">28mm · f/1.7 硬件测光直出</span></div>
+              </div>
+
+              <button class="camera-shutter-btn" id="cameraShutterBtn" type="button">
+                <span aria-hidden="true">▶</span>
+                <span id="cameraShutterLabel">按下徕卡快门 · 试听 48kHz 真实机械快门声</span>
+              </button>
+            </div>
           </div>
 
-          <div class="stamp-footer">
-            <span id="stampCountText">当前已盖 <strong style="color:var(--ink)">2</strong> 枚通关章</span>
-            <div class="stamp-footer-btns">
-              <button class="stamp-export-btn" id="exportPassportBtn" type="button" data-i18n="export_passport">导出我的护照页 ↓</button>
-              <button class="stamp-clear-btn" id="clearStampsBtn" type="button" data-i18n="clear_stamps">换一张新护照页</button>
-            </div>
+          <div class="camera-stage-footnote">
+            <span data-i18n="camera_stage_tip">点选上方 7 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。</span>
+            <span style="font-family:var(--font-mono);font-weight:700;color:var(--ink);">IN-APP STANDALONE CAMERA</span>
           </div>
         </div>
       </div>
@@ -1890,16 +2040,16 @@
         <div class="arcade-list">
           <a class="arcade-row" href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener">
             <div>
-              <h3>火柴人羽毛球 · 1v1 实时联机</h3>
-              <p>经典 4399 手感复刻：万向摇杆、背后挑高远球、网前搓吊与凌空暴扣。</p>
+              <h3>火柴人羽毛球 · 1v1 联机与地狱难度</h3>
+              <p>真实比例高清球场、7 位全身重绘角色、地狱级高进攻 AI、背后挑高远球与凌空暴扣。</p>
             </div>
             <span class="arcade-play-pill">网页试玩 ↗</span>
           </a>
 
-          <a class="arcade-row" href="https://ygq7913.github.io/games/sky-sketch.html" target="_blank" rel="noopener">
+          <a class="arcade-row" href="https://ygq7913.github.io/games/dog-link.html" target="_blank" rel="noopener">
             <div>
-              <h3>云端手帐 · 陀螺仪弹跳冲榜</h3>
-              <p>手绘水彩小黑驴一路踩云、蹭弹簧向上狂飙，手机端直接倾斜机身控制。</p>
+              <h3>汪汪连连看 · 萌犬消除与双人对战</h3>
+              <p>QQ 经典连连看竖屏手感：24 种手绘萌犬 3D 麻将牌、道具连击、单人刷速通或联机 1v1 竞速。</p>
             </div>
             <span class="arcade-play-pill">网页试玩 ↗</span>
           </a>
@@ -1907,7 +2057,7 @@
           <div class="arcade-row">
             <div>
               <h3>旅伴多人桌游厅 · 6 款原生棋牌</h3>
-              <p>五子棋、跳棋、国际象棋、飞行棋、四子棋、扫雷接力，群聊一键拉队。</p>
+              <p>五子棋、飞行棋、UNO、斗牛、斗地主、炸金花，群聊一键拉队开房。</p>
             </div>
             <span class="arcade-tag-pill">iOS App 内置</span>
           </div>
@@ -1935,7 +2085,7 @@
           <div class="pass-header">
             <div>
               <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;" data-i18n="latest_label">当前线上最新发行</div>
-              <div class="pass-version-big" id="latestVersionText">v1.20.234 · #464</div>
+              <div class="pass-version-big" id="latestVersionText">v1.20.269 · #499</div>
             </div>
             <span class="pass-live-badge" id="changelogSourceBadge">● 同源实时同步</span>
           </div>
@@ -1986,7 +2136,7 @@
               </g>
             </svg>
             <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-top:4px;">
-              <span id="stubBuildCode">DONKEY-464</span>
+              <span id="stubBuildCode">DONKEY-499</span>
               <span>BRAVE NEW WORLD</span>
             </div>
           </div>
@@ -2245,10 +2395,6 @@
       });
     });
 
-    document.getElementById('heroSealBounce').addEventListener('click', () => {
-      showToast('手刻红章已落墨！下面还有整张护照纸随便你盖 ↓');
-    });
-
     /* ================= 2. 5 WORLDS INTERACTIVE PHONE STAGE ================= */
     const worldTabs = document.querySelectorAll('.world-tab');
     const screenPanes = document.querySelectorAll('.screen-pane');
@@ -2288,13 +2434,50 @@
     tabbarBtns.forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.worldJump)));
     document.getElementById('edenReplayBtn').addEventListener('click', runEdenStream);
 
-    // Utopia Stamp Interaction inside phone
-    let miniStamped = false;
-    document.getElementById('miniStampBtn').addEventListener('click', () => {
-      miniStamped = !miniStamped;
-      document.getElementById('miniStampLayer').classList.toggle('stamped', miniStamped);
-      document.getElementById('miniStampBtn').textContent = miniStamped ? '已打卡！再点一下撤销印章' : '按一下：盖「已打卡」手刻章';
-      document.getElementById('miniStampHint').textContent = miniStamped ? '✓ 刚刚落墨，已记入本次路书进度' : '无信号也能盖章，联网自动同步给旅伴';
+    // Utopia Offline Signboard Switcher inside phone (zero stamps)
+    const UTOPIA_STOPS = [
+      {
+        progress: '首尔 · 第 3 / 18 站',
+        time: '14:20 — 16:00',
+        local: '성수동 연무장길 45',
+        zh: '圣水洞演武场街 · 2 号线圣水站 3 号口直行 220m',
+        tip: '看到红砖墙咖啡馆拐角就是入口，先领排队号再去隔壁买盐面包，15:30 后夕阳斜照最好拍。'
+      },
+      {
+        progress: '首尔 · 第 7 / 18 站',
+        time: '10:00 — 11:40',
+        local: '서울 종로구 북촌로 11길',
+        zh: '北村韩屋区 · 3 号线安国站 2 号口直行 420m',
+        tip: '上午 10 点前光线最干净且游客较少，顺路下坡去三清洞喝手冲咖啡。'
+      },
+      {
+        progress: '首尔 · 第 14 / 18 站',
+        time: '17:30 — 19:20',
+        local: '여의도 한강공원 물빛광장',
+        zh: '汝矣岛汉江公园 · 5 号线汝矣渡口站 2 号口步行 5 分钟',
+        tip: '便利店自助煮拉面配炸鸡，日落前半小时用富士 FXN R 或徕卡 Q3 拍逆光绝美。'
+      }
+    ];
+    let currentStopIdx = 0;
+    function renderUtopiaStop(idx) {
+      currentStopIdx = idx;
+      const st = UTOPIA_STOPS[idx] || UTOPIA_STOPS[0];
+      document.getElementById('miniStopProgress').textContent = st.progress;
+      document.getElementById('miniStopTime').textContent = st.time;
+      document.getElementById('miniStopLocal').textContent = st.local;
+      document.getElementById('miniStopZh').textContent = st.zh;
+      document.getElementById('miniStopTip').innerHTML = `<strong style="color:var(--ink);display:block;margin-bottom:4px;">到站提示</strong>${st.tip}`;
+      document.querySelectorAll('#miniStopPills .mini-stop-pill').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.stop) === idx);
+      });
+    }
+    document.querySelectorAll('#miniStopPills .mini-stop-pill').forEach(btn => {
+      btn.addEventListener('click', () => renderUtopiaStop(Number(btn.dataset.stop)));
+    });
+    document.getElementById('miniCopyAddrBtn').addEventListener('click', async () => {
+      const addr = UTOPIA_STOPS[currentStopIdx].local;
+      try { await navigator.clipboard.writeText(addr); } catch {}
+      showToast(currentLang === 'en' ? `Copied local address: ${addr}` : `已复制原文地址：${addr}`);
     });
 
     // Shelter Live Split Calculator inside phone
@@ -2349,133 +2532,150 @@
     document.getElementById('photoDeck').addEventListener('click', flipPhoto);
     document.getElementById('flipPhotoBtn').addEventListener('click', flipPhoto);
 
-    /* ================= 3. INTERACTIVE PASSPORT STAMP DESK ================= */
-    const STAMP_DEFS = {
-      donkey: {
-        color: '#e63b2e',
-        svg: `<svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="50" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="14 3 40 3"/><circle cx="56" cy="56" r="41" fill="none" stroke="currentColor" stroke-width="1.6"/><text x="56" y="46" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="20" fill="currentColor">小黑旅</text><text x="56" y="67" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="700" font-size="13" fill="currentColor">特批通行</text><text x="56" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="9.5" fill="currentColor">2026·APPROVED</text></svg>`
+    /* ================= 3. INTERACTIVE 7-BRAND FILM CAMERA DARKROOM ================= */
+    const CAMERA_BODIES = {
+      'fuji-fxn': {
+        shortName: 'FXN R',
+        code: 'FUJIFILM · FXN R',
+        title: '实拍精校冷灰青与胶片石英日期',
+        desc: '基于实拍像素级精校与 -0.85 EV 硬件测光偏置。草木呈通透莫兰迪青绿，暗部压实至丝绒深黑，搭配无边框 90 年代发光 7 段切角石英日期管。',
+        lut: 'FXN R 实拍精校 33³ 3D 色彩矩阵',
+        haptic: '0ms → 34ms 双帘幕 + 96ms 卷片齿轮余振',
+        mark: '无边框 7 段折角石英 LED 发光日期背',
+        lens: '35mm · -0.85 EV 胶片暗调测光',
+        img: './assets/cam-sample-fuji-fxn.jpg',
+        wav: './assets/cam-shutter-fuji-fxn.wav',
+        btn: '按下富士 FXN 快门 · 试听 48kHz 焦平面机械快门声'
       },
-      seoul: {
-        color: '#1b4dff',
-        svg: `<svg width="128" height="78" viewBox="0 0 128 78"><rect x="3" y="3" width="122" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="3.6"/><rect x="9" y="9" width="110" height="60" rx="6" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="64" y="36" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="currentColor">首尔 · 圣水洞</text><text x="64" y="56" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="11" fill="currentColor">ICN ENTRY · OK</text></svg>`
+      'fuji-cn': {
+        shortName: '富士 CN',
+        code: 'FUJIFILM · CLASSIC NEG',
+        title: '经典负片奶油肤色与复古玉青',
+        desc: '内置开源实测 Provia → Classic Neg 32³ 16-bit 3D LUT。红橙饱满、暗部带标志性青灰反差，搭配纯白美术馆画框与官方 FUJIFILM 商标。',
+        lut: 'abpy Provia→Classic Neg · 32³ 3D LUT',
+        haptic: '0ms → 22ms X100 轻锐镜间快门微振',
+        mark: '美术馆纯白明信片 + 官方 FUJIFILM 商标',
+        lens: '35mm · f/2.0 真实 EXIF 直出',
+        img: './assets/cam-sample-fuji-cn.jpg',
+        wav: './assets/cam-shutter-fuji-cn.wav',
+        btn: '按下富士 CN 快门 · 试听 48kHz X100 镜间快门声'
       },
-      tokyo: {
-        color: '#141411',
-        svg: `<svg width="114" height="114" viewBox="0 0 114 114"><polygon points="57,4 106,30 106,84 57,110 8,84 8,30" fill="none" stroke="currentColor" stroke-width="3.6"/><polygon points="57,12 99,34 99,80 57,102 15,80 15,34" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="57" y="52" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="currentColor">东京夜行</text><text x="57" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10.5" fill="currentColor">HND · LATE</text></svg>`
+      'olympus': {
+        shortName: '奥林巴斯',
+        code: 'OLYMPUS · OM BLUE',
+        title: '经典奥巴蓝晴空与清透高光白',
+        desc: '内置 Olympus Blue Deep Sky 33³ 16-bit 3D LUT。天海蓝深邃明澈、街景干脆利落，成片自带官方蓝金 OLYMPUS 徽标与极细 EXIF 排版。',
+        lut: 'Olympus Blue Deep Sky · 33³ 3D LUT',
+        haptic: '0ms → 28ms μ-II / PEN-F 灵巧弹簧双段',
+        mark: '美术馆展陈白框 + 官方 OLYMPUS 蓝金标',
+        lens: '35mm · f/2.0 3:2 经典胶片画幅',
+        img: './assets/cam-sample-olympus.jpg',
+        wav: './assets/cam-shutter-olympus.wav',
+        btn: '按下奥林巴斯快门 · 试听 48kHz 清脆双段快门声'
       },
-      jeju: {
-        color: '#1b4dff',
-        svg: `<svg width="122" height="84" viewBox="0 0 122 84"><ellipse cx="61" cy="42" rx="56" ry="36" fill="none" stroke="currentColor" stroke-width="3.6"/><ellipse cx="61" cy="42" rx="48" ry="29" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="61" y="40" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="18" fill="currentColor">济州追海风</text><text x="61" y="57" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="10" fill="currentColor">CJU · WINDY</text></svg>`
+      'canon-5d': {
+        shortName: '佳能 5D',
+        code: 'CANON EOS 5D CLASSIC · MINT',
+        title: '传奇老全画幅奶白透红人像',
+        desc: '内置 Canon 5D Classic Mint 33³ 16-bit 3D LUT。柔和过渡的暖白肤色与微粉高光，搭配经典壹帧纯白底栏、官方红标 Canon 与真实反光板三段重击。',
+        lut: 'Canon 5D Classic Mint · 33³ 3D LUT',
+        haptic: '0ms → 42ms → 104ms 全画幅大反光板三段重击',
+        mark: '经典壹帧纯白底栏 + 官方红标 Canon',
+        lens: '28mm · f/1.8 柔和微黑柔人像',
+        img: './assets/cam-sample-canon-5d.jpg',
+        wav: './assets/cam-shutter-canon-5d.wav',
+        btn: '按下佳能 5D 快门 · 试听 48kHz 大反光板机械快门声'
       },
-      settled: {
-        color: '#e63b2e',
-        svg: `<svg width="132" height="68" viewBox="0 0 132 68"><rect x="3" y="3" width="126" height="62" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><line x1="12" y1="16" x2="120" y2="16" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="52" x2="120" y2="52" stroke="currentColor" stroke-width="1.5"/><text x="66" y="41" text-anchor="middle" font-family="Noto Serif SC,serif" font-weight="900" font-size="20" fill="currentColor">全员 AA 结清</text></svg>`
+      'ricoh-gr': {
+        shortName: '理光 GR',
+        code: 'RICOH GR IV · POSITIVE FILM',
+        title: '官方固件正片与街头微反差暗框',
+        desc: '直接移植自理光 GR IV 官方固件 PositiveFilm 33³ 16-bit 3D LUT。暗部浓郁、街拍张力十足，配哑光炭黑摄影集画框与官方反白 RICOH 字标。',
+        lut: 'Ricoh GR IV 官方固件 PositiveFilm · 33³ LUT',
+        haptic: '0ms 零迟滞极速镜间单点微弹（零机震）',
+        mark: '哑光炭黑街头暗框 + 官方反白 RICOH 标',
+        lens: '28mm · f/2.8 3:2 街头人文定焦',
+        img: './assets/cam-sample-ricoh-gr.jpg',
+        wav: './assets/cam-shutter-ricoh-gr.wav',
+        btn: '按下理光 GR 快门 · 试听 48kHz 极速镜间快门声'
+      },
+      'leica-q3': {
+        shortName: '徕卡 Q3',
+        code: 'LEICA Q3 · SLIDE LOOK',
+        title: '德味丝绒暗部与酒红发色',
+        desc: '源自开源 LeicaLab 16-bit 3D LUT。暗部深邃克制、暖红与肤色饱满润泽，成片自动套用 Leica FOTOS 原厂小红点白边水印。',
+        lut: 'LeicaLab Q3 Slide · 17³ 3D LUT',
+        haptic: '0ms → 46ms 德系黄铜阻尼双击',
+        mark: 'Leica FOTOS 矢量红标白边',
+        lens: '28mm · f/1.7 硬件测光直出',
+        img: './assets/cam-sample-leica-q3.jpg',
+        wav: './assets/cam-shutter-leica-q3.wav',
+        btn: '按下徕卡快门 · 试听 48kHz 真实机械快门声'
+      },
+      'hasselblad-x2d': {
+        shortName: '哈苏 X2D',
+        code: 'HASSELBLAD X2D II · HNCS',
+        title: '中画幅自然色彩与宽底画册留白',
+        desc: '精准烘焙自哈苏 X2D II Phocus DCP 36×8×8 LookTable 与 29 点 HNCS 曲线。色彩过渡极其自然宽容，配中画幅加宽底部画册白框与官方 HASSELBLAD 字标。',
+        lut: 'Hasselblad X2D II HNCS DCP · 33³ 3D LUT',
+        haptic: '0ms 深沉低频共振 + 70ms 丝滑叶片闭合',
+        mark: 'Phocus 中画幅宽底画册框 + 官方 HASSELBLAD 标',
+        lens: '48mm · f/2.5 中画幅自然宽容度',
+        img: './assets/cam-sample-hasselblad-x2d.jpg',
+        wav: './assets/cam-shutter-hasselblad-x2d.wav',
+        btn: '按下哈苏快门 · 试听 48kHz 中画幅镜间快门声'
       }
     };
 
-    let currentStampKey = 'donkey';
-    let stampCount = 0;
-    const placedStamps = [];
-    const passportSheet = document.getElementById('passportSheet');
+    let activeCameraKey = 'leica-q3';
+    const shutterAudioCache = {};
+    const cameraPrintImg = document.getElementById('cameraPrintImg');
 
-    function placeStamp(xPct, yPct, key) {
-      const def = STAMP_DEFS[key] || STAMP_DEFS.donkey;
-      const el = document.createElement('div');
-      el.className = 'stamped-mark';
-      const rotDeg = Number((Math.random() * 28 - 14).toFixed(1));
-      el.style.left = xPct + '%';
-      el.style.top = yPct + '%';
-      el.style.color = def.color;
-      el.style.setProperty('--rot', rotDeg + 'deg');
-      el.innerHTML = def.svg;
-      passportSheet.appendChild(el);
-      placedStamps.push({ xPct, yPct, key, rotDeg });
-      stampCount++;
-      document.getElementById('stampCountText').innerHTML = currentLang === 'en'
-        ? `<strong style="color:var(--ink)">${stampCount}</strong> passport stamps collected`
-        : `当前已盖 <strong style="color:var(--ink)">${stampCount}</strong> 枚通关章`;
+    function playShutterSound(key, pulse = true) {
+      const spec = CAMERA_BODIES[key] || CAMERA_BODIES['leica-q3'];
+      if (!shutterAudioCache[key]) {
+        shutterAudioCache[key] = new Audio(spec.wav);
+      }
+      const audio = shutterAudioCache[key];
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+      if (pulse) {
+        cameraPrintImg.classList.remove('flash-pulse');
+        void cameraPrintImg.offsetWidth;
+        cameraPrintImg.classList.add('flash-pulse');
+      }
     }
 
-    // Pre-stamp 2 tasteful marks so the passport feels alive immediately
-    placeStamp(24, 34, 'donkey');
-    placeStamp(74, 62, 'seoul');
-
-    document.querySelectorAll('.stamp-choice').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentStampKey = btn.dataset.stamp;
-        document.querySelectorAll('.stamp-choice').forEach(b => b.classList.toggle('active', b === btn));
+    function selectCameraBody(key, shouldPlaySound = false) {
+      const spec = CAMERA_BODIES[key];
+      if (!spec) return;
+      activeCameraKey = key;
+      document.querySelectorAll('#cameraBrandTabs .camera-brand-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.cam === key);
       });
+      cameraPrintImg.src = spec.img;
+      cameraPrintImg.alt = `${spec.code} 实测 3D LUT 与原厂水印样片`;
+      document.getElementById('camSpecCode').textContent = spec.code;
+      document.getElementById('camSpecTitle').textContent = spec.title;
+      document.getElementById('camSpecDesc').textContent = spec.desc;
+      document.getElementById('camSpecLut').textContent = spec.lut;
+      document.getElementById('camSpecHaptic').textContent = spec.haptic;
+      document.getElementById('camSpecMark').textContent = spec.mark;
+      document.getElementById('camSpecLens').textContent = spec.lens;
+      document.getElementById('cameraShutterLabel').textContent = currentLang === 'en'
+        ? `Fire ${spec.code.split(' · ')[0]} Shutter · Audition 48kHz Sound`
+        : spec.btn;
+      if (shouldPlaySound) playShutterSound(key, true);
+    }
+
+    document.querySelectorAll('#cameraBrandTabs .camera-brand-tab').forEach(btn => {
+      btn.addEventListener('click', () => selectCameraBody(btn.dataset.cam, false));
     });
-
-    passportSheet.addEventListener('click', (e) => {
-      const rect = passportSheet.getBoundingClientRect();
-      const xPct = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
-      const yPct = Math.max(12, Math.min(88, ((e.clientY - rect.top) / rect.height) * 100));
-      placeStamp(xPct, yPct, currentStampKey);
+    document.getElementById('cameraShutterBtn').addEventListener('click', () => {
+      playShutterSound(activeCameraKey, true);
     });
-
-    document.getElementById('clearStampsBtn').addEventListener('click', () => {
-      passportSheet.querySelectorAll('.stamped-mark').forEach(n => n.remove());
-      placedStamps.length = 0;
-      stampCount = 0;
-      document.getElementById('stampCountText').innerHTML = currentLang === 'en'
-        ? `Fresh passport sheet ready — tap above to stamp!`
-        : `空白护照页已铺好，点上面开盖！`;
-    });
-
-    document.getElementById('exportPassportBtn').addEventListener('click', async () => {
-      const cw = 1200, ch = 800;
-      const canvas = document.createElement('canvas');
-      canvas.width = cw;
-      canvas.height = ch;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fbf8ef';
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.strokeStyle = '#141411';
-      ctx.lineWidth = 5;
-      ctx.strokeRect(26, 26, cw - 52, ch - 52);
-      ctx.strokeStyle = 'rgba(20, 20, 17, 0.08)';
-      ctx.lineWidth = 1.5;
-      for (let y = 110; y < ch - 90; y += 44) {
-        ctx.beginPath(); ctx.moveTo(52, y); ctx.lineTo(cw - 52, y); ctx.stroke();
-      }
-      ctx.fillStyle = 'rgba(20, 20, 17, 0.14)';
-      ctx.font = '700 22px "JetBrains Mono", monospace';
-      ctx.fillText('XIAOHEILYU · TRAVEL PASSPORT', 58, 76);
-      ctx.fillText(new Date().toISOString().slice(0, 10), cw - 208, 76);
-
-      const loadSvgImg = (svgStr, color) => new Promise((resolve) => {
-        const colored = svgStr.replace(/currentColor/g, color);
-        const blob = new Blob([colored], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-        img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
-        img.src = url;
-      });
-
-      for (const st of placedStamps) {
-        const def = STAMP_DEFS[st.key] || STAMP_DEFS.donkey;
-        const img = await loadSvgImg(def.svg, def.color);
-        if (!img) continue;
-        ctx.save();
-        ctx.globalAlpha = 0.9;
-        ctx.translate(60 + (st.xPct / 100) * (cw - 120), 100 + (st.yPct / 100) * (ch - 200));
-        ctx.rotate((st.rotDeg * Math.PI) / 180);
-        const scale = 1.65;
-        ctx.drawImage(img, (-img.width * scale) / 2, (-img.height * scale) / 2, img.width * scale, img.height * scale);
-        ctx.restore();
-      }
-
-      ctx.fillStyle = '#4c4940';
-      ctx.font = '700 20px "JetBrains Mono", monospace';
-      ctx.fillText(`STAMPS: ${placedStamps.length}  ·  ygq7913.github.io  ·  BRAVE NEW WORLD`, 58, ch - 52);
-
-      const a = document.createElement('a');
-      a.download = 'xiaoheilyu-passport.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      showToast(currentLang === 'en' ? 'Passport PNG downloaded!' : '已导出你的专属通关护照 PNG！');
+    cameraPrintImg.addEventListener('click', () => {
+      playShutterSound(activeCameraKey, true);
     });
 
     /* ================= 4. ARCADE ART 3D TILT ================= */
@@ -2493,39 +2693,36 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.234',
-      latestBuild: 464,
+      latestVersion: '1.20.269',
+      latestBuild: 499,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
         {
-          version: '1.20.234',
-          build: 464,
-          date: '2026-12-22',
-          title: '全 App 惰性列表流畅度升级、内嵌官网浏览与 30fps 语音波形',
+          version: '1.20.269',
+          build: 499,
+          date: '2026-12-26',
+          title: '拍照回看页升级 iOS 26 原生液态玻璃纯符号工具栏 + 官网同步更新',
           highlights: [
-            '游戏大厅、表情包列表与动态详情评论区全面升级为惰性复用列表，告别长内容掉帧',
-            '「关于与更新」点击官方网站与隐私政策改为 App 内无缝弹出浏览，看完左滑即可返回',
-            '树洞录音波形提频至 30fps 更跟手，《云端手帐》陀螺仪采集移至后台线程并加入微幅去抖'
+            '拍照回看页重构为苹果原生 NavigationStack + iOS 26 液态玻璃工具栏，顶部双行完整显示机身与 EXIF 参数不截断，支持轻点照片沉浸收放工具栏',
+            '官网上线可试听 48kHz 机械快门声的「七大品牌胶片暗房」与「汪汪连连看」网页试玩'
           ]
         },
         {
-          version: '1.20.233',
-          build: 463,
-          date: '2026-12-22',
-          title: '优化「关于与更新」120Hz 流畅滑动与边缘手势',
+          version: '1.20.268',
+          build: 498,
+          date: '2026-12-26',
+          title: '一机一专属 CoreHaptics 机械快门震感/音效 + 7 大相机原厂官方商标水印',
           highlights: [
-            '「关于与更新」重构为原生分组列表并静态缓存图标，消除滚动卡顿与掉帧',
-            '优化全局左边缘侧滑手势判定，非边缘区域纵向滑动零等待'
+            '7 台品牌相机各具独立毫秒级 CoreHaptics 机械快门手感与 48kHz 快门音效，实装 6 枚官方高清矢量标与 7 段切角石英日期管'
           ]
         },
         {
-          version: '1.20.232',
-          build: 462,
-          date: '2026-12-22',
-          title: '内置「关于与更新」与云端实时更新日志',
+          version: '1.20.266',
+          build: 496,
+          date: '2026-12-26',
+          title: '7 档纯胶片相机矩阵：全面升级实测与官方固件 3D LUT',
           highlights: [
-            '树洞左上角设置新增「关于与更新」，随时一键检查线上最新版并获取 IPA 链接',
-            '内置完整历史更新日志时间轴，云端实时同步发版说明，离线自动展示本机缓存'
+            '内置富士 FXN R / Classic Neg、奥巴蓝、佳能 5D Mint、理光 GR IV 官方固件正片、徕卡 Q3 Slide、哈苏 X2D II HNCS，支持独立相机随手拍自动保存相册'
           ]
         }
       ]
@@ -2592,16 +2789,18 @@
       zh: {
         brand: '小黑旅',
         nav_worlds: '五座世界',
-        nav_stamps: '通关盖章桌',
+        nav_camera: '胶片暗房',
         nav_arcade: '候机游戏工坊',
         nav_download: '登机口 & 日志',
         nav_cta: '下载 iOS 版',
-        hero_headline: '把整趟野游、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。',
-        hero_copy: '别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好逐站认路牌、实时共写的多币种账本、丝滑实况动态，还有等车时随手开一局的火柴人羽毛球。',
+        hero_headline: '把七台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。',
+        hero_copy: '别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 7 大品牌实测 3D LUT 胶片相机（带真实机械快门震感与原厂商标水印）、离线逐站认路牌、多币种共同账本，还有等车时随手开一局的羽毛球和汪汪连连看。',
         hero_cta1: '领取登机牌 · 下载 iOS 版',
         hero_cta2: '网页直接试玩小游戏',
-        export_passport: '导出我的护照页 ↓',
-        clear_stamps: '换一张新护照页',
+        camera_sec_title: '把七台经典相机，<br>装进你的 iPhone 随手拍。',
+        camera_sec_desc: '内置 7 套真机实测与官方固件 3D LUT 胶片色彩、一机一专属线性马达机械快门震感与 48kHz 快门声，冲印自带官方原厂商标水印。点右侧机种直接看影调、听快门声。',
+        camera_card_title: '不只是滤镜，是一整套相机手感',
+        camera_stage_tip: '点选上方 7 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。',
         latest_label: '当前线上最新发行',
         stub_title: '拿走最新版<br>直接装上手机',
         stub_desc: '支持手机号验证码与 Google 账号快捷登录，支持简中 / 繁中 / 英 / 韩 / 日五国语言。',
@@ -2616,16 +2815,18 @@
       en: {
         brand: 'Donkey',
         nav_worlds: '5 Worlds',
-        nav_stamps: 'Stamp Desk',
+        nav_camera: 'Film Camera',
         nav_arcade: 'Arcade Hub',
         nav_download: 'Download',
         nav_cta: 'Get iOS App',
-        hero_headline: 'Offline <span class="hl-red">roadbooks</span>, group splits<br>&amp; <span class="hl-pill">gate-side games</span> in one pocket.',
-        hero_copy: 'Stop digging through chaotic chat threads for addresses. Donkey packs native offline signboards, live multi-currency trip ledgers, silky Live Photo feeds, and 1v1 badminton for airport layovers.',
+        hero_headline: '7 iconic <span class="hl-red">film cameras</span>, offline<br>roadbooks &amp; <span class="hl-pill">gate-side games</span>.',
+        hero_copy: 'Pack 7 calibrated 3D LUT film cameras (Fuji FXN R & Classic Neg, Olympus, Canon 5D, Ricoh GR IV, Leica Q3, Hasselblad X2D II) with bespoke mechanical shutter haptics, official brand watermarks, offline signboards, live AA ledgers, and 1v1 mini-games.',
         hero_cta1: 'Boarding Pass · Download iOS',
         hero_cta2: 'Play Web Mini-Games Now',
-        export_passport: 'Export Passport PNG ↓',
-        clear_stamps: 'Fresh Sheet',
+        camera_sec_title: 'Seven iconic film bodies,<br>built right into your iPhone.',
+        camera_sec_desc: 'Real 16-bit 3D LUTs & firmware profiles, bespoke CoreHaptics mechanical shutters, 48kHz acoustic shutter sounds, and official brand watermarks. Tap a camera to inspect tones & audition its shutter.',
+        camera_card_title: 'More than filters — full mechanical feel',
+        camera_stage_tip: 'Switch among all 7 camera bodies above to compare real 3D LUT frames, brand watermarks & 48kHz shutter audio.',
         latest_label: 'Latest Release',
         stub_title: 'Grab the IPA<br>Install on iPhone',
         stub_desc: 'Sign in with Phone OTP or Google. Built natively for iOS in 5 languages (ZH-Hans, ZH-Hant, EN, KO, JA).',
@@ -2649,10 +2850,9 @@
         if (dict[k]) el.textContent = dict[k];
       });
       document.getElementById('heroHeadline').innerHTML = dict.hero_headline;
+      document.getElementById('cameraSecTitle').innerHTML = dict.camera_sec_title;
       document.getElementById('stubTitle').innerHTML = dict.stub_title;
-      document.getElementById('stampCountText').innerHTML = currentLang === 'en'
-        ? `<strong style="color:var(--ink)">${stampCount}</strong> passport stamps collected`
-        : `当前已盖 <strong style="color:var(--ink)">${stampCount}</strong> 枚通关章`;
+      selectCameraBody(activeCameraKey, false);
       renderChangelog(activeChangelog, currentLang === 'en' ? '● Live Synced' : '● 同源实时同步');
     });
   </script>
