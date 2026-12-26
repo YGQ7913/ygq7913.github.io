@@ -1004,10 +1004,11 @@
     }
     .photo-card img {
       width: 100%;
-      height: 210px;
-      object-fit: cover;
+      height: 226px;
+      object-fit: contain;
       border-radius: 12px;
-      background: var(--paper);
+      background: #141416;
+      padding: 6px;
     }
     .photo-card-meta {
       display: flex;
@@ -1213,13 +1214,15 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      min-height: 446px;
     }
     .camera-print-img {
-      width: 100%;
-      max-width: 312px;
-      aspect-ratio: 760 / 940;
-      object-fit: cover;
-      border-radius: 6px;
+      width: auto;
+      height: auto;
+      max-width: min(100%, 316px);
+      max-height: 446px;
+      object-fit: contain;
+      border-radius: 8px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
       transition: opacity 200ms ease, transform 220ms var(--ease-spring);
       display: block;
@@ -1775,6 +1778,8 @@
       .world-tab { padding: 14px 14px; }
       .world-tab-tag { display: none; }
       .iphone { height: 560px; }
+      .camera-print-wrap { min-height: 360px; }
+      .camera-print-img { max-height: 390px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1978,7 +1983,7 @@
 
           <div class="camera-darkroom-mat">
             <div class="camera-print-wrap">
-              <img class="camera-print-img" id="cameraPrintImg" src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 实测 3D LUT 与原厂白边水印样片">
+              <img class="camera-print-img" id="cameraPrintImg" src="./assets/cam-sample-leica-q3.jpg?v=dog2" alt="徕卡 Q3 Slide 实测 3D LUT 与原厂白边水印样片">
             </div>
 
             <div class="camera-spec-panel">
@@ -2115,21 +2120,21 @@
                   </div>
                   <div class="photo-deck" id="photoDeck" title="点击切换下一张实拍成片">
                     <div class="photo-card" data-idx="0">
-                      <img src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 原厂水印实拍样张">
+                      <img src="./assets/cam-sample-leica-q3.jpg?v=dog2" alt="徕卡 Q3 Slide 原厂水印实拍样张">
                       <div class="photo-card-meta">
                         <span>圣水洞午后 · 徕卡 Q3</span>
                         <span class="live-badge">3D LUT</span>
                       </div>
                     </div>
                     <div class="photo-card" data-idx="1">
-                      <img src="./assets/cam-sample-hasselblad-x2d.jpg" alt="哈苏 X2D II HNCS 原厂水印实拍样张">
+                      <img src="./assets/cam-sample-hasselblad-x2d.jpg?v=dog2" alt="哈苏 X2D II HNCS 原厂水印实拍样张">
                       <div class="photo-card-meta">
                         <span>街角日光 · 哈苏 X2D II</span>
                         <span class="live-badge">原厂水印</span>
                       </div>
                     </div>
                     <div class="photo-card" data-idx="2">
-                      <img src="./assets/cam-sample-fuji-fxn.jpg" alt="富士 FXN R 石英日期管实拍样张">
+                      <img src="./assets/cam-sample-fuji-fxn.jpg?v=dog2" alt="富士 FXN R 石英日期管实拍样张">
                       <div class="photo-card-meta">
                         <span>胶片午后 · 富士 FXN R</span>
                         <span class="live-badge">石英日期</span>
@@ -2890,7 +2895,7 @@
         haptic: '0ms → 34ms 双帘幕 + 96ms 卷片齿轮余振',
         mark: '无边框 7 段折角石英 LED 发光日期背',
         lens: '35mm · -0.85 EV 胶片暗调测光',
-        img: './assets/cam-sample-fuji-fxn.jpg',
+        img: './assets/cam-sample-fuji-fxn.jpg?v=dog2',
         wav: './assets/cam-shutter-fuji-fxn.wav',
         btn: '按下富士 FXN 快门 · 试听 48kHz 焦平面机械快门声'
       },
@@ -2903,7 +2908,7 @@
         haptic: '0ms → 22ms X100 轻锐镜间快门微振',
         mark: '美术馆纯白明信片 + 官方 FUJIFILM 商标',
         lens: '35mm · f/2.0 真实 EXIF 直出',
-        img: './assets/cam-sample-fuji-cn.jpg',
+        img: './assets/cam-sample-fuji-cn.jpg?v=dog2',
         wav: './assets/cam-shutter-fuji-cn.wav',
         btn: '按下富士 CN 快门 · 试听 48kHz X100 镜间快门声'
       },
@@ -2916,7 +2921,7 @@
         haptic: '0ms → 28ms μ-II / PEN-F 灵巧弹簧双段',
         mark: '美术馆展陈白框 + 官方 OLYMPUS 蓝金标',
         lens: '35mm · f/2.0 3:2 经典胶片画幅',
-        img: './assets/cam-sample-olympus.jpg',
+        img: './assets/cam-sample-olympus.jpg?v=dog2',
         wav: './assets/cam-shutter-olympus.wav',
         btn: '按下奥林巴斯快门 · 试听 48kHz 清脆双段快门声'
       },
@@ -2929,7 +2934,7 @@
         haptic: '0ms → 42ms → 104ms 全画幅大反光板三段重击',
         mark: '经典壹帧纯白底栏 + 官方红标 Canon',
         lens: '28mm · f/1.8 柔和微黑柔人像',
-        img: './assets/cam-sample-canon-5d.jpg',
+        img: './assets/cam-sample-canon-5d.jpg?v=dog2',
         wav: './assets/cam-shutter-canon-5d.wav',
         btn: '按下佳能 5D 快门 · 试听 48kHz 大反光板机械快门声'
       },
@@ -2942,7 +2947,7 @@
         haptic: '0ms 零迟滞极速镜间单点微弹（零机震）',
         mark: '哑光炭黑街头暗框 + 官方反白 RICOH 标',
         lens: '28mm · f/2.8 3:2 街头人文定焦',
-        img: './assets/cam-sample-ricoh-gr.jpg',
+        img: './assets/cam-sample-ricoh-gr.jpg?v=dog2',
         wav: './assets/cam-shutter-ricoh-gr.wav',
         btn: '按下理光 GR 快门 · 试听 48kHz 极速镜间快门声'
       },
@@ -2955,7 +2960,7 @@
         haptic: '0ms → 46ms 德系黄铜阻尼双击',
         mark: 'Leica FOTOS 矢量红标白边',
         lens: '28mm · f/1.7 硬件测光直出',
-        img: './assets/cam-sample-leica-q3.jpg',
+        img: './assets/cam-sample-leica-q3.jpg?v=dog2',
         wav: './assets/cam-shutter-leica-q3.wav',
         btn: '按下徕卡快门 · 试听 48kHz 真实机械快门声'
       },
@@ -2968,7 +2973,7 @@
         haptic: '0ms 深沉低频共振 + 70ms 丝滑叶片闭合',
         mark: 'Phocus 中画幅宽底画册框 + 官方 HASSELBLAD 标',
         lens: '48mm · f/2.5 中画幅自然宽容度',
-        img: './assets/cam-sample-hasselblad-x2d.jpg',
+        img: './assets/cam-sample-hasselblad-x2d.jpg?v=dog2',
         wav: './assets/cam-shutter-hasselblad-x2d.wav',
         btn: '按下哈苏快门 · 试听 48kHz 中画幅镜间快门声'
       }
