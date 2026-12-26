@@ -671,14 +671,33 @@
 
     .world-tab-title {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
-      margin: 0 0 3px;
+      margin: 0 0 4px;
     }
     .world-tab-sub {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-soft);
-      margin: 0;
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .world-tab-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .world-tab-pills span {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.14);
+      color: var(--ink);
+    }
+    .world-tab.active .world-tab-pills span {
+      background: #fff;
+      border-color: rgba(20, 20, 17, 0.24);
     }
     .world-tab-tag {
       font-size: 11.5px;
@@ -688,6 +707,8 @@
       background: var(--paper-deep);
       color: var(--ink-soft);
       white-space: nowrap;
+      align-self: start;
+      margin-top: 2px;
     }
     .world-tab.active .world-tab-tag {
       background: var(--ink);
@@ -822,7 +843,75 @@
       color: var(--ink);
     }
 
-    /* Shelter Split Calculator inside phone */
+    /* Shelter Split Calculator + 180° Face-to-Face Offline Translator inside phone */
+    .shelter-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.16);
+    }
+    .shelter-mode-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: transparent;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .shelter-mode-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .translate-split-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .translate-half {
+      flex: 1;
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .translate-half.them {
+      background: #141411;
+      color: #fbf8f0;
+      transition: transform 280ms var(--ease-spring);
+    }
+    .translate-half.them.flipped {
+      transform: rotate(180deg);
+    }
+    .translate-half.me {
+      background: #fff;
+      color: var(--ink);
+    }
+    .translate-big {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .lan-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #141411;
+      color: var(--ochre);
+    }
     .split-card {
       border: 1.5px solid var(--ink);
       border-radius: 16px;
@@ -1297,9 +1386,91 @@
     .arcade-art-card {
       transition: transform 240ms var(--ease-out);
       transform-style: preserve-3d;
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: var(--paper-hi);
+      padding: 10px;
+      box-shadow: 7px 7px 0 var(--ink);
     }
     .arcade-art-card img {
       width: 100%;
+      border-radius: 16px;
+      display: block;
+    }
+    .arcade-roster-bar {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+    }
+    .arcade-showcase-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 20px;
+      background: var(--paper-hi);
+      padding: 18px 20px;
+      box-shadow: 4px 4px 0 rgba(20, 20, 17, 0.88);
+    }
+    .arcade-showcase-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .arcade-showcase-head strong {
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+    .arcade-showcase-head span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .arcade-fighters-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .arcade-fighter-tile {
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.12);
+      padding: 8px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .arcade-fighter-tile img {
+      height: 76px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .arcade-fighter-tile span {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .arcade-fighter-tile small {
+      font-size: 10px;
+      color: var(--ink-soft);
+    }
+    .arcade-dogs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .dog-sprite-cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      border: 1px solid rgba(20, 20, 17, 0.12);
+      background-image: url("./assets/arcade-dog-atlas.webp");
+      background-size: 600% 400%;
+      background-repeat: no-repeat;
     }
     .arcade-list {
       display: flex;
@@ -1563,8 +1734,12 @@
       .camera-lab-grid,
       .camera-darkroom-mat,
       .arcade-grid,
+      .arcade-roster-bar,
       .boarding-pass {
         grid-template-columns: 1fr;
+      }
+      .arcade-fighters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .camera-brand-tabs {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1620,8 +1795,8 @@
         <span class="brand-build" id="navBuildTag">v1.20.269</span>
       </a>
       <div class="nav-links">
-        <a href="#worlds" data-i18n="nav_worlds">五座世界</a>
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
+        <a href="#worlds" data-i18n="nav_worlds">五座世界</a>
         <a href="#arcade" data-i18n="nav_arcade">候机游戏工坊</a>
         <a href="#download" data-i18n="nav_download">登机口 & 日志</a>
       </div>
@@ -1724,218 +1899,26 @@
       <div class="marquee-item">
         <span>7 大品牌实测 3D LUT 胶片相机</span><i class="marquee-diamond"></i>
         <span>一机一机械快门震感与原厂水印</span><i class="marquee-diamond gold"></i>
-        <span>离线无网照样认路</span><i class="marquee-diamond blue"></i>
-        <span>旅伴多币种实时 AA</span><i class="marquee-diamond"></i>
-        <span>伊甸园 AI 流式排行程</span><i class="marquee-diamond gold"></i>
-        <span>1v1 羽毛球 & 汪汪连连看</span><i class="marquee-diamond blue"></i>
-        <span>全 App 原生液态玻璃交互</span><i class="marquee-diamond"></i>
+        <span>面对面 180° 离线语音翻译</span><i class="marquee-diamond blue"></i>
+        <span>飞机无网近场局域网私聊</span><i class="marquee-diamond"></i>
+        <span>伊甸园 AI 单站锁定局部换餐</span><i class="marquee-diamond gold"></i>
+        <span>6 角色羽毛球 & 24 萌犬连连看</span><i class="marquee-diamond blue"></i>
+        <span>iOS 26 原生液态玻璃交互</span><i class="marquee-diamond"></i>
       </div>
       <div class="marquee-item">
         <span>7 大品牌实测 3D LUT 胶片相机</span><i class="marquee-diamond"></i>
         <span>一机一机械快门震感与原厂水印</span><i class="marquee-diamond gold"></i>
-        <span>离线无网照样认路</span><i class="marquee-diamond blue"></i>
-        <span>旅伴多币种实时 AA</span><i class="marquee-diamond"></i>
-        <span>伊甸园 AI 流式排行程</span><i class="marquee-diamond gold"></i>
-        <span>1v1 羽毛球 & 汪汪连连看</span><i class="marquee-diamond blue"></i>
-        <span>全 App 原生液态玻璃交互</span><i class="marquee-diamond"></i>
+        <span>面对面 180° 离线语音翻译</span><i class="marquee-diamond blue"></i>
+        <span>飞机无网近场局域网私聊</span><i class="marquee-diamond"></i>
+        <span>伊甸园 AI 单站锁定局部换餐</span><i class="marquee-diamond gold"></i>
+        <span>6 角色羽毛球 & 24 萌犬连连看</span><i class="marquee-diamond blue"></i>
+        <span>iOS 26 原生液态玻璃交互</span><i class="marquee-diamond"></i>
       </div>
     </div>
   </div>
   </div>
 
-  <!-- 5 WORLDS INTERACTIVE SHOWCASE -->
-  <section class="sec" id="worlds">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="sec-title">五座世界，一滑切换。<br>右侧手机屏可以直接点着玩。</h2>
-        <p class="sec-desc">不是那种只会堆列表的说明书 App。从旋转地球飞进路书，到和旅伴算烤肉 AA、在候机厅甩一局羽毛球，每一页都为真实旅途而生。</p>
-      </div>
-
-      <div class="worlds-grid">
-        <div class="world-tabs" role="tablist" aria-label="小黑旅五大板块">
-          <button class="world-tab active" data-world="utopia" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <div>
-              <h3 class="world-tab-title">乌托邦 · 离线认路路书</h3>
-              <p class="world-tab-sub">地球飞入逐站卡片，地铁口没信号也能直接亮出原文站名牌，按时间轴清爽推进整趟行程。</p>
-            </div>
-            <span class="world-tab-tag">现场认路</span>
-          </button>
-
-          <button class="world-tab" data-world="shelter" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16H3Z"/><path d="M12 14v6"/></svg>
-            </div>
-            <div>
-              <h3 class="world-tab-title">避难所 · 旅伴共同账本</h3>
-              <p class="world-tab-sub">谁垫了烤肉、谁付了交通卡，韩元日元港币自动折算，应急卡和必买清单全离线。</p>
-            </div>
-            <span class="world-tab-tag">AA 不扯皮</span>
-          </button>
-
-          <button class="world-tab" data-world="eden" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
-            </div>
-            <div>
-              <h3 class="world-tab-title">伊甸园 · 流式 AI 路书师</h3>
-              <p class="world-tab-sub">说一句「想去首尔吃两天烤肉逛圣水洞」，字字流式吐出完整时刻表与实景图。</p>
-            </div>
-            <span class="world-tab-tag">实时流式</span>
-          </button>
-
-          <button class="world-tab" data-world="world" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
-            <div>
-              <h3 class="world-tab-title">世界 · 胶片相机与旅伴手帐墙</h3>
-              <p class="world-tab-sub">顶栏一键开 7 大品牌胶片相机，拍完自动存相册；九宫格发动态、原比例实况动图与精准定位。</p>
-            </div>
-            <span class="world-tab-tag">7 机暗房</span>
-          </button>
-
-          <button class="world-tab" data-world="treehole" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div>
-              <h3 class="world-tab-title">树洞 · 悄悄话与开黑房间</h3>
-              <p class="world-tab-sub">自定义旅伴群头像、私信秒发战书，内置 6 款多人棋牌 + 免重装热更游戏工坊。</p>
-            </div>
-            <span class="world-tab-tag">随时开一局</span>
-          </button>
-        </div>
-
-        <!-- Interactive iPhone Preview -->
-        <div class="phone-stage-wrap">
-          <div class="phone-halo" id="phoneHalo"></div>
-          <div class="iphone">
-            <div class="iphone-screen" id="iphoneScreen">
-              <div class="dynamic-island" aria-hidden="true"></div>
-              <div class="screen-body">
-                <!-- PANE 1: UTOPIA -->
-                <div class="screen-pane active" data-pane="utopia">
-                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft);font-weight:700;">
-                    <span id="miniStopProgress">首尔 · 第 3 / 18 站</span>
-                    <span style="font-family:var(--font-mono)" id="miniStopTime">14:20 — 16:00</span>
-                  </div>
-                  <div class="mini-signboard">
-                    <div style="font-size:11px;font-weight:800;color:var(--red);">现场认路牌 · 离线已缓存</div>
-                    <div class="local-name" id="miniStopLocal">성수동 연무장길 45</div>
-                    <div class="zh-name" id="miniStopZh">圣水洞演武场街 · 2 号线圣水站 3 号口直行 220m</div>
-                  </div>
-                  <div class="mini-stop-pills" id="miniStopPills">
-                    <button class="mini-stop-pill active" data-stop="0" type="button">圣水洞</button>
-                    <button class="mini-stop-pill" data-stop="1" type="button">安国北村</button>
-                    <button class="mini-stop-pill" data-stop="2" type="button">汉江公园</button>
-                  </div>
-                  <div style="padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(20,20,17,0.12);font-size:12.5px;color:var(--ink-soft);line-height:1.6;" id="miniStopTip">
-                    <strong style="color:var(--ink);display:block;margin-bottom:4px;">到站提示</strong>
-                    看到红砖墙咖啡馆拐角就是入口，先领排队号再去隔壁买盐面包，15:30 后夕阳斜照最好拍。
-                  </div>
-                  <button class="phone-btn" id="miniCopyAddrBtn" type="button">一键复制原文地址给司机</button>
-                  <div style="font-size:11.5px;color:var(--ink-soft);text-align:center;">全程免流量离线可读，支持面对面 180° 翻译</div>
-                </div>
-
-                <!-- PANE 2: SHELTER -->
-                <div class="screen-pane" data-pane="shelter">
-                  <div class="split-card">
-                    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);font-weight:700;">
-                      <span>避难所共同账本</span>
-                      <span id="splitPeopleLabel">3 人均摊</span>
-                    </div>
-                    <div class="split-total" id="splitTotal">¥ 248.0</div>
-                    <div style="font-size:12px;color:var(--ink-soft);" id="splitSummary">总支出折合 ¥ 744.0 · 实时汇率</div>
-                    <div class="split-chips">
-                      <button class="split-chip" data-add-item="韩牛烤肉" data-add-cny="420" type="button">+ 烤肉 ¥420</button>
-                      <button class="split-chip" data-add-item="夜宵炸鸡" data-add-cny="156" type="button">+ 炸鸡 ¥156</button>
-                      <button class="split-chip" data-add-item="机场快线" data-add-cny="168" type="button">+ 快线 ¥168</button>
-                    </div>
-                  </div>
-                  <div class="split-chips" style="margin-top:0;">
-                    <button class="split-chip" data-people="2" type="button">2 人同游</button>
-                    <button class="split-chip active" data-people="3" type="button">3 人同游</button>
-                    <button class="split-chip" data-people="4" type="button">4 人同游</button>
-                  </div>
-                  <div class="split-list" id="splitList">
-                    <div class="split-row"><span>圣水洞烤肉</span><span style="font-family:var(--font-mono)">¥420</span></div>
-                    <div class="split-row"><span>盐面包 + 冰美式</span><span style="font-family:var(--font-mono)">¥156</span></div>
-                    <div class="split-row"><span>AREX 机场快线</span><span style="font-family:var(--font-mono)">¥168</span></div>
-                  </div>
-                </div>
-
-                <!-- PANE 3: EDEN -->
-                <div class="screen-pane" data-pane="eden">
-                  <div style="font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
-                    <span>伊甸园 · 正在为你写路书</span>
-                    <span style="color:var(--red);font-family:var(--font-mono)">SSE LIVE</span>
-                  </div>
-                  <div class="eden-stream-box" id="edenStreamBox"></div>
-                  <button class="phone-btn" id="edenReplayBtn" type="button">再流式生成一遍 ↻</button>
-                </div>
-
-                <!-- PANE 4: WORLD -->
-                <div class="screen-pane" data-pane="world">
-                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-soft);">
-                    <span>世界 · 旅伴动态</span>
-                    <span>点卡片翻下一张</span>
-                  </div>
-                  <div class="photo-deck" id="photoDeck" title="点击切换下一张动态">
-                    <div class="photo-card" data-idx="0">
-                      <img src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 原厂水印实拍样张">
-                      <div class="photo-card-meta">
-                        <span>圣水洞午后 · 徕卡 Q3</span>
-                        <span class="live-badge">3D LUT</span>
-                      </div>
-                    </div>
-                    <div class="photo-card" data-idx="1">
-                      <img src="./assets/cam-sample-hasselblad-x2d.jpg" alt="哈苏 X2D II HNCS 原厂水印实拍样张">
-                      <div class="photo-card-meta">
-                        <span>街角日光 · 哈苏 X2D II</span>
-                        <span class="live-badge">原厂水印</span>
-                      </div>
-                    </div>
-                  </div>
-                  <button class="phone-btn ghost" id="flipPhotoBtn" type="button">翻看下一张旅伴实况 →</button>
-                </div>
-
-                <!-- PANE 5: TREEHOLE -->
-                <div class="screen-pane" data-pane="treehole">
-                  <div style="font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
-                    <span>首尔暴走小分队 (3)</span>
-                    <span style="font-size:11px;color:var(--ochre);">在线</span>
-                  </div>
-                  <div class="chat-bubbles">
-                    <div class="bubble other">航班延误 40 分钟，救命好无聊！！</div>
-                    <div class="bubble me">别慌，来一局火柴人羽毛球，输的请落地第一杯冰美式</div>
-                    <div class="invite-card-mini">
-                      <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:4px;">游戏工坊 · 实时 1v1 房间 #4821</div>
-                      <div style="font-family:var(--font-serif);font-size:17px;font-weight:900;margin-bottom:6px;">火柴人羽毛球</div>
-                      <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">万向摇杆 + 高远吊球 + 跳起扣杀</div>
-                      <a href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener" style="display:block;text-align:center;padding:9px;border-radius:10px;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;">立刻应战（网页也能玩）↗</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="iphone-tabbar">
-                <button data-world-jump="world" type="button">世界</button>
-                <button class="active" data-world-jump="utopia" type="button">乌托邦</button>
-                <button data-world-jump="eden" type="button">伊甸园</button>
-                <button data-world-jump="shelter" type="button">避难所</button>
-                <button data-world-jump="treehole" type="button">树洞</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE 7-BRAND FILM CAMERA DARKROOM -->
+  <!-- INTERACTIVE 7-BRAND FILM CAMERA DARKROOM (FIRST CORE SECTION!) -->
   <section class="camera-lab-section" id="camera-lab">
     <div class="wrap">
       <div class="sec-head">
@@ -2026,47 +2009,364 @@
     </div>
   </section>
 
+  <!-- 5 WORLDS INTERACTIVE SHOWCASE (EXACT APP TAB ORDER + REAL KILLER ADVANTAGES) -->
+  <section class="sec" id="worlds">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">五个页面，五个旅行刚需。<br>右侧手机屏可以直接点着试。</h2>
+        <p class="sec-desc">从顶栏随手拍的 7 品牌胶片相机、无网大字原文认路牌、单站锁定换餐的 AI 工作台，到面对面 180° 离线翻译与飞行模式局域网私聊，每一页都解决真实旅途痛点。</p>
+      </div>
+
+      <div class="worlds-grid">
+        <div class="world-tabs" role="tablist" aria-label="小黑旅五大板块">
+          <button class="world-tab active" data-world="world" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">世界 · 胶片相机与旅伴动态</h3>
+              <p class="world-tab-sub">顶栏直开 7 大品牌独立胶片相机，拍完自动保存相册；九宫格发动态配原比例 Live Photo，零算法杂音。</p>
+              <div class="world-tab-pills">
+                <span>7 机真 3D LUT + 机械快门</span>
+                <span>iOS 26 液态玻璃暗房</span>
+                <span>九宫格纯图动态</span>
+              </div>
+            </div>
+            <span class="world-tab-tag">01 世界</span>
+          </button>
+
+          <button class="world-tab" data-world="utopia" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">乌托邦 · 3D 地球仪与离线认路牌</h3>
+              <p class="world-tab-sub">可拖拽地球按坐标飞入整趟行程；地铁口或坐出租车没流量时直接亮出当地大字原文站名与步行方向。</p>
+              <div class="world-tab-pills">
+                <span>3D 地球仪直飞城市</span>
+                <span>无网大字原文认路牌</span>
+                <span>4:3 编辑部实景路书</span>
+              </div>
+            </div>
+            <span class="world-tab-tag">02 乌托邦</span>
+          </button>
+
+          <button class="world-tab" data-world="eden" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">伊甸园 · SSE 流式 AI 路书工作台</h3>
+              <p class="world-tab-sub">逐字流式排好可执行多日路线与实景图；不满意哪顿饭支持单站锁定 0ms 换备选、按忌口全盘筛查，绝不覆盖已改行程。</p>
+              <div class="world-tab-pills">
+                <span>SSE 毫秒级流式排程</span>
+                <span>单站锁定换备选</span>
+                <span>全盘饮食忌口筛查</span>
+              </div>
+            </div>
+            <span class="world-tab-tag">03 伊甸园</span>
+          </button>
+
+          <button class="world-tab" data-world="shelter" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16H3Z"/><path d="M12 14v6"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">避难所 · 多币种 AA 与 180° 离线翻译</h3>
+              <p class="world-tab-sub">韩/日/港/美/人民币实时折算共同账本；内置面对面 180° 上下分屏离线语音翻译、应急报警卡与打车回酒店卡。</p>
+              <div class="world-tab-pills">
+                <span>多币种实时折算 AA</span>
+                <span>面对面 180° 离线翻译</span>
+                <span>离线应急 & 购物清单</span>
+              </div>
+            </div>
+            <span class="world-tab-tag">04 避难所</span>
+          </button>
+
+          <button class="world-tab" data-world="treehole" type="button">
+            <div class="world-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <h3 class="world-tab-title">树洞 · 无网局域网私聊与游戏工坊</h3>
+              <p class="world-tab-sub">飞机开飞行模式或高铁无信号照样近场局域网传文字、30fps 语音和表情包；群内一键开 6 款原生棋牌与热装工坊。</p>
+              <div class="world-tab-pills">
+                <span>飞机无网局域网私聊</span>
+                <span>30fps 语音 + 自制表情</span>
+                <span>6 款棋牌 + 热装工坊</span>
+              </div>
+            </div>
+            <span class="world-tab-tag">05 树洞</span>
+          </button>
+        </div>
+
+        <!-- Interactive iPhone Preview -->
+        <div class="phone-stage-wrap">
+          <div class="phone-halo" id="phoneHalo"></div>
+          <div class="iphone">
+            <div class="iphone-screen" id="iphoneScreen">
+              <div class="dynamic-island" aria-hidden="true"></div>
+              <div class="screen-body">
+                <!-- PANE 1: WORLD -->
+                <div class="screen-pane active" data-pane="world">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-soft);">
+                    <span>世界 · 7 品牌实拍动态</span>
+                    <span style="font-family:var(--font-mono);color:var(--red);">iOS 26 暗房</span>
+                  </div>
+                  <div class="photo-deck" id="photoDeck" title="点击切换下一张实拍成片">
+                    <div class="photo-card" data-idx="0">
+                      <img src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 原厂水印实拍样张">
+                      <div class="photo-card-meta">
+                        <span>圣水洞午后 · 徕卡 Q3</span>
+                        <span class="live-badge">3D LUT</span>
+                      </div>
+                    </div>
+                    <div class="photo-card" data-idx="1">
+                      <img src="./assets/cam-sample-hasselblad-x2d.jpg" alt="哈苏 X2D II HNCS 原厂水印实拍样张">
+                      <div class="photo-card-meta">
+                        <span>街角日光 · 哈苏 X2D II</span>
+                        <span class="live-badge">原厂水印</span>
+                      </div>
+                    </div>
+                    <div class="photo-card" data-idx="2">
+                      <img src="./assets/cam-sample-fuji-fxn.jpg" alt="富士 FXN R 石英日期管实拍样张">
+                      <div class="photo-card-meta">
+                        <span>胶片午后 · 富士 FXN R</span>
+                        <span class="live-badge">石英日期</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="phone-btn ghost" id="flipPhotoBtn" type="button">翻看下一张品牌实拍样片 →</button>
+                </div>
+
+                <!-- PANE 2: UTOPIA -->
+                <div class="screen-pane" data-pane="utopia">
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft);font-weight:700;">
+                    <span id="miniStopProgress">首尔 · 第 3 / 18 站</span>
+                    <span style="font-family:var(--font-mono)" id="miniStopTime">14:20 — 16:00</span>
+                  </div>
+                  <div class="mini-signboard">
+                    <div style="font-size:11px;font-weight:800;color:var(--red);">现场认路牌 · 离线已缓存</div>
+                    <div class="local-name" id="miniStopLocal">성수동 연무장길 45</div>
+                    <div class="zh-name" id="miniStopZh">圣水洞演武场街 · 2 号线圣水站 3 号口直行 220m</div>
+                  </div>
+                  <div class="mini-stop-pills" id="miniStopPills">
+                    <button class="mini-stop-pill active" data-stop="0" type="button">圣水洞</button>
+                    <button class="mini-stop-pill" data-stop="1" type="button">安国北村</button>
+                    <button class="mini-stop-pill" data-stop="2" type="button">汉江公园</button>
+                  </div>
+                  <div style="padding:12px;border-radius:14px;background:#fff;border:1px solid rgba(20,20,17,0.12);font-size:12.5px;color:var(--ink-soft);line-height:1.6;" id="miniStopTip">
+                    <strong style="color:var(--ink);display:block;margin-bottom:4px;">到站提示</strong>
+                    看到红砖墙咖啡馆拐角就是入口，先领排队号再去隔壁买盐面包，15:30 后夕阳斜照最好拍。
+                  </div>
+                  <button class="phone-btn" id="miniCopyAddrBtn" type="button">一键复制原文地址给司机</button>
+                  <div style="font-size:11.5px;color:var(--ink-soft);text-align:center;">全程免流量离线可读 · 3D 地球仪直飞各城</div>
+                </div>
+
+                <!-- PANE 3: EDEN -->
+                <div class="screen-pane" data-pane="eden">
+                  <div style="font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
+                    <span>伊甸园 · AI 路书工作台</span>
+                    <span style="color:var(--red);font-family:var(--font-mono)">SSE LIVE</span>
+                  </div>
+                  <div class="eden-stream-box" id="edenStreamBox"></div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <button class="phone-btn" id="edenSwapBtn" type="button" style="font-size:12px;padding:10px 8px;">单换晚餐 0ms ↻</button>
+                    <button class="phone-btn ghost" id="edenReplayBtn" type="button" style="font-size:12px;padding:10px 8px;">重新流式排程</button>
+                  </div>
+                </div>
+
+                <!-- PANE 4: SHELTER -->
+                <div class="screen-pane" data-pane="shelter">
+                  <div class="shelter-mode-switch" role="tablist" aria-label="切换避难所工具">
+                    <button class="shelter-mode-btn active" id="shelterModeSplit" type="button">多币种 AA 账本</button>
+                    <button class="shelter-mode-btn" id="shelterModeTrans" type="button">180° 离线翻译</button>
+                  </div>
+
+                  <div id="shelterSplitView" style="display:flex;flex-direction:column;gap:10px;flex:1;">
+                    <div class="split-card">
+                      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);font-weight:700;">
+                        <span>避难所共同账本</span>
+                        <span id="splitPeopleLabel">3 人均摊</span>
+                      </div>
+                      <div class="split-total" id="splitTotal">¥ 248.0</div>
+                      <div style="font-size:12px;color:var(--ink-soft);" id="splitSummary">总支出折合 ¥ 744.0 · 实时汇率</div>
+                      <div class="split-chips">
+                        <button class="split-chip" data-add-item="韩牛烤肉" data-add-cny="420" type="button">+ 烤肉 ¥420</button>
+                        <button class="split-chip" data-add-item="夜宵炸鸡" data-add-cny="156" type="button">+ 炸鸡 ¥156</button>
+                        <button class="split-chip" data-add-item="机场快线" data-add-cny="168" type="button">+ 快线 ¥168</button>
+                      </div>
+                    </div>
+                    <div class="split-chips" style="margin-top:0;">
+                      <button class="split-chip" data-people="2" type="button">2 人同游</button>
+                      <button class="split-chip active" data-people="3" type="button">3 人同游</button>
+                      <button class="split-chip" data-people="4" type="button">4 人同游</button>
+                    </div>
+                    <div class="split-list" id="splitList">
+                      <div class="split-row"><span>圣水洞烤肉</span><span style="font-family:var(--font-mono)">¥420</span></div>
+                      <div class="split-row"><span>盐面包 + 冰美式</span><span style="font-family:var(--font-mono)">¥156</span></div>
+                      <div class="split-row"><span>AREX 机场快线</span><span style="font-family:var(--font-mono)">¥168</span></div>
+                    </div>
+                  </div>
+
+                  <div id="shelterTransView" class="translate-split-card" style="display:none;">
+                    <div class="translate-half them flipped" id="transTopHalf">
+                      <div style="font-size:10.5px;opacity:0.65;display:flex;justify-content:space-between;">
+                        <span>对方阅读面（180° 倒置）</span>
+                        <span>韩语 · 离线</span>
+                      </div>
+                      <div class="translate-big" id="transForeignText">사장님, 고수 빼고 덜 맵게 해주세요.</div>
+                    </div>
+                    <div style="display:flex;gap:6px;">
+                      <button class="split-chip active" id="transFlipBtn" type="button" style="flex:1;">切换面对面 180° / 同向</button>
+                      <button class="split-chip" id="transNextBtn" type="button">换一句常用语</button>
+                    </div>
+                    <div class="translate-half me">
+                      <div style="font-size:10.5px;color:var(--ink-soft);">我方输入（正持手机免翻转）</div>
+                      <div class="translate-big" style="font-size:16px;" id="transZhText">老板，请不要放香菜，做微辣谢谢。</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PANE 5: TREEHOLE -->
+                <div class="screen-pane" data-pane="treehole">
+                  <div style="font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
+                    <span>首尔暴走小分队 (3)</span>
+                    <span class="lan-badge">● 飞行模式 · 局域网直连</span>
+                  </div>
+                  <div class="chat-bubbles">
+                    <div class="bubble other">在飞机上没网也能直接发消息，太爽了！！</div>
+                    <div class="bubble me">落地候机再甩一局羽毛球或汪汪连连看，输的请冰美式</div>
+                    <div class="invite-card-mini">
+                      <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:4px;">游戏工坊 · 热装免重装 · 房间 #4821</div>
+                      <div style="font-family:var(--font-serif);font-size:16.5px;font-weight:900;margin-bottom:4px;">火柴人羽毛球 & 汪汪连连看</div>
+                      <div style="font-size:11.5px;color:var(--ink-soft);margin-bottom:9px;">6 位全身球手地狱 AI · 24 种萌犬双人干扰竞速</div>
+                      <a href="https://ygq7913.github.io/games/" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;">进入网页游戏工坊试玩 ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="iphone-tabbar">
+                <button class="active" data-world-jump="world" type="button">世界</button>
+                <button data-world-jump="utopia" type="button">乌托邦</button>
+                <button data-world-jump="eden" type="button">伊甸园</button>
+                <button data-world-jump="shelter" type="button">避难所</button>
+                <button data-world-jump="treehole" type="button">树洞</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- LIGHT PAPER ARCADE -->
   <section class="arcade-band" id="arcade">
-    <div class="wrap arcade-grid">
-      <div>
-        <h2 class="sec-title">
-          候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--red);">开一局黑。</span>
-        </h2>
-        <p class="sec-desc" style="margin-top:14px;">
-          小黑旅树洞内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点下面按钮在浏览器里就能直接开打。
-        </p>
+    <div class="wrap">
+      <div class="arcade-grid">
+        <div>
+          <h2 class="sec-title">
+            候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--red);">开一局黑。</span>
+          </h2>
+          <p class="sec-desc" style="margin-top:14px;">
+            小黑旅树洞内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点下面按钮在浏览器里就能直接开打。
+          </p>
 
-        <div class="arcade-list">
-          <a class="arcade-row" href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener">
-            <div>
-              <h3>火柴人羽毛球 · 1v1 联机与地狱难度</h3>
-              <p>真实比例高清球场、7 位全身重绘角色、地狱级高进攻 AI、背后挑高远球与凌空暴扣。</p>
-            </div>
-            <span class="arcade-play-pill">网页试玩 ↗</span>
-          </a>
+          <div class="arcade-list">
+            <a class="arcade-row" href="https://ygq7913.github.io/games/stickman-badminton.html" target="_blank" rel="noopener">
+              <div>
+                <h3>火柴人羽毛球 · 1v1 联机与地狱难度</h3>
+                <p>真实比例高清球场、6 位手绘全身球手（含白色雪纳瑞点点）、强攻地狱级 AI、背后挑球与凌空暴扣。</p>
+              </div>
+              <span class="arcade-play-pill">网页试玩 ↗</span>
+            </a>
 
-          <a class="arcade-row" href="https://ygq7913.github.io/games/dog-link.html" target="_blank" rel="noopener">
-            <div>
-              <h3>汪汪连连看 · 萌犬消除与双人对战</h3>
-              <p>QQ 经典连连看竖屏手感：24 种手绘萌犬 3D 麻将牌、道具连击、单人刷速通或联机 1v1 竞速。</p>
-            </div>
-            <span class="arcade-play-pill">网页试玩 ↗</span>
-          </a>
+            <a class="arcade-row" href="https://ygq7913.github.io/games/dog-link.html" target="_blank" rel="noopener">
+              <div>
+                <h3>汪汪连连看 · 24 种萌犬消除与双人对战</h3>
+                <p>QQ 经典连连看竖屏手感：24 种手绘萌犬 3D 麻将牌、8 关动态重力、道具连击与双人 4 连击干扰竞速。</p>
+              </div>
+              <span class="arcade-play-pill">网页试玩 ↗</span>
+            </a>
 
-          <div class="arcade-row">
-            <div>
-              <h3>旅伴多人桌游厅 · 6 款原生棋牌</h3>
-              <p>五子棋、飞行棋、UNO、斗牛、斗地主、炸金花，群聊一键拉队开房。</p>
+            <div class="arcade-row">
+              <div>
+                <h3>旅伴多人桌游厅 · 6 款原生棋牌</h3>
+                <p>五子棋、飞行棋、UNO、斗牛、斗地主、炸金花，群聊一键拉队开房，支持弹幕与礼物互动。</p>
+              </div>
+              <span class="arcade-tag-pill">iOS App 内置</span>
             </div>
-            <span class="arcade-tag-pill">iOS App 内置</span>
+          </div>
+        </div>
+
+        <div class="arcade-art-stage" id="arcadeTiltStage">
+          <div class="arcade-art-card" id="arcadeTiltCard">
+            <img src="./assets/arcade-day.webp" alt="暖纸版画风游戏工坊插画：阳光木地板羽毛球馆里戴墨镜的小黑驴与白色雪纳瑞凌空对打，前景摆放萌犬麻将牌与黄铜奖杯">
           </div>
         </div>
       </div>
 
-      <div class="arcade-art-stage" id="arcadeTiltStage">
-        <div class="arcade-art-card" id="arcadeTiltCard">
-          <img src="./assets/arcade-day.webp" alt="手绘水彩风格游戏工坊拼贴：阳光复古羽毛球馆、小黑驴、点点小狗、羽毛球拍与奖杯">
+      <!-- Real Game Roster & 24-Dog Atlas Showcase -->
+      <div class="arcade-roster-bar">
+        <div class="arcade-showcase-box">
+          <div class="arcade-showcase-head">
+            <strong>《火柴人羽毛球》6 位全身手绘球手</strong>
+            <span>6 FIGHTERS · HELL AI</span>
+          </div>
+          <div class="arcade-fighters-grid">
+            <div class="arcade-fighter-tile">
+              <img src="./assets/arcade-char-donkey.webp" alt="小黑驴全身立绘">
+              <span>小黑驴</span>
+              <small>全能主力</small>
+            </div>
+            <div class="arcade-fighter-tile">
+              <img src="./assets/arcade-char-westie.webp" alt="白色雪纳瑞点点全身立绘">
+              <span>点点</span>
+              <small>白雪纳瑞</small>
+            </div>
+            <div class="arcade-fighter-tile">
+              <img src="./assets/arcade-char-robot.webp" alt="发条铁皮全身立绘">
+              <span>铁皮</span>
+              <small>暴力重炮</small>
+            </div>
+            <div class="arcade-fighter-tile">
+              <img src="./assets/arcade-char-cat.webp" alt="阿橘全身立绘">
+              <span>阿橘</span>
+              <small>灵巧网前</small>
+            </div>
+            <div class="arcade-fighter-tile">
+              <img src="./assets/arcade-char-panda.webp" alt="滚滚全身立绘">
+              <span>滚滚</span>
+              <small>重磅稳守</small>
+            </div>
+            <div class="arcade-fighter-tile">
+              <img src="./assets/arcade-char-falcon.webp" alt="游隼全身立绘">
+              <span>游隼</span>
+              <small>闪电扣杀</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="arcade-showcase-box">
+          <div class="arcade-showcase-head">
+            <strong>《汪汪连连看》24 种手绘萌犬图集</strong>
+            <span>24 BREEDS · 1V1</span>
+          </div>
+          <div class="arcade-dogs-grid" aria-label="汪汪连连看 12 种精选萌犬头像">
+            <div class="dog-sprite-cell" style="background-position: 0% 0%;" title="白雪纳瑞"></div>
+            <div class="dog-sprite-cell" style="background-position: 20% 0%;" title="柯基"></div>
+            <div class="dog-sprite-cell" style="background-position: 40% 0%;" title="柴犬"></div>
+            <div class="dog-sprite-cell" style="background-position: 60% 0%;" title="哈士奇"></div>
+            <div class="dog-sprite-cell" style="background-position: 80% 0%;" title="萨摩耶"></div>
+            <div class="dog-sprite-cell" style="background-position: 100% 0%;" title="比格犬"></div>
+            <div class="dog-sprite-cell" style="background-position: 0% 33.3333%;" title="金毛"></div>
+            <div class="dog-sprite-cell" style="background-position: 20% 33.3333%;" title="斑点狗"></div>
+            <div class="dog-sprite-cell" style="background-position: 40% 33.3333%;" title="比熊"></div>
+            <div class="dog-sprite-cell" style="background-position: 60% 33.3333%;" title="法斗"></div>
+            <div class="dog-sprite-cell" style="background-position: 80% 33.3333%;" title="博美"></div>
+            <div class="dog-sprite-cell" style="background-position: 100% 33.3333%;" title="边牧"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -2402,24 +2702,33 @@
     const iphoneScreen = document.getElementById('iphoneScreen');
 
     let edenStreamTimer = null;
-    const EDEN_SAMPLE = `已为你排好 2 日「圣水洞暴走 + 汉江晚风」离线快闪路线：\n\nDay 1 · 红砖咖啡与烤肉\n10:30 圣水站 3 号口集合 → 先拿盐面包\n14:20 演武场街买手店逐家打卡\n19:00 碳烤韩牛（已自动写入避难所预算）\n\nDay 2 · 汉江拉面与落日\n16:30 汝矣岛汉江公园租野餐垫\n18:40 现场煮拉面，拍实况照片发到「世界」`;
+    const EDEN_DINNERS = [
+      '19:00 碳烤韩牛（已自动写入避难所预算）',
+      '19:00 圣水洞马铃薯排骨汤（已局部替换 · 其余站点锁定不变）',
+      '19:00 延南洞炭火烤鳗鱼（已局部替换 · 忌口已自动筛查）'
+    ];
+    let edenDinnerIdx = 0;
+    function buildEdenSample() {
+      return `已为你排好 2 日「圣水洞漫游 + 汉江晚风」离线快闪路线：\n\nDay 1 · 红砖咖啡与烤肉\n10:30 圣水站 3 号口集合 → 先拿盐面包\n14:20 演武场街买手店顺路逛拍\n${EDEN_DINNERS[edenDinnerIdx]}\n\nDay 2 · 汉江拉面与落日\n16:30 汝矣岛汉江公园租野餐垫\n18:40 现场煮拉面，用徕卡 Q3 拍实况发到「世界」`;
+    }
 
     function runEdenStream() {
       const box = document.getElementById('edenStreamBox');
       clearInterval(edenStreamTimer);
       box.textContent = '';
+      const text = buildEdenSample();
       let i = 0;
       const cursor = document.createElement('span');
       cursor.className = 'eden-cursor';
       box.appendChild(cursor);
       edenStreamTimer = setInterval(() => {
-        if (i >= EDEN_SAMPLE.length) {
+        if (i >= text.length) {
           clearInterval(edenStreamTimer);
           return;
         }
-        cursor.insertAdjacentText('beforebegin', EDEN_SAMPLE[i++]);
+        cursor.insertAdjacentText('beforebegin', text[i++]);
         box.scrollTop = box.scrollHeight;
-      }, 24);
+      }, 22);
     }
 
     function switchWorld(key) {
@@ -2433,6 +2742,44 @@
     worldTabs.forEach(t => t.addEventListener('click', () => switchWorld(t.dataset.world)));
     tabbarBtns.forEach(b => b.addEventListener('click', () => switchWorld(b.dataset.worldJump)));
     document.getElementById('edenReplayBtn').addEventListener('click', runEdenStream);
+    document.getElementById('edenSwapBtn').addEventListener('click', () => {
+      clearInterval(edenStreamTimer);
+      edenDinnerIdx = (edenDinnerIdx + 1) % EDEN_DINNERS.length;
+      document.getElementById('edenStreamBox').textContent = buildEdenSample();
+      showToast(currentLang === 'en' ? 'Swapped dinner in 0ms — locked stops untouched!' : '0ms 局部单换晚餐完成，其余已改站点纹丝不动！');
+    });
+
+    // Shelter 180° Face-to-Face Offline Translator toggle inside phone
+    const TRANS_PHRASES = [
+      { zh: '老板，请不要放香菜，做微辣谢谢。', foreign: '사장님, 고수 빼고 덜 맵게 해주세요.' },
+      { zh: '请问去圣水站 3 号口往哪边走？', foreign: '성수역 3번 출구로 가려면 어느 쪽인가요?' },
+      { zh: '麻烦帮我们分开刷卡，谢谢！', foreign: '각자 카드로 따로 결제할 수 있을까요?' }
+    ];
+    let transIdx = 0;
+    const shelterSplitView = document.getElementById('shelterSplitView');
+    const shelterTransView = document.getElementById('shelterTransView');
+    const shelterModeSplit = document.getElementById('shelterModeSplit');
+    const shelterModeTrans = document.getElementById('shelterModeTrans');
+    shelterModeSplit.addEventListener('click', () => {
+      shelterModeSplit.classList.add('active');
+      shelterModeTrans.classList.remove('active');
+      shelterSplitView.style.display = 'flex';
+      shelterTransView.style.display = 'none';
+    });
+    shelterModeTrans.addEventListener('click', () => {
+      shelterModeTrans.classList.add('active');
+      shelterModeSplit.classList.remove('active');
+      shelterSplitView.style.display = 'none';
+      shelterTransView.style.display = 'flex';
+    });
+    document.getElementById('transFlipBtn').addEventListener('click', () => {
+      document.getElementById('transTopHalf').classList.toggle('flipped');
+    });
+    document.getElementById('transNextBtn').addEventListener('click', () => {
+      transIdx = (transIdx + 1) % TRANS_PHRASES.length;
+      document.getElementById('transForeignText').textContent = TRANS_PHRASES[transIdx].foreign;
+      document.getElementById('transZhText').textContent = TRANS_PHRASES[transIdx].zh;
+    });
 
     // Utopia Offline Signboard Switcher inside phone (zero stamps)
     const UTOPIA_STOPS = [
