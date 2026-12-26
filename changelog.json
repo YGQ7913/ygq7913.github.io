@@ -1,9 +1,18 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.280",
-  "latestBuild": 510,
+  "latestVersion": "1.20.281",
+  "latestBuild": 511,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "releases": [
+    {
+      "version": "1.20.281",
+      "build": 511,
+      "date": "2026-12-26",
+      "title": "暗房底片卷键位统一：拍照按钮移至左上角对齐「世界」首页 + 导入「+」移至左下角",
+      "highlights": [
+        "暗房底片卷顶栏左上角与底栏左下角键位对调：相机入口统一归位左上角（与「世界」首页左上角拍照按钮保持一致的肌肉记忆），从系统相册导入与自动保存开关「+」移至左下角液态玻璃圆钮，单手大拇指导入更顺手"
+      ]
+    },
     {
       "version": "1.20.280",
       "build": 510,
