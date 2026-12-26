@@ -1,9 +1,20 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.274",
-  "latestBuild": 504,
+  "latestVersion": "1.20.275",
+  "latestBuild": 505,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "releases": [
+    {
+      "version": "1.20.275",
+      "build": 505,
+      "date": "2026-12-26",
+      "title": "胶片相机重构为 1:1 苹果 iOS 26 原生底部液态玻璃布局 + 根治录视频卡死与滑动变焦掉帧 + 清理快门动画",
+      "highlights": [
+        "彻底根治点击录视频后取景框与整个页面卡死：修复未切换 .playAndRecord 前挂载麦克风触发会话中断的时序漏洞，改为切入「视频」模式时提前静默挂好音频通道（点击录像零会话重配、零顿挫），并新增会话异常自动恢复；同步将 QuickTakeVideoRecorder 底层重构为 AVAssetWriterInputPixelBufferAdaptor + 同步 BGRA 缓冲区拷贝与单帧防积压门控，零持有原始 CMSampleBuffer 杜绝硬件帧池耗尽",
+        "彻底消除滑动变焦卡顿：将高频变焦状态从 FeedCameraEngine 拆离为独立轻量的 FeedZoomHUDModel（滑动/渐变变焦时零触发 5000+ 行主相机视图树重排与 Metal 视图刷新），右侧刻尺改由本地 120Hz 拖动手势状态零延迟直绘，硬件 videoZoomFactor 写入按 60Hz VSync 均匀节流",
+        "全面移除自定义机械快门遮罩动画，回归干净利落的 45ms 苹果原生轻眨反馈；胶片相机底部 1:1 对齐 iPhone iOS 26 原生相机布局（快门行升级为暗黑液态玻璃圆形「光圈 f / ND」与「相框」钮，底行升级为圆形底片卷缩略图 + 真 iOS 26 GlassEffectContainer/.glassEffect 液态玻璃「视频 | 照片」滑动切换胶囊 + 暗黑液态玻璃翻转镜头圆钮，顶栏更清爽）"
+      ]
+    },
     {
       "version": "1.20.274",
       "build": 504,
