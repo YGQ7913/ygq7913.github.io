@@ -1,9 +1,18 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.281",
-  "latestBuild": 511,
+  "latestVersion": "1.20.282",
+  "latestBuild": 512,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "releases": [
+    {
+      "version": "1.20.282",
+      "build": 512,
+      "date": "2026-12-26",
+      "title": "取景框升级原生 UIKit/CoreAnimation 同事务 14pt 圆角容器，彻底根治照片↔视频画幅切换闪现直角",
+      "highlights": [
+        "彻底根治照片 4:3 ↔ 视频 16:9 切换时出现「圆角 → 直角 → 圆角」跳变：移除与底层 CAMetalLayer 动画不同步的 SwiftUI .clipShape 裁切层，重构为原生 UIKit ViewfinderContainerView（外层 clipContainer 永久锁定 14pt 连续 R 角与 masksToBounds，内层固定尺寸 CAMetalLayer 与九宫格在同一 Render Server 弹簧事务内带 +1pt 出血同步插值 frame 与 transform），所有画幅过渡从第 1 帧到结束始终保持统一的苹果原生圆润 R 角"
+      ]
+    },
     {
       "version": "1.20.281",
       "build": 511,
