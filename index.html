@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.306</span>
+        <span class="brand-build" id="navBuildTag">v1.20.307</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.306',
-      latestBuild: 536,
+      latestVersion: '1.20.307',
+      latestBuild: 537,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.307',
+          build: 537,
+          date: '2026-12-27',
+          title: '架构级重构树洞导航栈与 120Hz 原生聊天列表：微信同款 1:1 跟手滑入底栏 + 全量历史连续丝滑滚动零卡顿',
+          highlights: [
+            '采用与微信/Telegram 一致的外层根 UINavigationController 包裹 UITabBarController 架构：树洞聊天页推入至 Tab 容器之上，底部液态玻璃导航栏自然跟随树洞首页 1:1 左右推入滑出（彻底告别延迟升起、消失或侧滑未返回叠压输入框，零 setTabBarHidden 补丁）',
+            '聊天记录列表彻底告别 SwiftUI ScrollView 分页与估算漂移，重构为 UIKit 原生 UITableView + iOS 16+ UIHostingConfiguration 细胞复用引擎：全量历史消息零分页无缝连续上滑、按消息类型精确估算并缓存行高、右侧滚动条全程 120Hz 顺滑零卡顿零回弹，进房第 0 帧精准直达最新消息底部'
+          ]
+        },
         {
           version: '1.20.306',
           build: 536,
