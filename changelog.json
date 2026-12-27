@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.289",
-  "latestBuild": 519,
+  "latestVersion": "1.20.290",
+  "latestBuild": 520,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.290",
+      "build": 520,
+      "date": "2026-12-27",
+      "title": "胶片相机大扩容：新增 5 台小红书爆款实测 3D LUT 相机（CineStill 800T 红晕 / 富士撕拉片 FP-100C / 柯达 Portra 400 / Gold 200 / 适马 fp 青橙）与「半格双拼」模式",
+      "highlights": [
+        "新增 5 台实测 16-bit 33³ 3D LUT 胶片与电影相机（总计 12 台）：CineStill 800T 钨丝灯电影卷（内置 Metal GPU 物理高光红晕 Halation，夜景霓虹红晕真实且不误溢白天白毛/白墙）、富士撕拉片 FP-100C（配备实扫棉质化学药水渗边撕拉相纸框，正片叠底真实咬边）、柯达 Portra 400 奶油肌人像、柯达 Gold 200 落日暖阳、适马 fp 青橙电影色，全部通过唯一色率 ≥ 99.8% 防断层数学验证，并逐台配备专属原厂水印、48kHz 机械快门音效与 CoreHaptics 震感波形",
+        "全新「半格双拼」拍摄模式（致敬富士 X-Half / 柯达 H35N）：顶栏与实况/重曝并列，拍完左格自动锁定于取景框左侧、右格 60fps 实时取景构图，两拍自动拼成带 35mm 中央黑缝的双格故事成片，12 台机身与全部实体水印通用并自动收入暗房底片卷与系统相册"
+      ]
+    },
     {
       "version": "1.20.289",
       "build": 519,

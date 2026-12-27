@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小黑旅 — 勇气很大，世界很小</title>
-  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的 iOS 原生应用：内置 7 大品牌 3D LUT 胶片相机（真机械快门震感与原厂水印）、离线旅行路书、共同账本与候机游戏工坊。">
+  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的 iOS 原生应用：内置 12 台实测 3D LUT 胶片与电影相机（物理红晕、实扫撕拉相纸、半格双拼与原厂水印）、离线旅行路书、共同账本与候机游戏工坊。">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ygq7913.github.io/">
   <meta property="og:title" content="小黑旅 — 勇气很大，世界很小">
-  <meta property="og:description" content="把七台经典相机、离线认路与候机开黑，都装进口袋。iOS 原生 120Hz 胶片相机、离线旅行路书、旅伴 AA 账本与 1v1 游戏工坊。">
+  <meta property="og:description" content="把十二台经典相机、离线认路与候机开黑，都装进口袋。iOS 原生 120Hz 胶片相机（含半格双拼与实扫撕拉片）、离线旅行路书、旅伴 AA 账本与离线近场直连 1v1 游戏工坊。">
   <meta property="og:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="小黑旅 — 勇气很大，世界很小">
-  <meta name="twitter:description" content="7 大品牌 3D LUT 胶片相机 · 离线认路路书 · 旅伴共同账本 · 候机 1v1 游戏工坊。">
+  <meta name="twitter:description" content="12 台 3D LUT 胶片与电影相机 · 半格双拼 · 离线认路路书 · 旅伴共同账本 · 候机离线直连游戏工坊。">
   <meta name="twitter:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1179,16 +1179,16 @@
     }
     .camera-brand-tabs {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 7px;
     }
     .camera-brand-tab {
       border: 1.5px solid rgba(20, 20, 17, 0.22);
       background: var(--paper);
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 11.8px;
       font-weight: 800;
-      padding: 8px 4px;
+      padding: 7px 4px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -1786,6 +1786,7 @@
       .world-tab { padding: 14px 14px; }
       .world-tab-tag { display: none; }
       .iphone { height: 560px; }
+      .camera-brand-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .camera-print-wrap { min-height: 360px; }
       .camera-print-img { max-height: 390px; }
     }
@@ -1805,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.269</span>
+        <span class="brand-build" id="navBuildTag">v1.20.290</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -1848,10 +1849,10 @@
         </div>
 
         <h2 class="hero-headline" id="heroHeadline">
-          把七台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
+          把十二台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
         </h2>
         <p class="hero-copy" data-i18n="hero_copy">
-          别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 7 大品牌实测 3D LUT 胶片相机（带真实机械快门震感与原厂商标水印）、离线逐站认路牌、多币种共同账本，还有等车时随手开一局的羽毛球和汪汪连连看。
+          别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 12 台实测 3D LUT 胶片与电影相机（带 CineStill 800T 物理红晕、实扫撕拉片相纸、半格双拼与原厂水印）、离线逐站认路牌、多币种共同账本，还有等车时随手离线近场直连开黑的羽毛球和汪汪连连看。
         </p>
 
         <div class="hero-actions">
@@ -1887,9 +1888,9 @@
       <!-- Hero Right: Risograph Donkey + Draggable 3D Globe + Film Camera Tag -->
       <div class="hero-stage">
         <div class="hero-art-wrap">
-          <a class="hero-film-badge" href="#camera-lab" title="进入七大品牌胶片暗房试拍">
-            <span class="film-kicker">7 BODIES · 3D LUT</span>
-            <span class="film-label">七大胶片相机 ↓</span>
+          <a class="hero-film-badge" href="#camera-lab" title="进入十二台品牌胶片暗房试拍">
+            <span class="film-kicker">12 BODIES · 3D LUT</span>
+            <span class="film-label">十二台胶片相机 ↓</span>
           </a>
           <div class="hero-sticker-tag">iOS 原生 120Hz · 全离线可用</div>
           <img class="hero-art" src="./assets/hero-donkey.webp" alt="戴墨镜的小黑驴从贴满贴纸的复古行李箱里探头，装着地球仪、登机牌、拉面与羽毛球拍">
@@ -1910,8 +1911,8 @@
   <div class="marquee-band">
     <div class="marquee-track">
       <div class="marquee-item">
-        <span>7 大品牌实测 3D LUT 胶片相机</span><i class="marquee-diamond"></i>
-        <span>一机一机械快门震感与原厂水印</span><i class="marquee-diamond gold"></i>
+        <span>12 台实测 3D LUT 胶片与电影相机</span><i class="marquee-diamond"></i>
+        <span>半格双拼 · 物理红晕 · 实扫撕拉相纸</span><i class="marquee-diamond gold"></i>
         <span>面对面 180° 离线语音翻译</span><i class="marquee-diamond blue"></i>
         <span>飞机无网近场局域网私聊</span><i class="marquee-diamond"></i>
         <span>伊甸园 AI 单站锁定局部换餐</span><i class="marquee-diamond gold"></i>
@@ -1919,8 +1920,8 @@
         <span>iOS 26 原生液态玻璃交互</span><i class="marquee-diamond"></i>
       </div>
       <div class="marquee-item">
-        <span>7 大品牌实测 3D LUT 胶片相机</span><i class="marquee-diamond"></i>
-        <span>一机一机械快门震感与原厂水印</span><i class="marquee-diamond gold"></i>
+        <span>12 台实测 3D LUT 胶片与电影相机</span><i class="marquee-diamond"></i>
+        <span>半格双拼 · 物理红晕 · 实扫撕拉相纸</span><i class="marquee-diamond gold"></i>
         <span>面对面 180° 离线语音翻译</span><i class="marquee-diamond blue"></i>
         <span>飞机无网近场局域网私聊</span><i class="marquee-diamond"></i>
         <span>伊甸园 AI 单站锁定局部换餐</span><i class="marquee-diamond gold"></i>
@@ -1935,14 +1936,14 @@
   <section class="camera-lab-section" id="camera-lab">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title" id="cameraSecTitle">把七台经典相机，<br>装进你的 iPhone 随手拍。</h2>
-        <p class="sec-desc" data-i18n="camera_sec_desc">内置 7 套真机实测与官方固件 3D LUT 胶片色彩、一机一专属线性马达机械快门震感与 48kHz 快门声，冲印自带官方原厂商标水印。点右侧机种直接看影调、听快门声。</p>
+        <h2 class="sec-title" id="cameraSecTitle">把十二台经典相机，<br>装进你的 iPhone 随手拍。</h2>
+        <p class="sec-desc" data-i18n="camera_sec_desc">内置 12 套真机实测与官方固件 3D LUT 胶片色彩、CineStill 800T 物理红晕、实扫撕拉相纸与半格双拼，搭配一机一专属线性马达快门震感与 48kHz 快门声。点右侧机种直接对比影调、试听快门声。</p>
       </div>
 
       <div class="camera-lab-grid">
         <div class="camera-editorial-card">
           <div>
-            <div class="camera-kicker">FILM CAMERA · 7 BODIES</div>
+            <div class="camera-kicker">FILM CAMERA · 12 BODIES</div>
             <h3 class="camera-editorial-title" data-i18n="camera_card_title">不只是滤镜，是一整套相机手感</h3>
             <p class="camera-editorial-lead" data-i18n="camera_card_lead">无需先打开「发动态」，从首页左上角随时抓拍；原生液态玻璃取景、无打断连拍入卷，随时回暗房无损换机重印。</p>
           </div>
@@ -1950,44 +1951,44 @@
           <div class="camera-feature-list">
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>01 · 实测 16-bit 连续 3D LUT</strong>
+                <strong>01 · 12 套 16-bit 防断层 3D LUT</strong>
                 <span class="camera-feature-tag">Metal 60fps</span>
               </div>
-              <p>富士 FXN R / Classic Neg · 奥巴蓝 · 佳能 5D Mint · 理光 GR IV 官方固件正片 · 徕卡 Q3 Slide · 哈苏 X2D II HNCS，零断层平滑过渡。</p>
+              <p>富士 FXN R / CN / 撕拉片 FP-100C · 奥巴蓝 · 佳能 5D · 理光 GR IV · 徕卡 Q3 · 哈苏 X2D II · CineStill 800T 物理红晕 · 柯达 Portra 400 / Gold 200 · 适马 fp 青橙。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>02 · 物理多摄与光学特质</strong>
+                <strong>02 · 半格双拼 & 物理光学特质</strong>
                 <span class="camera-feature-tag">60Hz 丝滑变焦</span>
               </div>
-              <p>原生 13–100mm+ 物理镜头与可变光圈，屏蔽微距乱跳；内置黑柔、星芒、鱼眼、色差、Flash C 彩闪、ND 慢门与双重曝光。</p>
+              <p>全新 35mm 半格双拼实时分屏构图，原生 13–100mm+ 物理镜头屏蔽微距乱跳；内置黑柔、星芒、鱼眼、色差、Flash C 彩闪、ND 慢门与双重曝光。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
                 <strong>03 · 一机一机械快门震感 & 音效</strong>
                 <span class="camera-feature-tag">CoreHaptics</span>
               </div>
-              <p>毫秒级马达模拟：理光零迟滞微弹、佳能 5D 三段大反光板、哈苏中画幅深沉共振，搭配 7 份 48kHz 物理建模快门声。</p>
+              <p>毫秒级马达模拟：理光零迟滞微弹、佳能 5D 三段大反光板、FP-100C Copal 镜间沉击、CineStill 钛帘双脆响，搭配 12 份 48kHz 物理建模快门声。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>04 · 官方原厂商标水印</strong>
+                <strong>04 · 官方原厂水印 & 实扫撕拉相纸</strong>
                 <span class="camera-feature-tag">真实 EXIF</span>
               </div>
-              <p>拒绝系统假字标，实装 Leica 红标、Canon、Fujifilm、Olympus、Ricoh、Hasselblad 矢量标与 7 段石英日期管。</p>
+              <p>实装 Leica 红标、Canon、Fujifilm、Olympus、Ricoh、Hasselblad、Sigma 官方矢量标，以及 FP-100C 实扫化学药水渗边相纸、Kodak 经典标与 7 段石英日期管。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
                 <strong>05 · 无打断连拍底片卷 & 实况录像</strong>
                 <span class="camera-feature-tag">即拍即存相册</span>
               </div>
-              <p>快门连拍自动落入暗房底片卷与系统相册，支持苹果相册同款横滑多选、无损二次调色换框，实况与 16:9 录像同步带实时 3D LUT 冲印。</p>
+              <p>连拍与半格双拼自动落入暗房底片卷与系统相册，支持苹果相册同款横滑多选、无损二次调色换框，实况与 16:9 录像同步带实时 3D LUT 冲印。</p>
             </div>
           </div>
         </div>
 
         <div class="camera-stage-card">
-          <div class="camera-brand-tabs" id="cameraBrandTabs" role="tablist" aria-label="选择 7 台品牌胶片相机">
+          <div class="camera-brand-tabs" id="cameraBrandTabs" role="tablist" aria-label="选择 12 台品牌胶片相机">
             <button class="camera-brand-tab" data-cam="fuji-fxn" type="button">FXN R</button>
             <button class="camera-brand-tab" data-cam="fuji-cn" type="button">富士 CN</button>
             <button class="camera-brand-tab" data-cam="olympus" type="button">奥林巴斯</button>
@@ -1995,6 +1996,11 @@
             <button class="camera-brand-tab" data-cam="ricoh-gr" type="button">理光 GR</button>
             <button class="camera-brand-tab active" data-cam="leica-q3" type="button">徕卡 Q3</button>
             <button class="camera-brand-tab" data-cam="hasselblad-x2d" type="button">哈苏 X2D</button>
+            <button class="camera-brand-tab" data-cam="cinestill-800t" type="button">800T 红晕</button>
+            <button class="camera-brand-tab" data-cam="fuji-fp100c" type="button">撕拉片</button>
+            <button class="camera-brand-tab" data-cam="kodak-portra400" type="button">Portra 400</button>
+            <button class="camera-brand-tab" data-cam="kodak-gold200" type="button">Gold 200</button>
+            <button class="camera-brand-tab" data-cam="sigma-fp" type="button">适马 fp</button>
           </div>
 
           <div class="camera-darkroom-mat">
@@ -2022,7 +2028,7 @@
           </div>
 
           <div class="camera-stage-footnote">
-            <span data-i18n="camera_stage_tip">点选上方 7 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。</span>
+            <span data-i18n="camera_stage_tip">点选上方 12 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。</span>
             <span style="font-family:var(--font-mono);font-weight:700;color:var(--ink);">IN-APP STANDALONE CAMERA</span>
           </div>
         </div>
@@ -2986,12 +2992,77 @@
         title: '中画幅自然色彩与宽底画册留白',
         desc: '精准烘焙自哈苏 X2D II Phocus DCP 36×8×8 LookTable 与 29 点 HNCS 曲线。色彩过渡极其自然宽容，配中画幅加宽底部画册白框与官方 HASSELBLAD 字标。',
         lut: 'Hasselblad X2D II HNCS DCP · 33³ 3D LUT',
-        haptic: '0ms 深沉低频共振 + 70ms 丝滑叶片闭合',
+        haptic: '0ms 深沉低频共振 + 46ms 丝滑叶片闭合',
         mark: 'Phocus 中画幅宽底画册框 + 官方 HASSELBLAD 标',
         lens: '48mm · f/2.5 中画幅自然宽容度',
         img: './assets/cam-sample-hasselblad-x2d.jpg?v=dog2',
         wav: './assets/cam-shutter-hasselblad-x2d.wav',
         btn: '按下哈苏快门 · 试听 48kHz 中画幅镜间快门声'
+      },
+      'cinestill-800t': {
+        shortName: '800T 红晕',
+        code: 'CINESTILL 800T · 5219',
+        title: '钨丝灯电影卷与 Metal 物理霓虹红晕',
+        desc: '源自 Kodak Vision3 500T 去除防光晕碳层的钨丝灯电影胶片。内置 16-bit 33³ 3D LUT 叠加 Metal GPU 物理高光红晕（Halation），夜景路灯霓虹泛起迷人赤橙光晕且白天不误溢白毛。',
+        lut: 'CineStill 800T · 33³ 3D LUT + GPU 物理红晕',
+        haptic: '0ms → 32ms 35mm 电影钛合金双帘幕清脆快门',
+        mark: '暗黑电影片边底栏 + 赤橙 CINESTILL 800T 编号',
+        lens: '28mm · f/1.8 夜景钨丝灯 3:2 宽幅',
+        img: './assets/cam-sample-cinestill-800t.jpg?v=520',
+        wav: './assets/cam-shutter-cinestill-800t.wav',
+        btn: '按下 800T 快门 · 试听 48kHz 电影双帘幕快门声'
+      },
+      'fuji-fp100c': {
+        shortName: '撕拉片',
+        code: 'FUJIFILM · FP-100C',
+        title: '绝版撕拉片温润人像与实扫化学渗边相纸',
+        desc: '复刻小红书爆火的绝版富士 FP-100C 撕拉片影调，奶油温润肤色配微冷青灰暗部。实装真实扫描的棉质撕拉相纸与正片叠底化学药水渗边咬合，以及官方 FUJIFILM 纯字标。',
+        lut: 'Fujifilm FP-100C Peel-Apart · 33³ 3D LUT',
+        haptic: '0ms → 38ms 中画幅 Copal 镜间快门厚重机械响',
+        mark: '实扫棉质撕拉片相纸 + 化学渗边咬合 + FUJIFILM 标',
+        lens: '48mm · f/2.0 人像中焦直出',
+        img: './assets/cam-sample-fuji-fp100c.jpg?v=520',
+        wav: './assets/cam-shutter-fuji-fp100c.wav',
+        btn: '按下撕拉片快门 · 试听 48kHz Copal 镜间快门声'
+      },
+      'kodak-portra400': {
+        shortName: 'Portra 400',
+        code: 'KODAK · PORTRA 400',
+        title: '经典奶油肌人像与通透粉蓝晴空',
+        desc: '全球婚礼与旅行人像御用专业负片。高光柔顺不溢出、肤色通透带细腻奶油感，天空呈微粉青蓝，搭配暖白美术馆相纸与经典柯达金标 PORTRA 400。',
+        lut: 'Kodak Portra 400 · 33³ 16-bit 3D LUT',
+        haptic: '0ms → 22ms → 56ms 经典 35mm 单反三段反光板',
+        mark: '暖白胶片画廊相纸 + 经典金标 KODAK PORTRA 400',
+        lens: '35mm · f/1.8 经典人像宽容度',
+        img: './assets/cam-sample-kodak-portra400.jpg?v=520',
+        wav: './assets/cam-shutter-kodak-portra400.wav',
+        btn: '按下 Portra 快门 · 试听 48kHz 单反布帘快门声'
+      },
+      'kodak-gold200': {
+        shortName: 'Gold 200',
+        code: 'KODAK · GOLD 200',
+        title: '落日黄金暖阳与复古旅游日常胶卷',
+        desc: '承载一代人旅行记忆的 90 年代高饱和暖金胶卷。午后阳光与建筑砖墙泛起蜂蜜般暖橙光泽，配复古暖黄画框、经典柯达标与橙色石英胶片日期。',
+        lut: 'Kodak Gold 200 GB-6 · 33³ 16-bit 3D LUT',
+        haptic: '0ms → 26ms 轻快复古旁轴快门 + 轻盈过片滴答',
+        mark: '复古暖黄相纸 + KODAK GOLD 200 与橙色石英日期',
+        lens: '24mm · f/1.8 广角旅行抓拍',
+        img: './assets/cam-sample-kodak-gold200.jpg?v=520',
+        wav: './assets/cam-shutter-kodak-gold200.wav',
+        btn: '按下 Gold 200 快门 · 试听 48kHz 旁轴机械快门声'
+      },
+      'sigma-fp': {
+        shortName: '适马 fp',
+        code: 'SIGMA fp · TEAL & ORANGE',
+        title: '冷冽深青暗部与通透电影高光滚降',
+        desc: '致敬适马 fp 标志性 Teal & Orange 色彩模式。在深青暗部与暖橘高光的强烈电影反差间引入高光肩部平滑滚降，保住白色高光细节，配哑光曜石黑底栏与官方纯白 SIGMA 标。',
+        lut: 'Sigma fp Teal & Orange · 33³ 高光护航 LUT',
+        haptic: '0ms → 18ms 极简全画幅精密微振快门',
+        mark: '哑光曜石黑画框 + 官方反白 SIGMA 矢量标',
+        lens: '48mm · f/2.0 3:2 电影焦段直出',
+        img: './assets/cam-sample-sigma-fp.jpg?v=520',
+        wav: './assets/cam-shutter-sigma-fp.wav',
+        btn: '按下适马 fp 快门 · 试听 48kHz 极简精密快门声'
       }
     };
 
@@ -3061,18 +3132,27 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.269',
-      latestBuild: 499,
+      latestVersion: '1.20.290',
+      latestBuild: 520,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
         {
-          version: '1.20.269',
-          build: 499,
-          date: '2026-12-26',
-          title: '拍照回看页升级 iOS 26 原生液态玻璃纯符号工具栏 + 官网同步更新',
+          version: '1.20.290',
+          build: 520,
+          date: '2026-12-27',
+          title: '胶片相机大扩容：新增 5 台小红书爆款实测 3D LUT 相机（CineStill 800T 红晕 / 富士撕拉片 FP-100C / 柯达 Portra 400 / Gold 200 / 适马 fp 青橙）与「半格双拼」模式',
           highlights: [
-            '拍照回看页重构为苹果原生 NavigationStack + iOS 26 液态玻璃工具栏，顶部双行完整显示机身与 EXIF 参数不截断，支持轻点照片沉浸收放工具栏',
-            '官网上线可试听 48kHz 机械快门声的「七大品牌胶片暗房」与「汪汪连连看」网页试玩'
+            '新增 5 台实测 16-bit 33³ 3D LUT 胶片与电影相机（总计 12 台）：CineStill 800T 物理高光红晕、富士撕拉片 FP-100C 实扫化学渗边相纸、柯达 Portra 400 / Gold 200、适马 fp 青橙，并配专属原厂水印、48kHz 快门声与 CoreHaptics 震感',
+            '全新「半格双拼」实时分屏拍摄模式：拍完左格自动锁定、右格 60fps 构图，两拍直出 35mm 中缝双格故事成片，12 台机身与全部水印通用'
+          ]
+        },
+        {
+          version: '1.20.289',
+          build: 519,
+          date: '2026-12-27',
+          title: '全应用深度代码审计清零：6 大模块 82 项稳定性、相机暗房、世界动态、聊天与桌游修复',
+          highlights: [
+            '相机与暗房并发限流防 OOM、实况真配对保存、前后台封包录像不丢图，世界动态/聊天/行程账本/后端 SQLite 与桌游规则全量 82 项缺陷清零'
           ]
         },
         {
@@ -3161,15 +3241,15 @@
         nav_arcade: '候机游戏工坊',
         nav_download: '登机口 & 日志',
         nav_cta: '下载 iOS 版',
-        hero_headline: '把七台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。',
-        hero_copy: '别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 7 大品牌实测 3D LUT 胶片相机（带真实机械快门震感与原厂商标水印）、离线逐站认路牌、多币种共同账本，还有等车时随手开一局的羽毛球和汪汪连连看。',
+        hero_headline: '把十二台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。',
+        hero_copy: '别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 12 台实测 3D LUT 胶片与电影相机（带 CineStill 800T 物理红晕、实扫撕拉片相纸、半格双拼与原厂水印）、离线逐站认路牌、多币种共同账本，还有等车时随手离线近场直连开黑的羽毛球和汪汪连连看。',
         hero_cta1: '领取登机牌 · 下载 iOS 版',
         hero_cta2: '网页直接试玩小游戏',
-        camera_sec_title: '把七台经典相机，<br>装进你的 iPhone 随手拍。',
-        camera_sec_desc: '内置 7 套真机实测与官方固件 3D LUT 胶片色彩、一机一专属线性马达机械快门震感与 48kHz 快门声，冲印自带官方原厂商标水印。点右侧机种直接看影调、听快门声。',
+        camera_sec_title: '把十二台经典相机，<br>装进你的 iPhone 随手拍。',
+        camera_sec_desc: '内置 12 套真机实测与官方固件 3D LUT 胶片色彩、CineStill 800T 物理红晕、实扫撕拉相纸与半格双拼，搭配一机一专属线性马达快门震感与 48kHz 快门声。点右侧机种直接对比影调、试听快门声。',
         camera_card_title: '不只是滤镜，是一整套相机手感',
         camera_card_lead: '无需先打开「发动态」，从首页左上角随时抓拍；原生液态玻璃取景、无打断连拍入卷，随时回暗房无损换机重印。',
-        camera_stage_tip: '点选上方 7 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。',
+        camera_stage_tip: '点选上方 12 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。',
         latest_label: '当前线上最新发行',
         stub_title: '拿走最新版<br>直接装上手机',
         stub_desc: '支持手机号验证码与 Google 账号快捷登录，支持简中 / 繁中 / 英 / 韩 / 日五国语言。',
@@ -3188,15 +3268,15 @@
         nav_arcade: 'Arcade Hub',
         nav_download: 'Download',
         nav_cta: 'Get iOS App',
-        hero_headline: '7 iconic <span class="hl-red">film cameras</span>, offline<br>roadbooks &amp; <span class="hl-pill">gate-side games</span>.',
-        hero_copy: 'Pack 7 calibrated 3D LUT film cameras (Fuji FXN R & Classic Neg, Olympus, Canon 5D, Ricoh GR IV, Leica Q3, Hasselblad X2D II) with bespoke mechanical shutter haptics, official brand watermarks, offline signboards, live AA ledgers, and 1v1 mini-games.',
+        hero_headline: '12 iconic <span class="hl-red">film cameras</span>, offline<br>roadbooks &amp; <span class="hl-pill">gate-side games</span>.',
+        hero_copy: 'Pack 12 calibrated 3D LUT film & cinema cameras (including CineStill 800T physical halation, scanned Fuji FP-100C packfilm, Kodak Portra 400 / Gold 200, Sigma fp Teal & Orange + Half-Frame Diptych) with bespoke mechanical shutter haptics, official brand watermarks, offline signboards, live AA ledgers, and 2–8ms offline P2P mini-games.',
         hero_cta1: 'Boarding Pass · Download iOS',
         hero_cta2: 'Play Web Mini-Games Now',
-        camera_sec_title: 'Seven iconic film bodies,<br>built right into your iPhone.',
-        camera_sec_desc: 'Real 16-bit 3D LUTs & firmware profiles, bespoke CoreHaptics mechanical shutters, 48kHz acoustic shutter sounds, and official brand watermarks. Tap a camera to inspect tones & audition its shutter.',
+        camera_sec_title: 'Twelve iconic film bodies,<br>built right into your iPhone.',
+        camera_sec_desc: '12 real 16-bit 3D LUTs & firmware profiles, GPU CineStill halation, scanned FP-100C packfilm, Half-Frame Diptych, bespoke CoreHaptics shutters & 48kHz acoustic shutter sounds. Tap a camera to inspect tones & audition its shutter.',
         camera_card_title: 'More than filters — full mechanical feel',
         camera_card_lead: 'Shoot straight from the top-left home shortcut without opening a post—native Liquid Glass viewfinder, continuous darkroom roll, and non-destructive re-prints anytime.',
-        camera_stage_tip: 'Switch among all 7 camera bodies above to compare real 3D LUT frames, brand watermarks & 48kHz shutter audio.',
+        camera_stage_tip: 'Switch among all 12 camera bodies above to compare real 3D LUT frames, brand watermarks & 48kHz shutter audio.',
         latest_label: 'Latest Release',
         stub_title: 'Grab the IPA<br>Install on iPhone',
         stub_desc: 'Sign in with Phone OTP or Google. Built natively for iOS in 5 languages (ZH-Hans, ZH-Hant, EN, KO, JA).',
