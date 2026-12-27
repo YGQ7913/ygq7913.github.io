@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.301</span>
+        <span class="brand-build" id="navBuildTag">v1.20.302</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.301',
-      latestBuild: 531,
+      latestVersion: '1.20.302',
+      latestBuild: 532,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.302',
+          build: 532,
+          date: '2026-12-27',
+          title: '修复树洞聊天页轻拖侧滑未返回时底部液态玻璃导航栏提前弹出叠压输入框',
+          highlights: [
+            '针对 iOS 26 / iOS 27 悬浮液态玻璃 Tab 栏在轻拖 10% 即满宽浮出压住聊天输入框、松手取消后滞留叠影的系统级缺陷，改由 transitionCoordinator.notifyWhenInteractionChanges 精准门控 setTabBarHidden',
+            '侧滑拖动与中途松手取消返回全程保持底部导航栏彻底隐藏，仅在松手确认返回树洞列表时才顺滑升起'
+          ]
+        },
         {
           version: '1.20.301',
           build: 531,

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.301",
-  "latestBuild": 531,
+  "latestVersion": "1.20.302",
+  "latestBuild": 532,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.302",
+      "build": 532,
+      "date": "2026-12-27",
+      "title": "修复树洞聊天页轻拖侧滑未返回时底部液态玻璃导航栏提前弹出叠压输入框",
+      "highlights": [
+        "针对 iOS 26 / iOS 27 悬浮液态玻璃 Tab 栏在 hidesBottomBarWhenPushed 下只要左缘刚轻拖 10% 就会提前满宽浮出并压住聊天输入框、取消返回后仍滞留叠影的系统级缺陷，在 iOS 18+ 改由 UINavigationControllerDelegate + transitionCoordinator.notifyWhenInteractionChanges 精准门控 setTabBarHidden",
+        "现在侧滑拖动过程中底部导航栏保持彻底隐藏（不与输入框重叠打架），中途松手取消返回全程零闪现；仅在松手确认返回树洞列表时才顺滑升起底部液态玻璃导航栏"
+      ]
+    },
     {
       "version": "1.20.301",
       "build": 531,
