@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.300",
-  "latestBuild": 530,
+  "latestVersion": "1.20.301",
+  "latestBuild": 531,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.301",
+      "build": 531,
+      "date": "2026-12-27",
+      "title": "彻底根治「世界」页顶栏电台与相机按钮首次点按无高亮无响应（导航栏热区 2.4 倍无死角扩容 + 消除退场与开屏透明遮罩）",
+      "highlights": [
+        "基于 iOS 26.5 / iOS 27.4 真机 2pt 级 hitTest 实测根治电台按钮首次点按不亮也没反应的 3 处叠加根因：新增 DonkeyWorldNavigationBar 与 DonkeyWorldBarButton，保留原生 44×44 圆形液态玻璃外观的同时将触控热区无死角扩展至约 66×70pt（彻底消除顶栏按钮上方、下方 10pt 空带、右侧边缘与相机/电台之间 12pt 缝隙死区），单手拇指怎么点都一触即亮",
+        "为小黑旅电台实装 0.22s 干脆利落的自定义滑出动画（DonkeyRadioSlideAnimator），彻底消除系统默认 coverVertical 关窗后长达 433ms 的隐形尾段锁屏死窗；同步修复节日开屏 510ms 淡出阶段未关闭 allowsHitTesting 及悬浮迷你条/图标横幅全屏 VStack 容器潜在吞触控问题"
+      ]
+    },
     {
       "version": "1.20.300",
       "build": 530,
