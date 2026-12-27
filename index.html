@@ -1106,7 +1106,7 @@
       box-shadow: 6px 6px 0 var(--ink);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 16px;
     }
     .camera-kicker {
@@ -1124,13 +1124,21 @@
       margin: 0;
       line-height: 1.25;
     }
+    .camera-editorial-lead {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
     .camera-feature-list {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      justify-content: space-between;
+      gap: 10px;
     }
     .camera-feature-item {
-      padding: 13px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
       background: var(--paper);
       border: 1px solid rgba(20, 20, 17, 0.14);
@@ -1936,22 +1944,23 @@
           <div>
             <div class="camera-kicker">FILM CAMERA · 7 BODIES</div>
             <h3 class="camera-editorial-title" data-i18n="camera_card_title">不只是滤镜，是一整套相机手感</h3>
+            <p class="camera-editorial-lead" data-i18n="camera_card_lead">无需先打开「发动态」，从首页左上角随时抓拍；原生液态玻璃取景、无打断连拍入卷，随时回暗房无损换机重印。</p>
           </div>
 
           <div class="camera-feature-list">
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>01 · 实测 16-bit 3D LUT</strong>
+                <strong>01 · 实测 16-bit 连续 3D LUT</strong>
                 <span class="camera-feature-tag">Metal 60fps</span>
               </div>
-              <p>富士 FXN R / Classic Neg · 奥巴蓝 · 佳能 5D Mint · 理光 GR IV 官方固件正片 · 徕卡 Q3 Slide · 哈苏 X2D II HNCS。</p>
+              <p>富士 FXN R / Classic Neg · 奥巴蓝 · 佳能 5D Mint · 理光 GR IV 官方固件正片 · 徕卡 Q3 Slide · 哈苏 X2D II HNCS，零断层平滑过渡。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>02 · 物理镜头与光学特质</strong>
-                <span class="camera-feature-tag">即拍即存相册</span>
+                <strong>02 · 物理多摄与光学特质</strong>
+                <span class="camera-feature-tag">60Hz 丝滑变焦</span>
               </div>
-              <p>原生 13–100mm+ 多焦段、物理可变光圈与侧边相机键直控；黑柔、星芒、鱼眼、色差、Flash C 彩闪、ND 慢门与双重曝光。</p>
+              <p>原生 13–100mm+ 物理镜头与可变光圈，屏蔽微距乱跳；内置黑柔、星芒、鱼眼、色差、Flash C 彩闪、ND 慢门与双重曝光。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
@@ -1966,6 +1975,13 @@
                 <span class="camera-feature-tag">真实 EXIF</span>
               </div>
               <p>拒绝系统假字标，实装 Leica 红标、Canon、Fujifilm、Olympus、Ricoh、Hasselblad 矢量标与 7 段石英日期管。</p>
+            </div>
+            <div class="camera-feature-item">
+              <div class="camera-feature-head">
+                <strong>05 · 无打断连拍底片卷 & 实况录像</strong>
+                <span class="camera-feature-tag">即拍即存相册</span>
+              </div>
+              <p>快门连拍自动落入暗房底片卷与系统相册，支持苹果相册同款横滑多选、无损二次调色换框，实况与 16:9 录像同步带实时 3D LUT 冲印。</p>
             </div>
           </div>
         </div>
@@ -3152,6 +3168,7 @@
         camera_sec_title: '把七台经典相机，<br>装进你的 iPhone 随手拍。',
         camera_sec_desc: '内置 7 套真机实测与官方固件 3D LUT 胶片色彩、一机一专属线性马达机械快门震感与 48kHz 快门声，冲印自带官方原厂商标水印。点右侧机种直接看影调、听快门声。',
         camera_card_title: '不只是滤镜，是一整套相机手感',
+        camera_card_lead: '无需先打开「发动态」，从首页左上角随时抓拍；原生液态玻璃取景、无打断连拍入卷，随时回暗房无损换机重印。',
         camera_stage_tip: '点选上方 7 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。',
         latest_label: '当前线上最新发行',
         stub_title: '拿走最新版<br>直接装上手机',
@@ -3178,6 +3195,7 @@
         camera_sec_title: 'Seven iconic film bodies,<br>built right into your iPhone.',
         camera_sec_desc: 'Real 16-bit 3D LUTs & firmware profiles, bespoke CoreHaptics mechanical shutters, 48kHz acoustic shutter sounds, and official brand watermarks. Tap a camera to inspect tones & audition its shutter.',
         camera_card_title: 'More than filters — full mechanical feel',
+        camera_card_lead: 'Shoot straight from the top-left home shortcut without opening a post—native Liquid Glass viewfinder, continuous darkroom roll, and non-destructive re-prints anytime.',
         camera_stage_tip: 'Switch among all 7 camera bodies above to compare real 3D LUT frames, brand watermarks & 48kHz shutter audio.',
         latest_label: 'Latest Release',
         stub_title: 'Grab the IPA<br>Install on iPhone',
