@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.298</span>
+        <span class="brand-build" id="navBuildTag">v1.20.299</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -2052,7 +2052,7 @@
             </div>
             <div>
               <h3 class="world-tab-title">世界 · 12 台胶片相机、电台同听与动态</h3>
-              <p class="world-tab-sub">顶栏直开 12 台独立胶片相机与极简纯共享「小黑旅电台」：直推 QQ 音乐 / 网易云声音并全自动实时识曲同步歌名与专辑封面，真深浅色双实体黑胶 + OLED 息屏动画 + 听众锁屏黑胶典藏封面；九宫格发动态配原比例 Live Photo。</p>
+              <p class="world-tab-sub">顶栏直开 12 台独立胶片相机与极简纯共享「小黑旅电台」：直推 QQ 音乐 / 网易云声音，真深浅色双实体黑胶 + OLED 息屏动画 + 听众锁屏黑胶典藏封面；九宫格发动态配原比例 Live Photo。</p>
               <div class="world-tab-pills">
                 <span>12 机 3D LUT + 一机一光学</span>
                 <span>小黑旅电台 · 锁屏同听</span>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.298',
-      latestBuild: 528,
+      latestVersion: '1.20.299',
+      latestBuild: 529,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.299',
+          build: 529,
+          date: '2026-12-27',
+          title: '彻底重构树洞为原生 UIKit 导航栈消除进出卡顿、Tab 栏撞输入框与封面黑边裁切 + 移除电台听歌识曲回归纯净共享体验',
+          highlights: [
+            '彻底根治树洞聊天进出卡顿与视觉跳变：移除冲突的嵌套 SwiftUI NavigationStack 与手动 Tab 栏隐藏，接入原生 UINavigationController + hidesBottomBarWhenPushed，进房与左缘侧滑返回时液态玻璃 Tab 栏严格 1:1 跟随，零压输入框、零顶栏叠影',
+            '移除树洞首页外层 GeometryReader 改为根级 List 贴顶延伸至 y=0 并冻结转场期顶部安全区，彻底消除封面图顶部 98pt 黑边裁切与闪跳；按需完整移除电台在线听歌识曲回归纯净公网/近场实时声音共享'
+          ]
+        },
         {
           version: '1.20.298',
           build: 528,

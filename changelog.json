@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.298",
-  "latestBuild": 528,
+  "latestVersion": "1.20.299",
+  "latestBuild": 529,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,17 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.299",
+      "build": 529,
+      "date": "2026-12-27",
+      "title": "彻底重构树洞为原生 UIKit 导航栈消除进出卡顿、Tab 栏撞输入框与封面黑边裁切 + 移除电台听歌识曲回归纯净共享体验",
+      "highlights": [
+        "彻底根治树洞聊天进出动画卡顿与视觉跳变：移除与 UITabBarController 冲突的嵌套 SwiftUI NavigationStack 和手动 setTabBarHidden，为树洞接入原生 UINavigationController + hidesBottomBarWhenPushed = true，进房推入与左缘侧滑返回时底部液态玻璃 Tab 栏与聊天页严格 1:1 跟随滑出/滑入，零安全区抖动、零 Tab 栏压住输入框、零顶栏按钮叠影",
+        "彻底消除树洞首页封面图顶部 98pt 黑边裁切与闪跳：移除包在 List 外层且未忽略顶部安全区的 GeometryReader，改为根级 List 直接贴顶延伸至屏幕边缘（y = 0），并将封面状态栏安全高冻结在导航静止期，进出转场全程 120Hz 零裁切、零重排",
+        "按需完整移除小黑旅电台在线听歌识曲前后端链路（释放后台音频指纹解码与联网依赖），回归纯净零负担的公网 / 近场实时声音共享体验"
+      ]
+    },
     {
       "version": "1.20.298",
       "build": 528,
