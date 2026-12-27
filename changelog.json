@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.293",
-  "latestBuild": 523,
+  "latestVersion": "1.20.294",
+  "latestBuild": 524,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.294",
+      "build": 524,
+      "date": "2026-12-27",
+      "title": "小黑旅电台新增「共享手机声音」模式：免导出直接把 QQ 音乐/网易云/B 站实时推给旅伴同听 + 房主 OLED 纯黑省电防误触罩",
+      "highlights": [
+        "新增 iOS 官方 ReplayKit 系统音频广播扩展（RadioBroadcast）：房主无需导出任何本地歌曲文件，在电台轻点「共享手机声音」即可直接把 QQ 音乐、网易云音乐、汽水音乐、B 站或播客的正在播放声音以 128kbps 立体声 AAC 实时推送给异地公网或近场 AWDL 房间好友，端到端低延迟且彻底绕开第三方 App 沙盒限制（不采集麦克风、不采集画面，仅传输纯净音乐声）",
+        "听众端新增原生 AVAudioEngine + CoreAudio 硬件 AAC 无缝流式解码引擎：支持真后台锁屏连听、零拼接爆音与自动追帧防累积延迟；房主端新增「OLED 纯黑省电防误触罩」（滑动解锁防装兜误触，保活系统声音直推不中断），并与原有「本地歌单双模同听」无缝并存自由切换"
+      ]
+    },
     {
       "version": "1.20.293",
       "build": 523,

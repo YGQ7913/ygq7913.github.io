@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.293</span>
+        <span class="brand-build" id="navBuildTag">v1.20.294</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.293',
-      latestBuild: 523,
+      latestVersion: '1.20.294',
+      latestBuild: 524,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.294',
+          build: 524,
+          date: '2026-12-27',
+          title: '小黑旅电台新增「共享手机声音」模式：免导出直接把 QQ 音乐/网易云/B 站实时推给旅伴同听 + 房主 OLED 纯黑省电防误触罩',
+          highlights: [
+            '内置 iOS 官方 ReplayKit 系统音频广播扩展（不采集画面与麦克风，仅推送纯净音乐声）：无需导出本地歌曲文件，在电台轻点「共享手机声音」后切去 QQ 音乐 / 网易云 / 汽水音乐 / B 站或播客放歌，异地公网与近场 AWDL 好友立即同步收听',
+            '听众端新增原生 CoreAudio 硬件 AAC 无缝流式解码（支持真后台锁屏连听与自动追帧低延迟）；房主端新增 OLED 纯黑省电防误触滑动解锁罩，与本地歌单模式自由切换并存'
+          ]
+        },
         {
           version: '1.20.293',
           build: 523,
