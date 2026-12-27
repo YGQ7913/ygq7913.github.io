@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.295</span>
+        <span class="brand-build" id="navBuildTag">v1.20.296</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.295',
-      latestBuild: 525,
+      latestVersion: '1.20.296',
+      latestBuild: 526,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.296',
+          build: 526,
+          date: '2026-12-27',
+          title: '彻底消灭树洞长群聊进房闪老消息与跳动 + 修复世界页开电台房主显示账号哈希',
+          highlights: [
+            '树洞聊天室改用尾窗 28 条真实 VStack 精确测高配合 iOS 18+ 原生底部锚点，进房动画第 0 帧即零闪屏直达最新消息；向上滑自动无跳动加载更早历史消息',
+            '修复世界页打开电台误传内部账号哈希的问题，统一使用真实昵称并自动纠正群聊里历史电台卡片房主名'
+          ]
+        },
         {
           version: '1.20.295',
           build: 525,
