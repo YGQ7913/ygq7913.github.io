@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.290</span>
+        <span class="brand-build" id="navBuildTag">v1.20.291</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,19 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.290',
-      latestBuild: 520,
+      latestVersion: '1.20.291',
+      latestBuild: 521,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.291',
+          build: 521,
+          date: '2026-12-27',
+          title: '半格双拼重构为真实左右双格分屏取景：彻底修复拍完第 1 张只露半张脸与画幅偏移',
+          highlights: [
+            '半格双拼取景框升级为与最终成片 1:1 对应的 4:3 横向双格（每格 2:3 竖构图）：拍第 1 张时实时画面居中落入左半格，拍完左格锁图并由 120Hz 弹簧将完整实时画面滑移切入右半格居中，彻底消除半张脸遮挡，所见即所得'
+          ]
+        },
         {
           version: '1.20.290',
           build: 520,
