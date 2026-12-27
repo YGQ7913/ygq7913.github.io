@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.305</span>
+        <span class="brand-build" id="navBuildTag">v1.20.306</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,21 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.305',
-      latestBuild: 535,
+      latestVersion: '1.20.306',
+      latestBuild: 536,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.306',
+          build: 536,
+          date: '2026-12-27',
+          title: '彻底修复电台原速零闪烁开合、树洞上翻聊天无限循环与返回树洞底部导航栏消失',
+          highlights: [
+            '电台页回归苹果原生 coverVertical 全屏转场（搭配 overFullScreen 保活底层液态玻璃底栏、移除过快自定义曲线、暗色幕布与离窗提前布局），开合速度与相机等其他页面 100% 一致且关窗零闪烁',
+            '根治树洞聊天室上翻历史消息无限回弹循环：移除与 LazyVStack 冲突的 defaultScrollAnchor(.bottom, for: .sizeChanges)，改用确定性 VStack + .top 尺寸锚点与一次性 UIScrollView 精确位移补偿，进房直达底栏且上翻丝滑零循环',
+            '彻底根治返回树洞后底部液态玻璃导航栏消失：不再在 UIKit didShow 回调内同步调用 setTabBarHidden(false)（避免 iOS 26/27 布局引擎丢弃显隐更新），改在转场完成后的下一主线程循环安全恢复并附带离屏强恢复守卫'
+          ]
+        },
         {
           version: '1.20.305',
           build: 535,
