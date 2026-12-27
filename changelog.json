@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.304",
-  "latestBuild": 534,
+  "latestVersion": "1.20.305",
+  "latestBuild": 535,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.305",
+      "build": 535,
+      "date": "2026-12-27",
+      "title": "紧急修复树洞返回后底部导航栏消失 + 彻底根治电台打开/关闭动画卡顿（纯 GPU 变换 + 离屏预热 + 延迟 AWDL 扫描）",
+      "highlights": [
+        "紧急修复树洞聊天页侧滑返回后底部导航栏消失的缺陷：didShow 回调期 transitionCoordinator 尚未释放导致 shouldHideBottomTabBar 误判保持隐藏，现改由 resolvedTreeholeTop 显式直判并追加主线程复核兜底，切换 Tab 同步校验，彻底杜绝底栏丢失",
+        "彻底根治打开/关闭小黑旅电台时的动画卡顿：弹出前离屏预热 NavigationStack/List 布局与黑胶缩略图、将动画由触发全页重排的 frame 改为纯 GPU 图层 transform 平移、将主线程 NWBrowser AWDL 扫描延后至 420ms 动画落地后并异步取消，同时移除大厅卡片离屏高斯阴影，全程锁定 120Hz 丝滑开合"
+      ]
+    },
     {
       "version": "1.20.304",
       "build": 534,

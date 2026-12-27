@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.304</span>
+        <span class="brand-build" id="navBuildTag">v1.20.305</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.304',
-      latestBuild: 534,
+      latestVersion: '1.20.305',
+      latestBuild: 535,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.305',
+          build: 535,
+          date: '2026-12-27',
+          title: '紧急修复树洞返回后底部导航栏消失 + 彻底根治电台打开/关闭动画卡顿（纯 GPU 变换 + 离屏预热 + 延迟 AWDL 扫描）',
+          highlights: [
+            '修复树洞聊天页侧滑返回时因 didShow 阶段 transitionCoordinator 尚未释放导致底部导航栏消失的缺陷，改为显式直判加主线程兜底复核',
+            '电台弹出前离屏预热页面布局、改为纯 GPU transform 平移、将 AWDL 扫描延后至动画结束后启动并异步取消、移除大厅卡片实时高斯阴影，开合全程 120Hz 丝滑'
+          ]
+        },
         {
           version: '1.20.304',
           build: 534,
