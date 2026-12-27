@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.286",
-  "latestBuild": 516,
+  "latestVersion": "1.20.287",
+  "latestBuild": 517,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.287",
+      "build": 517,
+      "date": "2026-12-27",
+      "title": "火柴人羽毛球新增「离线近场自动直连（2–8ms）」并优化异地联机帧同步，彻底解决 100ms+ 卡顿",
+      "highlights": [
+        "网页游戏匣全面接入苹果原生 Network.framework 近场点对点直连（_donkey-arcade._tcp · AWDL 点对点 Wi-Fi + TCP_NODELAY + .interactiveVideo 高优队列）：两台手机在附近时（同 Wi-Fi 或完全无网/飞行模式开启 Wi-Fi/蓝牙）打开《火柴人羽毛球》联机页即可自动发现附近房间、免输房号一键直连，彻底绕开香港服务器 4 跳中转，延迟从 100ms+ 降至 2–8ms 且同步频率提升至 60Hz",
+        "智能双模无缝切换：开房与聊天室「拉人联机」现支持双模并行监听（离线自动降级为纯本地直连房间，离线点开邀请卡片直接秒进不卡网），附近进房自动走 3ms 近场直连并即时关闭多余公网流与 Bonjour 扫描防抖；异地跨城自动回落香港中继，并升级后端 TCP_NODELAY 与客户端最新坐标合并 + 击球优先通道，显著减少丢帧与拖影"
+      ]
+    },
     {
       "version": "1.20.286",
       "build": 516,
