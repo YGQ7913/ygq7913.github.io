@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.308</span>
+        <span class="brand-build" id="navBuildTag">v1.20.309</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,21 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.308',
-      latestBuild: 538,
+      latestVersion: '1.20.309',
+      latestBuild: 539,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.309',
+          build: 539,
+          date: '2026-12-28',
+          title: '彻底根治树洞进房顶栏抖动与输入框瞬移悬空：永久独立顶栏 + 纯 UIKit 四层刚体联动输入/表情/键盘',
+          highlights: [
+            '彻底根治点进树洞聊天页时顶栏液态玻璃按钮缩放抖动与旧按钮叠穿：外层根导航栏保持永久隐藏，聊天页容器内嵌永久可见的原生 UINavigationController 与对称液态玻璃顶栏，进房与侧滑返回 0 像素垂直抖动、0 图标叠穿',
+            '彻底拆掉全屏 UIHostingController 缩高度套娃架构，重构为独立四层纯 UIKit 刚体联动（全屏 UITableView 永不缩高 + 固定自身高度输入栏沿系统键盘 curve=7 曲线纯位移平移 + 常驻表情抽屉焊死在输入栏正下方同步滑入），彻底消灭点输入框/表情时输入栏第 0 帧瞬移悬空纯黑空洞、收键盘盖输入栏、以及聊天气泡上下鬼畜抽搐',
+            '语音/键盘切换常驻保活 TextField（0ms 秒切无左下角图标残影），表情包目录增加同步本地快照预读并常驻挂载，首次打开表情抽屉 0ms 满格呈现且不再闪现孤立「我的表情」按钮'
+          ]
+        },
         {
           version: '1.20.308',
           build: 538,
