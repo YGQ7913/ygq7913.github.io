@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.302",
-  "latestBuild": 532,
+  "latestVersion": "1.20.303",
+  "latestBuild": 533,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.303",
+      "build": 533,
+      "date": "2026-12-27",
+      "title": "彻底消除进入树洞聊天室时顶栏按钮卡顿、模糊糊团与标题重叠（聊天顶栏全原生 UIKit 同步装配 + 首帧零掉帧预热）",
+      "highlights": [
+        "通过 24fps 逐帧排查定位进入树洞聊天页时顶栏按钮卡一下的三处真实元凶：SwiftUI .toolbar 晚 2–4 帧注入导致右上角按钮先塌成空白模糊糊团再晚亮、树洞首页右上角 104pt 合并胶囊挡住滑入的头像标题、以及 push 启动瞬间同步构建聊天视图吃掉前 45ms 导致第 1 帧直接跳到 50%",
+        "将 TreeholeConversationController 顶栏头像标题（TreeholeConversationHeaderControl）与群操作菜单（UIDeferredMenuElement）全部迁移至原生 UIKit 在 pushViewController 前第 0 帧同步就位，树洞顶栏三枚按钮统一独立圆形液态玻璃（sharesBackground = false）实现 1:1 丝滑变形，并在发起推入动画前完成离屏首帧预热与深色模式零无效 trait 刷新"
+      ]
+    },
     {
       "version": "1.20.302",
       "build": 532,

@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.302</span>
+        <span class="brand-build" id="navBuildTag">v1.20.303</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.302',
-      latestBuild: 532,
+      latestVersion: '1.20.303',
+      latestBuild: 533,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.303',
+          build: 533,
+          date: '2026-12-27',
+          title: '彻底消除进入树洞聊天室时顶栏按钮卡顿、模糊糊团与标题重叠（聊天顶栏全原生 UIKit 同步装配 + 首帧零掉帧预热）',
+          highlights: [
+            '将聊天页顶栏头像标题与群菜单由延迟注入的 SwiftUI .toolbar 全量迁移为同步原生 UIKit TreeholeConversationHeaderControl 与 UIDeferredMenuElement，树洞顶栏按钮统一独立圆形液态玻璃实现 1:1 丝滑变形，彻底告别模糊糊团与标题遮挡',
+            '在发起推入与底栏隐藏前完成离屏首帧布局预热并消除深色模式无效 trait 刷新，进入聊天室第 0 帧即可从 0% 全程 120Hz 顺滑滑入'
+          ]
+        },
         {
           version: '1.20.302',
           build: 532,
