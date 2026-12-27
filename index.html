@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.296</span>
+        <span class="brand-build" id="navBuildTag">v1.20.297</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.296',
-      latestBuild: 526,
+      latestVersion: '1.20.297',
+      latestBuild: 527,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.297',
+          build: 527,
+          date: '2026-12-27',
+          title: '树洞进出会话 120Hz 丝滑过渡专项优化：消除 4 处主线程动画卡顿源',
+          highlights: [
+            '聊天电台卡改用 160px 预降采样黑胶缩略图缓存、静止免挂 TimelineView 并去动态离屏高斯阴影，消除每次推入会话主线程现解 1024px 原图卡顿',
+            '进出会话延后 360ms 再启 NWListener 与已读写盘，并固定封面图高度避免随底部液态玻璃 Tab 栏收起逐帧重排，推入与侧滑返回全程 120Hz 顺滑'
+          ]
+        },
         {
           version: '1.20.296',
           build: 526,

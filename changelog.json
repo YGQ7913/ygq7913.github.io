@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.296",
-  "latestBuild": 526,
+  "latestVersion": "1.20.297",
+  "latestBuild": 527,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,17 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.297",
+      "build": 527,
+      "date": "2026-12-27",
+      "title": "树洞进出会话 120Hz 丝滑过渡专项优化：消除 4 处主线程动画卡顿源",
+      "highlights": [
+        "聊天里的电台邀请卡改为预降采样 160px 缩略图缓存、静止时免挂 TimelineView 并移除动态高斯离屏阴影，彻底告别每次推入会话在主线程现解 1024px 原图与逐帧模糊重绘",
+        "将进出树洞会话时的局域网 NWListener 启停、已读状态写盘与网络唤醒延后 360ms 至推入/返回动画完全结束后再执行，彻底杜绝动画中途触发全树重绘掉帧",
+        "固定树洞首页封面图高度并门控滚动配色回调，消除底部液态玻璃 Tab 栏收起/展开动画期间逐帧重排背景图与导航栏的卡顿，同时移除顶栏成员重复字符串排序并将首屏尾窗精简至 20 条"
+      ]
+    },
     {
       "version": "1.20.296",
       "build": 526,
