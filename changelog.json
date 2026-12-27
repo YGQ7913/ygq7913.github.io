@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.307",
-  "latestBuild": 537,
+  "latestVersion": "1.20.308",
+  "latestBuild": 538,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,17 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.308",
+      "build": 538,
+      "date": "2026-12-28",
+      "title": "树洞输入栏与键盘 1:1 硬件贴合 + 表情抽屉原位无缝互切 + 照片一键直达（彻底消除悬空与菜单滞留）",
+      "highlights": [
+        "重构树洞聊天底部输入区为原生 UIKit TreeholeKeyboardDockContainer（直接绑定 view.keyboardLayoutGuide.topAnchor 并屏蔽 SwiftUI 错拍键盘安全区），输入栏与系统键盘 120Hz 1:1 严丝合缝贴合（含下滑手势跟手收键盘），彻底消除输入栏提前跳起悬空黑缝",
+        "表情抽屉与系统键盘共享同一底部槽位并自动对齐真实键盘高度：键盘与表情互相切换时输入栏 0 像素纹丝不动无缝衔接，杜绝双重叠加飘在半空或先落底再反弹",
+        "移除仅有单一选项却会悬空滞留在半空的「+ → 照片或视频」浮窗菜单，升级为直观照片图标一键直达原生相册选择器"
+      ]
+    },
     {
       "version": "1.20.307",
       "build": 537,
