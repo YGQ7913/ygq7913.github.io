@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.299</span>
+        <span class="brand-build" id="navBuildTag">v1.20.300</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.299',
-      latestBuild: 529,
+      latestVersion: '1.20.300',
+      latestBuild: 530,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.300',
+          build: 530,
+          date: '2026-12-27',
+          title: '彻底修复「世界」页顶栏电台按钮偶发点击无反应（独立液态玻璃热区 + 原生 UIKit 弹窗状态机）',
+          highlights: [
+            '在 iOS 26+ 为「世界」页顶栏相机与电台启用独立圆形液态玻璃按键（sharesBackground = false），彻底消除合并胶囊右边缘宽图标死区与滑动手势吞点击',
+            '将小黑旅电台弹出从外层 SwiftUI fullScreenCover 双重关闭竞态重构为与独立相机同款的原生 UIKit DonkeyRadioHostController，支持关页动画未结束时秒速重开自动衔接，彻底杜绝点击无反应'
+          ]
+        },
         {
           version: '1.20.299',
           build: 529,

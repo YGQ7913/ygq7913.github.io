@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.299",
-  "latestBuild": 529,
+  "latestVersion": "1.20.300",
+  "latestBuild": 530,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.300",
+      "build": 530,
+      "date": "2026-12-27",
+      "title": "彻底修复「世界」页顶栏电台按钮偶发点击无反应（独立液态玻璃热区 + 原生 UIKit 弹窗状态机）",
+      "highlights": [
+        "彻底根治「世界」页左上角电台按钮有时点下去有高亮却打不开的两处叠加根因：在 iOS 26+ 为相机与电台启用独立液态玻璃圆形按键（sharesBackground = false），彻底消除合并胶囊右边缘宽图标点击死区与滑动手势吞点击",
+        "将小黑旅电台弹出从外层 SwiftUI fullScreenCover 双重 dismiss 竞态重构为与独立胶片相机同款的原生 UIKit DonkeyRadioHostController 状态机，支持关闭动画未结束时秒速重开自动排队衔接，彻底杜绝连续点按吞事件或状态卡死"
+      ]
+    },
     {
       "version": "1.20.299",
       "build": 529,
