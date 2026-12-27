@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.297",
-  "latestBuild": 527,
+  "latestVersion": "1.20.298",
+  "latestBuild": 528,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.298",
+      "build": 528,
+      "date": "2026-12-27",
+      "title": "树洞进房与滑动彻底顺滑（零抢手势/零重复弹窗路由）+ 电台广播新增实时自动听歌识曲（同步歌名、歌手与专辑封面至唱片/息屏/锁屏）",
+      "highlights": [
+        "彻底消灭树洞聊天进房与滑动卡顿：移除抢占 UIScrollView 拖动的 simultaneousGesture(DragGesture) 改用 iOS 18+ 原生 onScrollPhaseChange；将每条消息头像各自挂载的 fullScreenCover 合并为单一弹窗路由（进房减少 30+ 弹窗注册）；静态预编译消息卡片正则、移除电台卡高频订阅与进房 Tab 栏 350ms 安全区挤压（彻底解决底部最后一张电台卡半截截断），并降低账号哈希阈值修复历史电台卡片房主名",
+        "小黑旅电台「共享手机声音」新增全自动实时听歌识曲：房主无需任何付费开发者账号或 API Key，本地通过苹果 SHSignatureGenerator 从 QQ 音乐/网易云/B 站/汽水音乐音频流提取 4KB 声学指纹经香港节点秒级识别歌曲，自动同步歌名、歌手与高清专辑封面至双方唱片中心标、悬浮条、纯黑 OLED 息屏与听众锁屏/灵动岛，切歌自动刷新并支持手动一键「识曲」"
+      ]
+    },
     {
       "version": "1.20.297",
       "build": 527,

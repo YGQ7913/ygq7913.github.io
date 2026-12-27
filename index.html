@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.297</span>
+        <span class="brand-build" id="navBuildTag">v1.20.298</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -2052,7 +2052,7 @@
             </div>
             <div>
               <h3 class="world-tab-title">世界 · 12 台胶片相机、电台同听与动态</h3>
-              <p class="world-tab-sub">顶栏直开 12 台独立胶片相机与极简纯共享「小黑旅电台」：直推 QQ 音乐 / 网易云声音，真深浅色双实体黑胶 + OLED 息屏动画 + 听众锁屏黑胶典藏封面；九宫格发动态配原比例 Live Photo。</p>
+              <p class="world-tab-sub">顶栏直开 12 台独立胶片相机与极简纯共享「小黑旅电台」：直推 QQ 音乐 / 网易云声音并全自动实时识曲同步歌名与专辑封面，真深浅色双实体黑胶 + OLED 息屏动画 + 听众锁屏黑胶典藏封面；九宫格发动态配原比例 Live Photo。</p>
               <div class="world-tab-pills">
                 <span>12 机 3D LUT + 一机一光学</span>
                 <span>小黑旅电台 · 锁屏同听</span>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.297',
-      latestBuild: 527,
+      latestVersion: '1.20.298',
+      latestBuild: 528,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.298',
+          build: 528,
+          date: '2026-12-27',
+          title: '树洞进房与滑动彻底顺滑（零抢手势/零重复弹窗路由）+ 电台广播新增实时自动听歌识曲（同步歌名、歌手与专辑封面至唱片/息屏/锁屏）',
+          highlights: [
+            '移除树洞聊天抢占 UIScrollView 拖动的 DragGesture 改用 iOS 18+ 原生 onScrollPhaseChange，合并每条消息头像的 30+ fullScreenCover 为单一路由、静态预编译正则并消除进房 Tab 栏 350ms 安全区截断，进房与滑动全程 120Hz 顺滑',
+            '小黑旅电台新增全自动实时听歌识曲：苹果本地 SHSignatureGenerator 提取 4KB 声学指纹经香港节点秒识 QQ 音乐/网易云/B 站歌曲，自动把歌名、歌手与高清专辑封面同步到唱片中心标、悬浮条、纯黑息屏及听众锁屏灵动岛'
+          ]
+        },
         {
           version: '1.20.297',
           build: 527,
