@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.294</span>
+        <span class="brand-build" id="navBuildTag">v1.20.295</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -2052,7 +2052,7 @@
             </div>
             <div>
               <h3 class="world-tab-title">世界 · 12 台胶片相机、电台同听与动态</h3>
-              <p class="world-tab-sub">顶栏直开 12 台独立胶片相机与独立「小黑旅电台」：房主后台放本地音乐，旅伴免下载即可锁屏黑胶同听；九宫格发动态配原比例 Live Photo。</p>
+              <p class="world-tab-sub">顶栏直开 12 台独立胶片相机与极简纯共享「小黑旅电台」：直推 QQ 音乐 / 网易云声音，真深浅色双实体黑胶 + OLED 息屏动画 + 听众锁屏黑胶典藏封面；九宫格发动态配原比例 Live Photo。</p>
               <div class="world-tab-pills">
                 <span>12 机 3D LUT + 一机一光学</span>
                 <span>小黑旅电台 · 锁屏同听</span>
@@ -3132,10 +3132,21 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.294',
-      latestBuild: 524,
+      latestVersion: '1.20.295',
+      latestBuild: 525,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.295',
+          build: 525,
+          date: '2026-12-27',
+          title: '彻底修复伊甸园与树洞进房不滚到底部 + 小黑旅电台极简纯共享升级（真深浅色双实拍黑胶、房主纯黑 OLED 息屏动画、听众锁屏黑胶典藏封面）',
+          highlights: [
+            '彻底修复「伊甸园」与「树洞聊天室」每次进入停留在很久以前老消息的定位 bug：移除切入伊甸园时的顶部归零重置，树洞聊天室升级 iOS 18+ 原生底部锚点与异步布局收敛，进任意会话直接定位最新消息',
+            '小黑旅电台重构为极简「纯共享声音」界面：移除本地曲库与导入冗余入口，定制真浅色（奶油磨砂实拍白胶 + 珠光银转盘）与深色（曜石实拍黑胶 + 暗钛转盘）双实体唱片视觉',
+            '全新纯黑 OLED 息屏旋转唱片动画（暗化 33⅓ RPM 缓转 + 双环声波呼吸脉动 + 抗烧屏漂移 + 防误触滑条）；听众端动态合成 1024×1024「DONKEY FM · ON AIR」锁屏典藏黑胶封面直达锁屏与灵动岛'
+          ]
+        },
         {
           version: '1.20.294',
           build: 524,
