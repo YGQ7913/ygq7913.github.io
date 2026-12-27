@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.303</span>
+        <span class="brand-build" id="navBuildTag">v1.20.304</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3132,10 +3132,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.303',
-      latestBuild: 533,
+      latestVersion: '1.20.304',
+      latestBuild: 534,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.304',
+          build: 534,
+          date: '2026-12-27',
+          title: '新增锁屏快捷相机按键与锁屏组件（可替换手电筒/原相机直达小黑旅相机）+ 根治树洞上滑 125ms 掉帧与电台开关动画闪屏',
+          highlights: [
+            '全新上线 iOS 18+ 锁屏快捷控制按键（ControlWidget）与锁屏时钟下方小圆组件，可替换锁屏手电筒或系统相机、加入控制中心与操作按钮，轻点自动跳过开屏一键直达小黑旅胶片相机',
+            '树洞聊天历史消息改用 LazyVStack 懒加载消除 125ms 上滑掉帧与 100pt 跳动；电台改为 overFullScreen 柔和阻尼弹簧开合，彻底消除打开过急与关闭底栏硬闪回'
+          ]
+        },
         {
           version: '1.20.303',
           build: 533,
