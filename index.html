@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.313</span>
+        <span class="brand-build" id="navBuildTag">v1.20.314</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,21 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.313',
-      latestBuild: 543,
+      latestVersion: '1.20.314',
+      latestBuild: 544,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.314',
+          build: 544,
+          date: '2026-12-28',
+          title: '彻底修复「世界」页顶栏全部 4 枚按键点按失灵（恢复纯原生导航栏与 4 键独立液态玻璃圆钮）',
+          highlights: [
+            '彻底移除会与 iOS 26/27 液态玻璃 PlatterContainerHostingView 抢占触摸派发的自定义 DonkeyWorldNavigationBar 子类与 customView 按钮，让「世界」页恢复与树洞页 100% 一致的系统原生 UINavigationController',
+            '将「世界」页顶栏全部 4 枚按键（相机、电台、通知、发动态）统一改回纯原生 UIBarButtonItem(image:) 并全部启用 sharesBackground = false，各自独立 44×44 圆形液态玻璃按键、消除合并胶囊死缝并恢复苹果原生触摸容错追踪',
+            '为「世界」页顶栏全部 4 枚按键统一接入关窗尾段防丢点击队列（runOrQueueWorldModalAction），任意弹窗或相机刚关闭瞬间点击任意顶栏按键均无缝衔接弹起'
+          ]
+        },
         {
           version: '1.20.313',
           build: 543,
