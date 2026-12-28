@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.312",
-  "latestBuild": 542,
+  "latestVersion": "1.20.313",
+  "latestBuild": 543,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,17 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.313",
+      "build": 543,
+      "date": "2026-12-28",
+      "title": "修复「世界」页顶栏相机按钮触控失灵 + 视频顶栏升级 1080P/4K 与 60fps/30fps 一键直点切换",
+      "highlights": [
+        "彻底修复 iOS 26/27 液态玻璃导航栏内无事件 _UIButtonBarButton 包装层吞掉「世界」页左上角相机与电台边缘点按的缺陷，并为独立相机补齐关窗尾段防丢点击重开守卫，首点即刻高亮弹起",
+        "移除视频顶栏两步式画质浮条，升级为苹果原生相机同款「1080P / 4K」与「60fps / 30fps」两枚独立一键直点按钮（满格 44pt 触控热区、横屏原地旋转），像切画幅一样一点即切",
+        "校准 16:9 原生视频实时取景器缩放比例，消除原生 9:16 传感器流在 3:4 Metal 画布上的 1.33× 画面裁切偏差，实现所见即所录 1:1 全视野预览"
+      ]
+    },
     {
       "version": "1.20.312",
       "build": 542,
