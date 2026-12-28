@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.310</span>
+        <span class="brand-build" id="navBuildTag">v1.20.311</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,21 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.310',
-      latestBuild: 540,
+      latestVersion: '1.20.311',
+      latestBuild: 541,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.311',
+          build: 541,
+          date: '2026-12-28',
+          title: '修复拍视频误带照片水印 + 视频模式全新 ARRI 阿莱自然电影色（顶栏一键切换 ARRI / 原视频）',
+          highlights: [
+            '彻底修复录制视频误继承拍照模式原厂相框/水印的缺陷：录像保存与视频导出强制零水印直出，暗房编辑视频时同步移除水印分页，杜绝给视频误套照片边框（Live Photo 实况仍保持静帧与动态同步冲印）',
+            '视频模式新增基于 ARRI 官方色彩科学（ARRI LogC3 → Classic 709 K1S1）精校的 16-bit 33³ 无损电影 3D LUT（唯一色率 100%、平阶率 0.00%、最大邻格跳变 0.108），默认自然开启，消除数码 HDR 扁平感并保留奶油高光滚降与自然肤色',
+            '视频顶栏新增原生「ARRI」英文快捷开关（开启亮金、关闭带斜杠切回原视频并支持横屏原地旋转），同时隐藏视频模式多余的 15 台照片胶片条与左侧照片光学条；暗房底片卷打开视频亦支持在「ARRI」与「原视频」间无损切换及浓度调节'
+          ]
+        },
         {
           version: '1.20.310',
           build: 540,
