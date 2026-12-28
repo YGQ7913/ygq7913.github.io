@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.311</span>
+        <span class="brand-build" id="navBuildTag">v1.20.312</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,21 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.311',
-      latestBuild: 541,
+      latestVersion: '1.20.312',
+      latestBuild: 542,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.312',
+          build: 542,
+          date: '2026-12-28',
+          title: '视频采集、录制与导出全链路升级真 1080P / 4K 60fps（硬解 HEVC + 顶栏画质切换）',
+          highlights: [
+            '彻底根治拍视频被拍照模式 .photo 预设锁死在 914×1624 @ 30fps 的三层瓶颈：切入视频模式后自动切换至真 16:9 原生高帧率采集格式（1920×1080 / 3840×2160，严格锁定 60fps / 30fps 并保留 13–100mm 多摄无极光变与 8-bit SDR 准确色彩），切回拍照无损恢复 .photo 与实况能力',
+            '升级 QuickTake 录像管线为苹果硬件 HEVC（H.265）高码率直录（4K 60fps 42Mbps / 4K 30fps 28Mbps / 1080P 60fps 18Mbps / 1080P 30fps 12Mbps，带首帧残帧防误锁守卫）；修复 AVMutableVideoComposition 默认 30fps 与 1920px 导出上限，ARRI 视频支持真 4K 60fps 导出，原视频采用 APFS 零重编码极速直出',
+            '视频模式顶栏新增原生「HD·60 / 4K·60」快捷画质开关（默认 1080P · 60fps，支持 1080P / 4K 与 30fps / 60fps 自由组合并持久化记忆），暗房视频实时预览同步升级 60fps 原生帧率'
+          ]
+        },
         {
           version: '1.20.311',
           build: 541,
