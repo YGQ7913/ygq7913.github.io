@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.315",
-  "latestBuild": 545,
+  "latestVersion": "1.20.316",
+  "latestBuild": 546,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,17 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.316",
+      "build": 546,
+      "date": "2026-12-28",
+      "title": "拍照全面开启苹果 2400 万融合像素（可选 4800 万超清）+ 修复底片相册阿莱视频错标机身名",
+      "highlights": [
+        "硬件采集端接入 AVCapturePhotoOutput.maxPhotoDimensions 与原生 HEVC 照片编码：拍照默认启用苹果 2400 万融合像素（5712×4284，完整兼容 Live Photo 实况与 Photonic Engine 融合画质），并在底片卷设置菜单中提供「48MP 超清拍照」（8064×6048，开启时自动暂关实况）",
+        "彻底解除暗房底片入卷与系统相册导出全链路 3072px（700 万像素）硬截断，改为原始 HEIC 全像素无损入卷、Metal GPU 免 195MB CPU 拷贝定向缩放与原生 HEIC 0.92 满血出图，并同步等比校准胶片颗粒、彩闪光晕与星芒半径，保证 15 套胶片滤镜风格在 12MP / 24MP / 48MP 下观感 1:1 一致",
+        "修复底片相册将 ARRI 阿莱视频错标成「富士 FXN R」的显示缺陷：网格角标、大图标题与更多菜单统一按视频滤镜展示「ARRI Alexa / 原视频」，顶部筛选菜单新增「全部视频」独立分组不再与照片机身混排"
+      ]
+    },
     {
       "version": "1.20.315",
       "build": 545,
