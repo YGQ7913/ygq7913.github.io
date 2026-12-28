@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.316",
-  "latestBuild": 546,
+  "latestVersion": "1.20.317",
+  "latestBuild": 547,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,17 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.317",
+      "build": 547,
+      "date": "2026-12-28",
+      "title": "彻底打通真 4800 万（8064×6048）独立物理镜头直出链路（实机验证 48.8MP）",
+      "highlights": [
+        "实机硬件探针查明苹果底层规则：虚拟多摄（.builtInTripleCamera / .builtInDualWideCamera）的 supportedMaxPhotoDimensions 最高被锁死在 24MP（5712×4284），只有独立物理镜头（.builtInWideAngleCamera 及 48MP 超广/长焦）才开放真 48MP（8064×6048）",
+        "新增 preferredBackDeviceLocked + setPrefer48MP 物理镜头动态路由：开启「48MP 超清拍照」后拍照模式自动切至对应独立物理镜头（24mm 主摄 / 13mm 超广 / 100mm 长焦）并锁留 48MP 采集格式，关闭 48MP 或切视频模式则无缝回到虚拟多摄保持 24MP 融合与 13–100mm 连贯光变",
+        "真机实测验证：默认 24MP 融合直出 5712×4284（24.5MP），开启 48MP 超清后原生直出 8064×6048（48.8MP），全套 15 机种 3D LUT 与原厂水印 1:1 无损冲印导出系统相册"
+      ]
+    },
     {
       "version": "1.20.316",
       "build": 546,
