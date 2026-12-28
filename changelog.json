@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.309",
-  "latestBuild": 539,
+  "latestVersion": "1.20.310",
+  "latestBuild": 540,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.310",
+      "build": 540,
+      "date": "2026-12-28",
+      "title": "胶片相机新增松下 LUMIX S9 三套原厂照片风格（L.ClassicNeo 经典新锐 / LEICA 徕卡单色 / Cinelike V2 电影色）",
+      "highlights": [
+        "新增 3 台基于 Panasonic LUMIX S9 原厂照片风格引擎逆映射打造的 16-bit 33³ 3D LUT 机身（总计 15 台）：松下 L.ClassicNeo 经典新锐（标志性烟青晴空与复古柔光空气感）、松下 LEICA Monochrome 徕卡单色（补齐 15 台机身唯一纯黑白德味高反差银盐胶片）、松下 Cinelike V2 电影色（沉稳松下绿与影院高光滚降），全部通过 C² 防断层与灰阶单调数学守卫",
+        "同步接入原厂 LUMIX 纯黑 / 纯白双版高清矢量透明水印框（经典新锐配日系画册哑光珍珠白框，徕卡单色与电影 V2 配深炭银盐画廊暗框与徕卡红/松下绿微标）、3 套专属物理建模 48kHz 机械快门声与 CoreHaptics 震感波形、差异化默认镜头光学基因及五语种本地化"
+      ]
+    },
     {
       "version": "1.20.309",
       "build": 539,
