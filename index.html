@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.317</span>
+        <span class="brand-build" id="navBuildTag">v1.20.318</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.317',
-      latestBuild: 547,
+      latestVersion: '1.20.318',
+      latestBuild: 548,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.318',
+          build: 548,
+          date: '2026-12-28',
+          title: '优化电台房主底栏布局（去重待机「共享声音」按钮并精简状态文案）',
+          highlights: [
+            '移除电台房主待机态底栏与上方白色大胶囊重复的「共享声音」按钮：待机态底栏收敛为 2 键（「发到群里」「关播」），主操作聚焦上方「共享手机声音」；开播后上方切换为「进入纯黑息屏动画」，底栏左侧再显示红色「停止共享」按钮',
+            '同步精简待机状态胶囊中重复的「公网 / 近场」前缀文案，统一显示为「公网 · 近场双模 · 随时就绪」并补全五语种本地化'
+          ]
+        },
         {
           version: '1.20.317',
           build: 547,
