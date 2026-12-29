@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.324</span>
+        <span class="brand-build" id="navBuildTag">v1.20.325</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.324',
-      latestBuild: 554,
+      latestVersion: '1.20.325',
+      latestBuild: 555,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.325',
+          build: 555,
+          date: '2026-12-29',
+          title: '新增原创物理负片胶卷「灵光 400（AURA 400）」与「120 暗房片边」无齿孔哑光黑边水印',
+          highlights: [
+            '基于公开摄影密度学公式（H-D 负片曲线 + C-41 DIR 染料层间抑制 + Beer-Lambert RA-4 印放响应）完全独立烘焙 33×33×33 16-bit Metal 3D LUT（aura_400.lut3d）并配套专属 120 镜间快门音效与触觉反馈，呈现厚润暗房密度、丝绒黑位与奶油高光滚降',
+            '新增独立水印样式「120 暗房片边」（哑光黑底 + 微圆角片门 + 光学微晕琥珀卷号与日期印记），支持全系 16 卷胶片选用，并设为「灵光 400」默认及原厂配套边框'
+          ]
+        },
         {
           version: '1.20.324',
           build: 554,
