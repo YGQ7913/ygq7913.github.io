@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.321</span>
+        <span class="brand-build" id="navBuildTag">v1.20.322</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.321',
-      latestBuild: 551,
+      latestVersion: '1.20.322',
+      latestBuild: 552,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.322',
+          build: 552,
+          date: '2026-12-29',
+          title: '修复动态详情等弹窗页左边缘侧滑返回时露出空白灰底卡片与顶栏横条的缺陷',
+          highlights: [
+            '根治 DonkeyEdgeSwipeBackAnchor 在 .sheet（UISheetPresentationController）弹窗上仅平移内部 presented.view、导致外层 UIDropShadowView 灰底卡片与顶部横条原地滞留整屏的底层 Bug',
+            '改为整体平移 presentationController.presentedView 并随手势进度平滑淡出底层遮罩，侧滑返回瞬间直接露出真实浮世列表与零残影退场'
+          ]
+        },
         {
           version: '1.20.321',
           build: 551,

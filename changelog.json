@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.321",
-  "latestBuild": 551,
+  "latestVersion": "1.20.322",
+  "latestBuild": 552,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.322",
+      "build": 552,
+      "date": "2026-12-29",
+      "title": "修复动态详情等弹窗页左边缘侧滑返回时露出空白灰底卡片与顶栏横条的缺陷",
+      "highlights": [
+        "根治 DonkeyEdgeSwipeBackAnchor 在 .sheet（UISheetPresentationController）弹窗上仅平移内部 presented.view、导致外层 UIDropShadowView 灰底卡片与顶部横条原地滞留整屏的底层 Bug",
+        "改为整体平移 presentationController.presentedView 并随手势进度平滑淡出底层遮罩，侧滑返回瞬间直接露出真实浮世列表与零残影退场"
+      ]
+    },
     {
       "version": "1.20.321",
       "build": 551,
