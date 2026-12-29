@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.318",
-  "latestBuild": 548,
+  "latestVersion": "1.20.319",
+  "latestBuild": 549,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,16 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.319",
+      "build": 549,
+      "date": "2026-12-29",
+      "title": "胶片相机正式命名「须弥」并上线全新定制「须弥旁轴」矢量图腾图标",
+      "highlights": [
+        "与「世界 / 乌托邦 / 伊甸园 / 避难所 / 树洞」寓言体系全面统一：胶片相机正式定名「须弥（Sumeru · 芥子纳须弥）」，同步更新五语种文案、发帖菜单、锁屏快捷按键、时钟下方小组件与 Siri 快捷指令短语",
+        "全新打造「须弥旁轴」定制 SF Symbol 矢量模板图腾（平顶胶片旁轴轮廓 + 镜中须弥山影与日点，完整覆盖 Ultralight / Regular / Black 三档自研字重），无缝适配主 App「世界」顶栏与锁屏 iOS 26 Liquid Glass 深浅色显示"
+      ]
+    },
     {
       "version": "1.20.318",
       "build": 548,
