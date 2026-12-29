@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "latestVersion": "1.20.322",
-  "latestBuild": 552,
+  "latestVersion": "1.20.323",
+  "latestBuild": 553,
   "downloadURL": "https://47.86.19.25/download/latest.ipa",
   "holidayTheme": {
     "id": "2026-winter-holiday",
@@ -11,6 +11,15 @@
     "endDate": "2027-01-05"
   },
   "releases": [
+    {
+      "version": "1.20.323",
+      "build": 553,
+      "date": "2026-12-29",
+      "title": "取消动态详情弹窗左边缘侧滑手势，回归原生 iOS 卡片下拉与关闭按钮体验",
+      "highlights": [
+        "移除 FeedPostDetail 动态详情 .sheet 弹窗的横向左边缘侧滑手势，避免与 iOS 原生卡片下拉退场物理动效冲突，保留原生下拉关闭、左上角关闭按钮与子页导航返回"
+      ]
+    },
     {
       "version": "1.20.322",
       "build": 552,
