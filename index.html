@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.320</span>
+        <span class="brand-build" id="navBuildTag">v1.20.321</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.320',
-      latestBuild: 550,
+      latestVersion: '1.20.321',
+      latestBuild: 551,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.321',
+          build: 551,
+          date: '2026-12-29',
+          title: '修复「灵光」自定义 SF Symbol 在真机 CoreUI 下拓扑不一致导致回退系统相机图标的问题',
+          highlights: [
+            '定位并根治 AuraCamera.symbolset 在 Ultralight / Regular / Black 三档字重下中心星芒内圈点数不一致（252 / 220 / 204）导致 Apple CoreUI 变量插值返回 nil、进而在浮世顶栏回退系统相机图标及在发帖栏/锁屏组件不可见的缺陷',
+            '重写固定拓扑 9 变体（Ultralight/Regular/Black × S/M/L）圣环灵光矢量模板，经 Apple CoreUI + SwiftUI 实渲校验全字重全尺寸零回退，并新增自动化拓扑一致性仓库守卫'
+          ]
+        },
         {
           version: '1.20.320',
           build: 550,
