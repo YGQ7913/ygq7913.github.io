@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小黑旅 — 勇气很大，世界很小</title>
-  <meta name="description" content="小黑旅（Donkey）是一款面向自由行旅伴的 iOS 原生应用：内置 15 台实测 3D LUT 胶片与电影相机（物理红晕、实扫撕拉相纸、半格双拼与原厂水印）、离线旅行路书、共同账本与候机游戏工坊。">
+  <meta name="description" content="小黑旅（Donkey）是一款面向结伴自由行的 iOS 原生私密旅伴宇宙：集「灵光」16 卷 3D LUT 胶片相机与 4K ARRI 视频、「伊甸园」AI 4 栏路书工作台、「乌托邦」离线实名认路牌、「方舟」多币种 AA 账本与 180° 离线翻译、「巴别」无网 AWDL 私聊与 Donkey FM 锁屏黑胶电台、「浮世」挚友胶片动态及候机游戏工坊于一体。">
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="apple-touch-icon" href="./assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ygq7913.github.io/">
   <meta property="og:title" content="小黑旅 — 勇气很大，世界很小">
-  <meta property="og:description" content="把十五台经典相机、离线认路与候机开黑，都装进口袋。iOS 原生 120Hz 胶片相机（含半格双拼与实扫撕拉片）、离线旅行路书、旅伴 AA 账本与离线近场直连 1v1 游戏工坊。">
+  <meta property="og:description" content="六座版图，一整趟私密旅伴宇宙：灵光 16 卷胶片相机与 4K ARRI、伊甸园 AI 策展、乌托邦离线认路、方舟多币种 AA 与 180° 离线翻译、巴别无网私聊与黑胶电台同听、浮世挚友动态与候机游戏工坊。">
   <meta property="og:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="小黑旅 — 勇气很大，世界很小">
-  <meta name="twitter:description" content="15 台 3D LUT 胶片与电影相机 · 半格双拼 · 离线认路路书 · 旅伴共同账本 · 候机离线直连游戏工坊。">
+  <meta name="twitter:description" content="灵光 16 卷胶片相机 · 伊甸园 AI 路书 · 乌托邦离线认路 · 方舟 AA 与 180° 翻译 · 巴别无网私聊与黑胶电台 · 浮世动态 · 候机游戏工坊。">
   <meta name="twitter:image" content="https://ygq7913.github.io/assets/og-cover.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1738,17 +1738,1018 @@
       transform: translateX(-50%) translateY(0);
     }
 
+
+    /* ================= V2 PANORAMA EDITORIAL ADDITIONS ================= */
+    .topbar-shell {
+      position: sticky;
+      top: 0;
+      padding: 12px 16px 0;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .topbar {
+      width: min(1220px, 100%);
+    }
+    .hero {
+      padding: 20px 0 32px;
+    }
+    section[id], article[id] {
+      scroll-margin-top: 86px;
+    }
+    .nav-links {
+      gap: 2px;
+    }
+    .nav-links a {
+      font-size: 13px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .camera-print-img {
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .chapter-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .chapter-eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+    .chapter-eyebrow.blue { color: var(--blue); }
+    .chapter-eyebrow.blue::before { background: var(--blue); }
+
+    .paper-band {
+      background: var(--night);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 76px 0;
+    }
+
+    /* 6-Pillar Pantheon Index Strip */
+    .pillars-strip-wrap {
+      padding: 0 0 32px;
+    }
+    .pillars-strip-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pillar-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 15px 14px 14px;
+      background: var(--paper-hi);
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 200ms var(--ease-spring), box-shadow 200ms, background 180ms;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 5px 7px 0 var(--ink);
+      background: #fff;
+    }
+    .pillar-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pillar-totem {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+    .pillar-totem svg { width: 20px; height: 20px; }
+    .pillar-card:hover .pillar-totem {
+      background: var(--ink);
+      color: var(--paper-hi);
+    }
+    .pillar-card.accent-red:hover .pillar-totem { background: var(--red); color: #fff; }
+    .pillar-card.accent-blue:hover .pillar-totem { background: var(--blue); color: #fff; }
+    .pillar-card.accent-ochre:hover .pillar-totem { background: var(--ochre); color: var(--ink); }
+    .pillar-idx {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .pillar-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .pillar-en {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-top: -5px;
+    }
+    .pillar-brief {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+
+    /* Camera Lab 16-body balanced 4x4 tabs + compact hardware bar */
+    .camera-brand-tabs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .camera-brand-tab.featured-aura {
+      border-color: var(--red);
+      color: var(--red);
+      background: #fff6f4;
+    }
+    .camera-brand-tab.featured-aura.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .camera-specs-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cam-hw-pill {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: var(--paper-hi);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 rgba(20, 20, 17, 0.85);
+    }
+    .cam-hw-pill .hw-k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.06em;
+    }
+    .cam-hw-pill strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 900;
+      margin: 3px 0 3px;
+    }
+    .cam-hw-pill p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    /* ================= CHAPTER 02: EDEN & UTOPIA ================= */
+    .duo-stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+    .editorial-module {
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: var(--paper-hi);
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mod-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .mod-badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+    .mod-badge-row.blue { color: var(--blue); }
+    .mod-totem-chip {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .mod-totem-chip svg { width: 22px; height: 22px; }
+    .mod-title {
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 2.1vw, 26px);
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.24;
+    }
+    .mod-lead {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* Eden 4-Tab Workbench */
+    .eden-wb-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+    }
+    .eden-wb-tab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 10px;
+      transition: all 160ms;
+    }
+    .eden-wb-tab.active {
+      background: var(--ink);
+      color: var(--paper-hi);
+    }
+    .eden-wb-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .eden-slot-card {
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1.5px solid rgba(20, 20, 17, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 180ms, transform 180ms;
+    }
+    .eden-slot-card.highlighted {
+      border-color: var(--red);
+      background: #fff9f7;
+    }
+    .eden-slot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .eden-slot-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .eden-slot-lock {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.18);
+      color: var(--ink);
+    }
+    .eden-slot-card strong {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .eden-slot-card p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .eden-wb-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .ink-action-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-size: 12.5px;
+      font-weight: 800;
+      transition: transform 160ms var(--ease-spring), background 160ms;
+    }
+    .ink-action-btn:hover { background: var(--red); transform: translateY(-1px); }
+    .ink-action-btn.alt {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .ink-action-btn.alt:hover { background: var(--ochre); }
+    .feature-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .feature-pill-row span {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid rgba(20, 20, 17, 0.16);
+      color: var(--ink);
+    }
+
+    /* Utopia Editorial Photo + Interactive Stamp + Signboard */
+    .utopia-stop-tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .utopia-stop-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(20, 20, 17, 0.24);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .utopia-stop-tab.active {
+      background: var(--ink);
+      color: var(--paper-hi);
+      border-color: var(--ink);
+    }
+    .utopia-photo-stage {
+      position: relative;
+      border-radius: 16px;
+      border: 1.5px solid var(--ink);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #1a1917;
+    }
+    .utopia-photo-stage img.utopia-hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 360ms var(--ease-out);
+    }
+    .utopia-photo-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(20, 20, 17, 0.82);
+      color: #fbf8f0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .utopia-stamp-seal {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      width: 82px;
+      height: 82px;
+      pointer-events: none;
+      background: #d92d20;
+      -webkit-mask-image: url('./assets/checkin-seal.webp');
+      mask-image: url('./assets/checkin-seal.webp');
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transform: scale(1.6) rotate(-18deg);
+      transition: opacity 220ms ease, transform 300ms var(--ease-spring);
+    }
+    .utopia-stamp-seal.stamped {
+      opacity: 0.92;
+      transform: scale(1) rotate(-9deg);
+    }
+    .utopia-sign-card {
+      position: relative;
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: var(--paper);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .utopia-sign-local {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      line-height: 1.25;
+      padding-right: 84px;
+    }
+    .utopia-sign-walk {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .utopia-backup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(20, 20, 17, 0.22);
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    /* ================= CHAPTER 03: ARK CONSOLE ================= */
+    .ark-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .ark-card {
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      background: var(--paper-hi);
+      padding: 22px;
+      box-shadow: 5px 5px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ark-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.08em;
+    }
+    .ark-card h3 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 900;
+      margin: -6px 0 0;
+      line-height: 1.25;
+    }
+    .ark-card-sub {
+      margin: -4px 0 0;
+      font-size: 12.8px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .ark-ledger-display {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+    }
+    .ark-ledger-num {
+      font-family: var(--font-mono);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+    .ark-mini-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ark-mini-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 17, 0.25);
+      background: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      transition: all 150ms;
+    }
+    .ark-mini-pill:hover, .ark-mini-pill.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .ark-trans-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ark-trans-pane {
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 92px;
+      justify-content: space-between;
+    }
+    .ark-trans-pane.foreign {
+      background: var(--ink);
+      color: var(--paper-hi);
+    }
+    .ark-trans-pane.foreign .ark-trans-text {
+      transition: transform 300ms var(--ease-spring);
+      transform-origin: center;
+    }
+    .ark-trans-pane.foreign .ark-trans-text.flipped {
+      transform: rotate(180deg);
+    }
+    .ark-settle-note {
+      margin-top: auto;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--paper);
+      border: 1.5px dashed rgba(20, 20, 17, 0.28);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+    .ark-settle-note strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+    .ark-trans-pane.native {
+      background: #fff;
+      color: var(--ink);
+    }
+    .ark-trans-text {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.38;
+    }
+    .ark-check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .ark-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(20, 20, 17, 0.16);
+      background: var(--paper);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: left;
+      color: var(--ink);
+      width: 100%;
+    }
+    .ark-check-item.done {
+      background: #fff;
+      border-color: var(--ink);
+    }
+    .ark-check-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--ink);
+      display: inline-grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex: none;
+      background: #fff;
+    }
+    .ark-check-item.done .ark-check-box {
+      background: var(--ink);
+      color: var(--ochre);
+    }
+    .ark-emergency-strip {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: #fff4f2;
+      border: 1.5px solid var(--red);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .ark-emergency-strip strong {
+      display: block;
+      color: var(--red);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+    .lang-five-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .lang-five-row span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--paper-hi);
+    }
+
+    /* ================= CHAPTER 04: BABEL, DONKEY FM RADIO & UKIYO ================= */
+    .babel-radio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+    .radio-turntable-card {
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: #121214;
+      color: #fbf8f0;
+      transition: background 260ms ease, color 260ms ease;
+    }
+    .radio-turntable-card.light-mode {
+      background: #f8f4ea;
+      color: var(--ink);
+    }
+    .radio-turntable-card.aod-mode {
+      background: #000000;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .radio-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .radio-onair-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .radio-turntable-card.light-mode .radio-onair-pill {
+      background: rgba(20, 20, 17, 0.06);
+      border-color: rgba(20, 20, 17, 0.18);
+    }
+    .radio-onair-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2bd576;
+      box-shadow: 0 0 10px rgba(43, 213, 118, 0.7);
+      animation: pulse-dot 1.8s infinite;
+    }
+    .radio-mode-tabs {
+      display: inline-flex;
+      gap: 5px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .radio-turntable-card.light-mode .radio-mode-tabs {
+      background: var(--paper-deep);
+      border-color: rgba(20, 20, 17, 0.2);
+    }
+    .radio-mode-btn {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      opacity: 0.7;
+    }
+    .radio-mode-btn.active {
+      background: var(--red);
+      color: #fff;
+      opacity: 1;
+    }
+    .radio-stage-body {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      flex: 1;
+    }
+    .vinyl-platter {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+    .vinyl-aod-ring {
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      opacity: 0;
+      transition: opacity 280ms;
+    }
+    .radio-turntable-card.aod-mode .vinyl-aod-ring {
+      opacity: 1;
+      animation: aod-breathe 3.6s ease-in-out infinite;
+    }
+    @keyframes aod-breathe {
+      0%, 100% { transform: scale(0.97); opacity: 0.22; }
+      50% { transform: scale(1.04); opacity: 0.65; }
+    }
+    .vinyl-disc-img {
+      width: 214px;
+      height: 214px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.65);
+      animation: spin-vinyl 9s linear infinite;
+      transition: filter 280ms ease, opacity 280ms ease, box-shadow 260ms ease;
+    }
+    .radio-turntable-card.light-mode .vinyl-disc-img {
+      box-shadow: 0 10px 24px rgba(20, 20, 17, 0.16), 0 0 0 1px rgba(20, 20, 17, 0.14);
+    }
+    .vinyl-disc-img.paused {
+      animation-play-state: paused;
+    }
+    .radio-turntable-card.aod-mode .vinyl-disc-img {
+      filter: brightness(0.45) contrast(1.1);
+    }
+    @keyframes spin-vinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .radio-info-col h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 1.85vw, 23px);
+      font-weight: 900;
+      margin: 0 0 8px;
+      line-height: 1.24;
+    }
+    .radio-info-col p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.62;
+      opacity: 0.78;
+    }
+    .radio-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .radio-spec-box {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .radio-turntable-card.light-mode .radio-spec-box {
+      background: var(--paper);
+      border-color: rgba(20, 20, 17, 0.14);
+    }
+    .radio-spec-box strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+    .radio-spin-btn {
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: var(--red);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .radio-turntable-card.light-mode .radio-spin-btn {
+      border-color: var(--ink);
+    }
+
+    /* Babel Chat Showcase Card */
+    .babel-chat-stage {
+      border: 1.5px solid var(--ink);
+      border-radius: 16px;
+      background: var(--paper);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .babel-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(20, 20, 17, 0.14);
+    }
+    .babel-toggle-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--ochre);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .babel-toggle-btn.cloud {
+      background: var(--blue);
+      color: #fff;
+    }
+    .babel-radio-invite {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #141416;
+      color: #fbf8f0;
+      border: 1.5px solid var(--ink);
+    }
+    .babel-radio-invite img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: none;
+    }
+    .babel-sticker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .babel-sticker-chip {
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1.5px dashed rgba(20, 20, 17, 0.32);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Ukiyo Private Friends-Only Editorial Strip */
+    .ukiyo-strip-card {
+      margin-top: 26px;
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      background: var(--paper-hi);
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .ukiyo-contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ukiyo-frame {
+      background: #141416;
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: #fbf8f0;
+    }
+    .ukiyo-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #0c0c0d;
+    }
+    .ukiyo-frame-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .ukiyo-frame-meta strong {
+      color: var(--ochre);
+    }
+
+    /* World tab colors for new pantheon keys */
+    .world-tab[data-world="ark"].active .world-icon-box { background: var(--blue); color: #fff; }
+    .world-tab[data-world="eden"].active .world-icon-box { background: var(--ochre); color: var(--ink); }
+    .world-tab[data-world="ukiyo"].active .world-icon-box { background: var(--ink); color: #fff; }
+    .world-tab[data-world="utopia"].active .world-icon-box { background: var(--red); color: #fff; }
+    .world-tab[data-world="babel"].active .world-icon-box { background: var(--red); color: #fff; }
+    .world-icon-box svg { width: 22px; height: 22px; }
+
     /* ================= RESPONSIVE ================= */
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .pillars-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .camera-specs-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ark-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 960px) {
       .hero-grid,
       .worlds-grid,
       .camera-lab-grid,
       .camera-darkroom-mat,
+      .duo-stage-grid,
+      .babel-radio-grid,
+      .ukiyo-strip-card,
       .arcade-grid,
       .arcade-roster-bar,
       .boarding-pass {
         grid-template-columns: 1fr;
       }
+      .radio-stage-body {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .radio-spec-grid { text-align: left; }
       .arcade-fighters-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
@@ -1776,17 +2777,30 @@
       .brand-build { display: none; }
       .nav-cta { padding: 8px 12px; font-size: 12.5px; }
       .lang-toggle { padding: 6px 9px; font-size: 11px; }
-      .hero { padding: 18px 0 36px; }
+      .hero { padding: 24px 0 28px; }
       .hero-wordmark { width: clamp(160px, 50vw, 210px); }
-      .hero-headline { font-size: 27px; }
+      .hero-headline { font-size: 26px; }
+      .sec-title { font-size: clamp(23px, 6.1vw, 29px); }
+      .hero-film-badge { left: 2px; top: 2px; padding: 5px 9px; }
+      .hero-film-badge .film-label { font-size: 12.5px; }
+      .hero-sticker-tag { right: 2px; top: 46px; font-size: 10.5px; padding: 4px 9px; }
+      .pillars-strip-label { font-size: 10.5px; }
+      .pillars-strip-label span:last-child { white-space: nowrap; flex-shrink: 0; }
       .hero-actions { flex-direction: column; }
       .btn-primary, .btn-secondary { justify-content: center; width: 100%; }
-      .marquee-viewport { padding: 8px 0 44px; }
+      .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .camera-specs-strip { grid-template-columns: 1fr; }
+      .eden-wb-actions { grid-template-columns: 1fr; }
+      .radio-spec-grid { grid-template-columns: 1fr; }
+      .ukiyo-contact-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .ukiyo-frame { padding: 5px; }
+      .marquee-viewport { padding: 8px 0 40px; }
       .marquee-item { font-size: 15px; }
+      .paper-band { padding: 52px 0; }
       .world-tab { padding: 14px 14px; }
       .world-tab-tag { display: none; }
       .iphone { height: 560px; }
-      .camera-brand-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .camera-brand-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .camera-print-wrap { min-height: 360px; }
       .camera-print-img { max-height: 390px; }
     }
@@ -1809,10 +2823,13 @@
         <span class="brand-build" id="navBuildTag">v1.20.326</span>
       </a>
       <div class="nav-links">
-        <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
-        <a href="#worlds" data-i18n="nav_worlds">五座世界</a>
-        <a href="#arcade" data-i18n="nav_arcade">候机游戏工坊</a>
-        <a href="#download" data-i18n="nav_download">登机口 & 日志</a>
+        <a href="#pillars" data-i18n="nav_pillars">六大版图</a>
+        <a href="#camera-lab" data-i18n="nav_camera">灵光相机</a>
+        <a href="#utopia-eden" data-i18n="nav_utopia_eden">伊甸园 · 乌托邦</a>
+        <a href="#ark" data-i18n="nav_ark">方舟总控</a>
+        <a href="#babel-radio" data-i18n="nav_babel">巴别 · 电台</a>
+        <a href="#arcade" data-i18n="nav_arcade">候机游戏</a>
+        <a href="#download" data-i18n="nav_download">登机口</a>
       </div>
       <div class="nav-right">
         <button class="lang-toggle" id="langToggleBtn" type="button" aria-label="Switch language">EN</button>
@@ -1849,10 +2866,10 @@
         </div>
 
         <h2 class="hero-headline" id="heroHeadline">
-          把十五台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。
+          一座装进口袋的<span class="hl-red">私密旅伴宇宙</span>，<br>从<span class="hl-pill">灵光暗房</span>到离线同游。
         </h2>
         <p class="hero-copy" data-i18n="hero_copy">
-          别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 15 台实测 3D LUT 胶片与电影相机（带 CineStill 800T 物理红晕、实扫撕拉片相纸与半格双拼）、独立「小黑旅电台」后台锁屏黑胶同听（异地公网与飞机离线近场双模）、离线逐站认路牌、多币种共同账本，还有等车时随手离线近场直连开黑的羽毛球和汪汪连连看。
+          把结伴自由行真正需要的一切放进同一台 iPhone：<strong>灵光相机</strong> 16 卷 3D LUT 胶片与 4K ARRI 电影色、<strong>伊甸园</strong> AI 4 栏工作台、<strong>乌托邦</strong>离线实名认路牌、<strong>方舟</strong>拼好饭多币种 AA 与 180° 离线语音翻译、<strong>巴别</strong>飞行模式无网私聊与 Donkey FM 锁屏黑胶同听，还有<strong>浮世</strong>挚友胶片墙与候机游戏工坊。
         </p>
 
         <div class="hero-actions">
@@ -1860,9 +2877,9 @@
             <span data-i18n="hero_cta1">领取登机牌 · 下载 iOS 版</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="btn-secondary" href="https://ygq7913.github.io/games/" target="_blank" rel="noopener">
-            <span data-i18n="hero_cta2">网页直接试玩小游戏</span>
-            <span aria-hidden="true">↗</span>
+          <a class="btn-secondary" href="#pillars">
+            <span data-i18n="hero_cta2">浏览六大核心版图</span>
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
 
@@ -1888,11 +2905,11 @@
       <!-- Hero Right: Risograph Donkey + Draggable 3D Globe + Film Camera Tag -->
       <div class="hero-stage">
         <div class="hero-art-wrap">
-          <a class="hero-film-badge" href="#camera-lab" title="进入十二台品牌胶片暗房试拍">
-            <span class="film-kicker">12 BODIES · 3D LUT</span>
-            <span class="film-label">十二台胶片相机 ↓</span>
+          <a class="hero-film-badge" href="#camera-lab" title="进入灵光相机 16 卷胶片暗房试拍">
+            <span class="film-kicker">16 STOCKS · AURA 400</span>
+            <span class="film-label">灵光相机 · 16 卷 ↓</span>
           </a>
-          <div class="hero-sticker-tag">iOS 原生 120Hz · 全离线可用</div>
+          <div class="hero-sticker-tag">iOS 原生 120Hz · 五国语言 · 全离线</div>
           <img class="hero-art" src="./assets/hero-donkey.webp" alt="戴墨镜的小黑驴从贴满贴纸的复古行李箱里探头，装着地球仪、登机牌、拉面与羽毛球拍">
           <div class="globe-floating">
             <canvas class="globe-canvas" id="heroGlobe" width="372" height="372" aria-label="可拖拽旋转的三维地球仪"></canvas>
@@ -1906,100 +2923,175 @@
     </div>
   </header>
 
+  <!-- 6-PILLAR PANTHEON TOTEM INDEX STRIP -->
+  <section class="pillars-strip-wrap" id="pillars" aria-label="小黑旅六大核心版图导航">
+    <div class="wrap">
+      <div class="pillars-strip-label">
+        <span data-i18n="pillars_kicker">DONKEY PANTHEON · 6 PILLARS IN ONE NATIVE APP</span>
+        <span data-i18n="pillars_hint">点图腾直达 ↓</span>
+      </div>
+      <div class="pillars-grid">
+        <a class="pillar-card accent-red" href="#camera-lab">
+          <div class="pillar-card-top">
+            <span class="pillar-totem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.8 5.2A10.5 10.5 0 1 0 23.6 9.8"/><circle cx="22.0" cy="7.25" r="1.4" fill="currentColor" stroke="none"/><path d="M14 8.2c.68 3.6 2.2 5.12 5.8 5.8-3.6.68-5.12 2.2-5.8 5.8-.68-3.6-2.2-5.12-5.8-5.8 3.6-.68 5.12-2.2 5.8-5.8Z" stroke-width="1.65"/></svg></span>
+            <span class="pillar-idx">01</span>
+          </div>
+          <div class="pillar-name" data-i18n="p_aura_name">灵光相机</div>
+          <div class="pillar-en">AURA CAMERA</div>
+          <p class="pillar-brief" data-i18n="p_aura_brief">16 卷 3D LUT、灵光 400、48MP 超清、4K ARRI 视频与锁屏直拍</p>
+        </a>
+
+        <a class="pillar-card accent-ochre" href="#utopia-eden">
+          <div class="pillar-card-top">
+            <span class="pillar-totem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c-3.5 0-4.2-1.7-6.9-.8-2.6.9-4 3.5-3.6 6.6.5 4 3.2 9 6.5 9 1.7 0 2.5-1.2 4-1.2s2.3 1.2 4 1.2c3.3 0 6-5 6.5-9 .4-3.1-1-5.7-3.6-6.6-2.7-.9-3.4.8-6.9.8Z"/><path d="M14 10c-.2-2.3-1-4-2.5-5.4M13.7 7.4c.8-3 3-4.5 6.3-4.5-.9 3.2-3.1 4.8-6.3 4.5Z"/></svg></span>
+            <span class="pillar-idx">02</span>
+          </div>
+          <div class="pillar-name" data-i18n="p_eden_name">伊甸园</div>
+          <div class="pillar-en">EDEN AI</div>
+          <p class="pillar-brief" data-i18n="p_eden_brief">SSE 流式 AI 策展、4 栏行程工作台、0ms 单站换餐与种草店一键并入</p>
+        </a>
+
+        <a class="pillar-card accent-red" href="#utopia-eden">
+          <div class="pillar-card-top">
+            <span class="pillar-totem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11.4c2-1.4 3.5-1.2 4.6.2l2.2.8-2.4 1.4c-.8 4.8-4.6 7.5-9 7.5-2 0-3.7-.4-5.1-1.2L5 23.2 2.4 21l3.7-4.1c-2.6-2.1-3.7-5-3.8-7.8 2.2 1.5 4.7 2.5 7.5 3.1-2.1-2.5-3.2-5.6-3-8.7 4.6 1.5 8.1 4.4 10 8.6.7-.2 1.4-.5 2.2-.7Z"/><path d="M9.8 12.2c1.4 1.7 3.1 2.8 5 3.1" stroke-width="1.8"/><circle cx="21.5" cy="12.5" r=".75" fill="currentColor" stroke="none"/></svg></span>
+            <span class="pillar-idx">03</span>
+          </div>
+          <div class="pillar-name" data-i18n="p_utopia_name">乌托邦</div>
+          <div class="pillar-en">UTOPIA</div>
+          <p class="pillar-brief" data-i18n="p_utopia_brief">3D 地球仪直飞、离线实名真店路书、大字原文认路牌与手刻油墨打卡章</p>
+        </a>
+
+        <a class="pillar-card accent-blue" href="#ark">
+          <div class="pillar-card-top">
+            <span class="pillar-totem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.2A8.8 8.8 0 0 1 22.8 12.2"/><path d="M14 7.7c.42 2.05 1.03 2.66 3.08 3.08-2.05.42-2.66 1.03-3.08 3.08-.42-2.05-1.03-2.66-3.08-3.08 2.05-.42 2.66-1.03 3.08-3.08Z" fill="currentColor" stroke="none"/><path d="M2.7 15.2c3.5 2.65 7.25 4 11.3 4s7.8-1.35 11.3-4C23.4 21.3 19.2 25 14 25S4.6 21.3 2.7 15.2Z"/></svg></span>
+            <span class="pillar-idx">04</span>
+          </div>
+          <div class="pillar-name" data-i18n="p_ark_name">方舟</div>
+          <div class="pillar-en">THE ARK</div>
+          <p class="pillar-brief" data-i18n="p_ark_brief">拼好饭多币种 AA 账本、180° 面对面离线语音翻译、应急手指卡与五语种</p>
+        </a>
+
+        <a class="pillar-card accent-red" href="#babel-radio">
+          <div class="pillar-card-top">
+            <span class="pillar-totem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 1.9c.38 1.6.92 2.12 2.5 2.5-1.58.38-2.12.92-2.5 2.5-.38-1.58-.92-2.12-2.5-2.5 1.58-.38 2.12-.9 2.5-2.5Z" stroke-width="1.55"/><path d="M5.4 23.8c2.9 1.1 5.8 1.5 8.6 1.5s5.7-.4 8.6-1.5l-.8-5.8c-.1-.8-.6-1.2-1.4-1.4"/><path d="M5.4 23.8l.7-3.2c5.4.1 11.4-.9 15.7-3.2"/><path d="M7.6 19.6l.8-4.1c4.4-.1 9.0-1.1 12.2-3.0l.5 4.2"/><path d="M9.9 14.7l.7-3.9c3.0-.1 5.8-.9 7.8-2.2l.5 3.6"/><path d="M10.8 10.6c1.2-.8 2.8-1.3 4.5-1.4"/></svg></span>
+            <span class="pillar-idx">05</span>
+          </div>
+          <div class="pillar-name" data-i18n="p_babel_name">巴别 · 电台</div>
+          <div class="pillar-en">BABEL &amp; FM</div>
+          <p class="pillar-brief" data-i18n="p_babel_brief">公网+飞行模式 AWDL 无网私聊、聊天内 Donkey FM 黑胶同听与自制贴纸</p>
+        </a>
+
+        <a class="pillar-card" href="#babel-ukiyo">
+          <div class="pillar-card-top">
+            <span class="pillar-totem" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="20.6" cy="6.1" r="2.65" fill="currentColor" stroke="none"/><path d="M2.6 18.7c2.9-.1 4.6-2.5 6.4-5.1 1.9-2.7 4.4-3.8 6.8-2.8 1.5.6 2.3 1.9 1.9 3.3-.9-1.1-2.5-1.4-3.8-.6-1.9 1.1-2.7 3.7-1.8 6.1.8 2.3 3.1 3.9 5.9 3.9"/><path d="M16.1 13.7c-1.8 1.3-1.9 3.8-.2 5.3 1.9 1.7 5.2 1.8 8.7-.1"/></svg></span>
+            <span class="pillar-idx">06</span>
+          </div>
+          <div class="pillar-name" data-i18n="p_ukiyo_name">浮世 · 工坊</div>
+          <div class="pillar-en">UKIYO &amp; ARCADE</div>
+          <p class="pillar-brief" data-i18n="p_ukiyo_brief">纯黑白挚友胶片动态流、原比例实况大图、热装小游戏与 6 款旅伴桌游</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- TILTED MARQUEE -->
   <div class="marquee-viewport" aria-hidden="true">
-  <div class="marquee-band">
-    <div class="marquee-track">
-      <div class="marquee-item">
-        <span>15 台实测 3D LUT 胶片与电影相机</span><i class="marquee-diamond"></i>
-        <span>半格双拼 · 物理红晕 · 实扫撕拉相纸</span><i class="marquee-diamond gold"></i>
-        <span>面对面 180° 离线语音翻译</span><i class="marquee-diamond blue"></i>
-        <span>飞机无网近场局域网私聊</span><i class="marquee-diamond"></i>
-        <span>伊甸园 AI 单站锁定局部换餐</span><i class="marquee-diamond gold"></i>
-        <span>6 角色羽毛球 & 24 萌犬连连看</span><i class="marquee-diamond blue"></i>
-        <span>iOS 26 原生液态玻璃交互</span><i class="marquee-diamond"></i>
-      </div>
-      <div class="marquee-item">
-        <span>15 台实测 3D LUT 胶片与电影相机</span><i class="marquee-diamond"></i>
-        <span>半格双拼 · 物理红晕 · 实扫撕拉相纸</span><i class="marquee-diamond gold"></i>
-        <span>面对面 180° 离线语音翻译</span><i class="marquee-diamond blue"></i>
-        <span>飞机无网近场局域网私聊</span><i class="marquee-diamond"></i>
-        <span>伊甸园 AI 单站锁定局部换餐</span><i class="marquee-diamond gold"></i>
-        <span>6 角色羽毛球 & 24 萌犬连连看</span><i class="marquee-diamond blue"></i>
-        <span>iOS 26 原生液态玻璃交互</span><i class="marquee-diamond"></i>
+    <div class="marquee-band">
+      <div class="marquee-track">
+        <div class="marquee-item">
+          <span>灵光相机 · 16 卷 3D LUT + 48MP + 4K ARRI 视频</span><i class="marquee-diamond"></i>
+          <span>伊甸园 · SSE 流式 AI 4 栏工作台 &amp; 0ms 单换备选</span><i class="marquee-diamond gold"></i>
+          <span>乌托邦 · 离线实名路书 &amp; 原文认路牌 &amp; 手刻打卡章</span><i class="marquee-diamond blue"></i>
+          <span>方舟 · 拼好饭多币种 AA &amp; 180° 离线语音翻译</span><i class="marquee-diamond"></i>
+          <span>巴别 &amp; Donkey FM · 飞机无网 AWDL 私聊 &amp; 锁屏黑胶同听</span><i class="marquee-diamond gold"></i>
+          <span>浮世 · 挚友私密胶片墙 &amp; 120Hz 原比例实况</span><i class="marquee-diamond blue"></i>
+          <span>候机游戏工坊 · 6 球手羽毛球 &amp; 24 萌犬连连看 &amp; 6 款桌游</span><i class="marquee-diamond"></i>
+        </div>
+        <div class="marquee-item">
+          <span>灵光相机 · 16 卷 3D LUT + 48MP + 4K ARRI 视频</span><i class="marquee-diamond"></i>
+          <span>伊甸园 · SSE 流式 AI 4 栏工作台 &amp; 0ms 单换备选</span><i class="marquee-diamond gold"></i>
+          <span>乌托邦 · 离线实名路书 &amp; 原文认路牌 &amp; 手刻打卡章</span><i class="marquee-diamond blue"></i>
+          <span>方舟 · 拼好饭多币种 AA &amp; 180° 离线语音翻译</span><i class="marquee-diamond"></i>
+          <span>巴别 &amp; Donkey FM · 飞机无网 AWDL 私聊 &amp; 锁屏黑胶同听</span><i class="marquee-diamond gold"></i>
+          <span>浮世 · 挚友私密胶片墙 &amp; 120Hz 原比例实况</span><i class="marquee-diamond blue"></i>
+          <span>候机游戏工坊 · 6 球手羽毛球 &amp; 24 萌犬连连看 &amp; 6 款桌游</span><i class="marquee-diamond"></i>
+        </div>
       </div>
     </div>
   </div>
-  </div>
 
-  <!-- INTERACTIVE 7-BRAND FILM CAMERA DARKROOM (FIRST CORE SECTION!) -->
+  <!-- CHAPTER 01: AURA FILM CAMERA DARKROOM (16 STOCKS + 48MP + 4K ARRI + MANUAL WB + LOCK SCREEN) -->
   <section class="camera-lab-section" id="camera-lab">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title" id="cameraSecTitle">把十五台经典相机，<br>装进你的 iPhone 随手拍。</h2>
-        <p class="sec-desc" data-i18n="camera_sec_desc">内置 15 套真机实测与官方固件 3D LUT 胶片色彩、CineStill 800T 物理红晕、实扫撕拉相纸与半格双拼，搭配一机一专属线性马达快门震感与 48kHz 快门声。点右侧机种直接对比影调、试听快门声。</p>
+        <div>
+          <div class="chapter-eyebrow">CHAPTER 01 · AURA CAMERA · 16 STOCKS</div>
+          <h2 class="sec-title" id="cameraSecTitle">灵光相机：16 卷胶片暗房，<br>与 4K ARRI 电影直出。</h2>
+        </div>
+        <p class="sec-desc" data-i18n="camera_sec_desc">内置 16 卷 16-bit 3D LUT（含原创物理负片「灵光 400」、CineStill 800T 物理红晕、实扫撕拉片相纸与 LUMIX S9 三色），支持 24MP 融合 / 48MP 超清直出、4K 60fps 无水印 ARRI 视频与 2500K–9500K 真机硬件白平衡。</p>
       </div>
 
       <div class="camera-lab-grid">
         <div class="camera-editorial-card">
           <div>
-            <div class="camera-kicker">FILM CAMERA · 15 BODIES</div>
-            <h3 class="camera-editorial-title" data-i18n="camera_card_title">不只是滤镜，是一整套相机手感</h3>
-            <p class="camera-editorial-lead" data-i18n="camera_card_lead">无需先打开「发动态」，从首页左上角随时抓拍；原生液态玻璃取景、无打断连拍入卷，随时回暗房无损换机重印。</p>
+            <div class="camera-kicker">AURA · PHOTO + 4K ARRI VIDEO</div>
+            <h3 class="camera-editorial-title" data-i18n="camera_card_title">从锁屏底角一按直拍，整套物理光学与暗房手感</h3>
+            <p class="camera-editorial-lead" data-i18n="camera_card_lead">支持替换 iOS 锁屏快捷按键直接跳过开屏秒启取景；无打断连拍入底片卷，随时回暗房无损换卷、换 9 款实扫相框重印。</p>
           </div>
 
           <div class="camera-feature-list">
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>01 · 12 套 16-bit 防断层 3D LUT</strong>
+                <strong>01 · 16 卷 16-bit 3D LUT + 原创「灵光 400」</strong>
                 <span class="camera-feature-tag">Metal 60fps</span>
               </div>
-              <p>富士 FXN R / CN / 撕拉片 FP-100C · 奥巴蓝 · 佳能 5D · 理光 GR IV · 徕卡 Q3 · 哈苏 X2D II · CineStill 800T 物理红晕 · 柯达 Portra 400 / Gold 200 · 适马 fp 青橙。</p>
+              <p>含原创物理负片「灵光 400（H-D + C-41 DIR + RA-4）」、富士 FXN R / CN / 撕拉片 FP-100C、奥巴蓝、佳能 5D、理光 GR IV、徕卡 Q3、哈苏 X2D II、CineStill 800T、柯达 Portra 400 / Gold 200、适马 fp 与松下 S9 三色。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>02 · 半格双拼 & 物理光学特质</strong>
-                <span class="camera-feature-tag">60Hz 丝滑变焦</span>
+                <strong>02 · 默认 24MP 融合 &amp; 独立镜头真 48MP 超清</strong>
+                <span class="camera-feature-tag">8064×6048</span>
               </div>
-              <p>全新 35mm 半格双拼实时分屏构图，原生 13–100mm+ 物理镜头屏蔽微距乱跳；内置黑柔、星芒、鱼眼、色差、Flash C 彩闪、ND 慢门与双重曝光。</p>
+              <p>默认启用苹果 2400 万融合像素兼顾 Live Photo 与 Photonic Engine；开启 48MP 超清自动切换独立物理镜头直出 48.8MP，全系滤镜颗粒与星芒等比缩放 1:1 一致。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>03 · 一机一机械快门震感 & 音效</strong>
+                <strong>03 · 4K 60fps 无水印 ARRI 阿莱自然电影视频</strong>
+                <span class="camera-feature-tag">HEVC 硬编</span>
+              </div>
+              <p>基于 ARRI LogC3 → Classic 709 精校 33³ 电影 LUT，顶栏一键直点切 <code>ARRI / 原视频</code>、<code>1080P / 4K</code>、<code>60 / 30fps</code>，零误加照片水印，照片 ↔ 视频原生毛玻璃防跳焦。</p>
+            </div>
+            <div class="camera-feature-item">
+              <div class="camera-feature-head">
+                <strong>04 · 2500K–9500K 硬件白平衡 + 半格双拼</strong>
                 <span class="camera-feature-tag">CoreHaptics</span>
               </div>
-              <p>毫秒级马达模拟：理光零迟滞微弹、佳能 5D 三段大反光板、FP-100C Copal 镜间沉击、CineStill 钛帘双脆响，搭配 15 份 48kHz 物理建模快门声。</p>
+              <p>真机硬件色温刻度尺（首次展开读回实时色温零跳色，拍照/视频双支持）；叠加黑柔、星芒、鱼眼、双重曝光、35mm 半格双拼与 16 份 48kHz 机械快门声。</p>
             </div>
             <div class="camera-feature-item">
               <div class="camera-feature-head">
-                <strong>04 · 官方原厂水印 & 实扫撕拉相纸</strong>
-                <span class="camera-feature-tag">真实 EXIF</span>
+                <strong>05 · 9 款实扫暗房水印 &amp; 锁屏一键直达</strong>
+                <span class="camera-feature-tag">iOS 18+ 锁屏</span>
               </div>
-              <p>实装 Leica 红标、Canon、Fujifilm、Olympus、Ricoh、Hasselblad、Sigma、LUMIX 官方矢量标，以及 FP-100C 实扫化学药水渗边相纸、Kodak 经典标与 7 段石英日期管。</p>
-            </div>
-            <div class="camera-feature-item">
-              <div class="camera-feature-head">
-                <strong>05 · 无打断连拍底片卷 & 实况录像</strong>
-                <span class="camera-feature-tag">即拍即存相册</span>
-              </div>
-              <p>连拍与半格双拼自动落入暗房底片卷与系统相册，支持苹果相册同款横滑多选、无损二次调色换框，实况与 16:9 录像同步带实时 3D LUT 冲印。</p>
+              <p>含全新无齿孔「120 暗房片边」、实扫 FP-100C 化学渗边相纸、Leica/Hasselblad/LUMIX 等原厂矢量标；可放进锁屏左下/右下快捷按键与小组件秒启抓拍。</p>
             </div>
           </div>
         </div>
 
         <div class="camera-stage-card">
-          <div class="camera-brand-tabs" id="cameraBrandTabs" role="tablist" aria-label="选择 15 台品牌胶片相机">
+          <div class="camera-brand-tabs" id="cameraBrandTabs" role="tablist" aria-label="选择 16 卷胶片机身">
+            <button class="camera-brand-tab featured-aura active" data-cam="aura-400" type="button">★ 灵光 400</button>
+            <button class="camera-brand-tab" data-cam="leica-q3" type="button">徕卡 Q3</button>
+            <button class="camera-brand-tab" data-cam="hasselblad-x2d" type="button">哈苏 X2D</button>
             <button class="camera-brand-tab" data-cam="fuji-fxn" type="button">FXN R</button>
             <button class="camera-brand-tab" data-cam="fuji-cn" type="button">富士 CN</button>
-            <button class="camera-brand-tab" data-cam="olympus" type="button">奥林巴斯</button>
-            <button class="camera-brand-tab" data-cam="canon-5d" type="button">佳能 5D</button>
-            <button class="camera-brand-tab" data-cam="ricoh-gr" type="button">理光 GR</button>
-            <button class="camera-brand-tab active" data-cam="leica-q3" type="button">徕卡 Q3</button>
-            <button class="camera-brand-tab" data-cam="hasselblad-x2d" type="button">哈苏 X2D</button>
-            <button class="camera-brand-tab" data-cam="cinestill-800t" type="button">800T 红晕</button>
             <button class="camera-brand-tab" data-cam="fuji-fp100c" type="button">撕拉片</button>
+            <button class="camera-brand-tab" data-cam="cinestill-800t" type="button">800T 红晕</button>
             <button class="camera-brand-tab" data-cam="kodak-portra400" type="button">Portra 400</button>
             <button class="camera-brand-tab" data-cam="kodak-gold200" type="button">Gold 200</button>
+            <button class="camera-brand-tab" data-cam="ricoh-gr" type="button">理光 GR</button>
+            <button class="camera-brand-tab" data-cam="canon-5d" type="button">佳能 5D</button>
+            <button class="camera-brand-tab" data-cam="olympus" type="button">奥林巴斯</button>
             <button class="camera-brand-tab" data-cam="sigma-fp" type="button">适马 fp</button>
             <button class="camera-brand-tab" data-cam="lumix-neo" type="button">松下 Neo</button>
             <button class="camera-brand-tab" data-cam="lumix-mono" type="button">松下黑白</button>
@@ -2008,125 +3100,490 @@
 
           <div class="camera-darkroom-mat">
             <div class="camera-print-wrap">
-              <img class="camera-print-img" id="cameraPrintImg" src="./assets/cam-sample-leica-q3.jpg?v=dog2" alt="徕卡 Q3 Slide 实测 3D LUT 与原厂白边水印样片">
+              <img class="camera-print-img" id="cameraPrintImg" src="./assets/cam-sample-aura-400.jpg" alt="灵光 400 原创物理负片 3D LUT 与 120 暗房片边样片">
             </div>
 
             <div class="camera-spec-panel">
-              <div class="camera-spec-code" id="camSpecCode">LEICA Q3 · SLIDE LOOK</div>
-              <h3 class="camera-spec-title" id="camSpecTitle">德味丝绒暗部与酒红发色</h3>
-              <p class="camera-spec-desc" id="camSpecDesc">源自开源 LeicaLab 16-bit 3D LUT。暗部深邃克制、暖红与肤色饱满润泽，成片自动套用 Leica FOTOS 原厂小红点白边水印。</p>
+              <div class="camera-spec-code" id="camSpecCode">AURA 400 · PHYSICAL NEGATIVE</div>
+              <h3 class="camera-spec-title" id="camSpecTitle">厚润暗房密度 · 120 片边</h3>
+              <p class="camera-spec-desc" id="camSpecDesc">基于公开摄影密度学（H-D 负片曲线 + C-41 DIR 染料层间抑制 + Beer-Lambert RA-4 印放响应）100% 独立烘焙的 33³ 16-bit 3D LUT。丝绒黑位配奶油高光滚降，默认套用无齿孔哑光「120 暗房片边」与微晕琥珀卷号。</p>
 
               <div class="camera-spec-rows">
-                <div class="camera-spec-row"><span>色彩内核</span><span id="camSpecLut">LeicaLab Q3 Slide · 17³ 3D LUT</span></div>
-                <div class="camera-spec-row"><span>机械震感</span><span id="camSpecHaptic">0ms → 46ms 德系黄铜阻尼双击</span></div>
-                <div class="camera-spec-row"><span>原厂水印</span><span id="camSpecMark">Leica FOTOS 矢量红标白边</span></div>
-                <div class="camera-spec-row"><span>标配镜头</span><span id="camSpecLens">28mm · f/1.7 硬件测光直出</span></div>
+                <div class="camera-spec-row"><span>色彩内核</span><span id="camSpecLut">Aura 400 H-D / C-41 / RA-4 · 33³ 16-bit LUT</span></div>
+                <div class="camera-spec-row"><span>机械震感</span><span id="camSpecHaptic">0ms → 34ms 中画幅 120 镜间快门沉稳双击</span></div>
+                <div class="camera-spec-row"><span>专属片边</span><span id="camSpecMark">120 暗房片边 · 哑光黑底 + 光学微晕琥珀卷号</span></div>
+                <div class="camera-spec-row"><span>标配镜头</span><span id="camSpecLens">35mm · 24MP 融合 / 48MP 超清 + 硬件白平衡</span></div>
               </div>
 
               <button class="camera-shutter-btn" id="cameraShutterBtn" type="button">
                 <span aria-hidden="true">▶</span>
-                <span id="cameraShutterLabel">按下徕卡快门 · 试听 48kHz 真实机械快门声</span>
+                <span id="cameraShutterLabel">按下灵光 400 快门 · 试听 48kHz 120 镜间快门声</span>
               </button>
             </div>
           </div>
 
           <div class="camera-stage-footnote">
-            <span data-i18n="camera_stage_tip">点选上方 15 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。</span>
-            <span style="font-family:var(--font-mono);font-weight:700;color:var(--ink);">IN-APP STANDALONE CAMERA</span>
+            <span data-i18n="camera_stage_tip">点选上方 16 卷胶片即可在网页直接对比真实 3D LUT 冲印样片、原厂/暗房片边与 48kHz 快门声。</span>
+            <span style="font-family:var(--font-mono);font-weight:700;color:var(--ink);">AURA · 16 STOCKS + ARRI 4K60</span>
           </div>
+        </div>
+      </div>
+
+      <!-- 4-Card Hardware Highlights Bar -->
+      <div class="camera-specs-strip">
+        <div class="cam-hw-pill">
+          <span class="hw-k">RESOLUTION</span>
+          <strong>24MP 融合 &amp; 真 48MP</strong>
+          <p>独立物理镜头直出 8064×6048 原生 HEIC，无损全像素入暗房卷。</p>
+        </div>
+        <div class="cam-hw-pill">
+          <span class="hw-k">CINEMA VIDEO</span>
+          <strong>4K 60fps ARRI 无水印</strong>
+          <p>顶栏秒切 ARRI 电影色 / 原视频与 4K / 1080P，绝不误带照片框。</p>
+        </div>
+        <div class="cam-hw-pill">
+          <span class="hw-k">MANUAL OPTICS</span>
+          <strong>2500K–9500K 硬件色温</strong>
+          <p>读取实时白平衡零跳色，拍照录像双模手动调暖调冷、一键归零。</p>
+        </div>
+        <div class="cam-hw-pill">
+          <span class="hw-k">LOCK SCREEN</span>
+          <strong>锁屏底角一键直拍</strong>
+          <p>可替换系统手电筒或相机按键，点按跳过开屏瞬间抬手即拍。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5 WORLDS INTERACTIVE SHOWCASE (EXACT APP TAB ORDER + REAL KILLER ADVANTAGES) -->
+  <!-- CHAPTER 02: EDEN AI WORKBENCH + UTOPIA OFFLINE ROADBOOK -->
+  <section class="paper-band" id="utopia-eden">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="chapter-eyebrow">CHAPTER 02 · EDEN × UTOPIA · CURATION &amp; OFFLINE ROADBOOK</div>
+          <h2 class="sec-title" id="utopiaEdenTitle">行前伊甸园 AI 排程，<br>落地乌托邦全离线带路。</h2>
+        </div>
+        <p class="sec-desc" data-i18n="utopia_eden_desc">告别零散的聊天截图与冗长纯文本攻略。在伊甸园用 4 栏工作台精准敲定每一家实名真店，一键原位同步到乌托邦，下飞机开飞行模式照样看清地铁出口、备选店与大字原文认路牌。</p>
+      </div>
+
+      <div class="duo-stage-grid">
+        <!-- LEFT: EDEN AI CURATOR & 4-TAB WORKBENCH -->
+        <article class="editorial-module">
+          <div class="mod-head">
+            <div>
+              <div class="mod-badge-row">02-A · EDEN · AI TRAVEL WORKBENCH</div>
+              <h3 class="mod-title">伊甸园 · 4 栏结构化 AI 策展台</h3>
+              <p class="mod-lead">SSE 逐字流式排好实名真店路线，吃喝、站点、住宿、伴手礼分栏管理；想换哪顿只换那一站，绝不推翻已改行程。</p>
+            </div>
+            <div class="mod-totem-chip" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c-3.5 0-4.2-1.7-6.9-.8-2.6.9-4 3.5-3.6 6.6.5 4 3.2 9 6.5 9 1.7 0 2.5-1.2 4-1.2s2.3 1.2 4 1.2c3.3 0 6-5 6.5-9 .4-3.1-1-5.7-3.6-6.6-2.7-.9-3.4.8-6.9.8Z"/><path d="M14 10c-.2-2.3-1-4-2.5-5.4M13.7 7.4c.8-3 3-4.5 6.3-4.5-.9 3.2-3.1 4.8-6.3 4.5Z"/></svg></div>
+          </div>
+
+          <div class="eden-wb-tabs" id="edenWbTabs" role="tablist" aria-label="伊甸园四栏工作台">
+            <button class="eden-wb-tab active" data-eden-tab="dining" type="button">吃喝 Dining</button>
+            <button class="eden-wb-tab" data-eden-tab="stops" type="button">站点 Stops</button>
+            <button class="eden-wb-tab" data-eden-tab="stays" type="button">住宿 Stays</button>
+            <button class="eden-wb-tab" data-eden-tab="gifts" type="button">伴手礼 Gifts</button>
+          </div>
+
+          <div class="eden-wb-cards" id="edenWbCards">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="eden-wb-actions">
+            <button class="ink-action-btn" id="edenWbSwapBtn" type="button">0ms 单换晚餐备选 ↻</button>
+            <button class="ink-action-btn alt" id="edenWbPasteBtn" type="button">+ 粘贴小红书种草店并入</button>
+          </div>
+
+          <div class="feature-pill-row">
+            <span>SSE 流式生成</span>
+            <span>单站锁定不覆盖</span>
+            <span>全盘忌口自动筛查</span>
+            <span>原位同步乌托邦</span>
+          </div>
+        </article>
+
+        <!-- RIGHT: UTOPIA OFFLINE ROADBOOK & INTERACTIVE STAMP -->
+        <article class="editorial-module">
+          <div class="mod-head">
+            <div>
+              <div class="mod-badge-row">02-B · UTOPIA · OFFLINE ROADBOOK</div>
+              <h3 class="mod-title">乌托邦 · 离线认路牌与手刻打卡章</h3>
+              <p class="mod-lead">3D 地球仪按坐标飞入整趟行程；每站自带地铁出口步数、双备选真店、大字原文认路牌与实扫手刻油墨打卡章。</p>
+            </div>
+            <div class="mod-totem-chip" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11.4c2-1.4 3.5-1.2 4.6.2l2.2.8-2.4 1.4c-.8 4.8-4.6 7.5-9 7.5-2 0-3.7-.4-5.1-1.2L5 23.2 2.4 21l3.7-4.1c-2.6-2.1-3.7-5-3.8-7.8 2.2 1.5 4.7 2.5 7.5 3.1-2.1-2.5-3.2-5.6-3-8.7 4.6 1.5 8.1 4.4 10 8.6.7-.2 1.4-.5 2.2-.7Z"/><path d="M9.8 12.2c1.4 1.7 3.1 2.8 5 3.1" stroke-width="1.8"/><circle cx="21.5" cy="12.5" r=".75" fill="currentColor" stroke="none"/></svg></div>
+          </div>
+
+          <div class="utopia-stop-tabs" id="utopiaFullTabs" role="tablist" aria-label="切换乌托邦实名站点">
+            <button class="utopia-stop-tab active" data-ustop="0" type="button">Day 1 · 益善洞韩屋</button>
+            <button class="utopia-stop-tab" data-ustop="1" type="button">Day 2 · 明洞圣堂</button>
+            <button class="utopia-stop-tab" data-ustop="2" type="button">Day 3 · 圣水洞手冲</button>
+          </div>
+
+          <div class="utopia-photo-stage">
+            <img class="utopia-hero-img" id="utopiaHeroImg" src="./assets/utopia-ikseon.jpg" alt="首尔益善洞韩屋巷实景">
+            <span class="utopia-photo-caption" id="utopiaPhotoMeta">DAY 01 · STOP 02/16 · 100% OFFLINE CACHED</span>
+          </div>
+
+          <div class="utopia-sign-card">
+            <div class="utopia-stamp-seal stamped" id="utopiaStampImg" role="img" aria-label="小黑旅朱红手刻油墨打卡印章"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--red);padding-right:84px;">
+              <span>现场原文认路牌 · 给司机/问路直看</span>
+              <span id="utopiaStampState">已盖章打卡</span>
+            </div>
+            <div class="utopia-sign-local" id="utopiaLocalAddr">서울 종로구 익선동 166-31</div>
+            <div class="utopia-sign-walk" id="utopiaWalkGuide">钟路三街站 4 号口出，直行 180m 见石砖巷右拐即达韩屋茶室群。</div>
+            <div class="utopia-backup-row">
+              <span id="utopiaBackupText">双备选真店：清水堂抹茶屋（排队少）/ 温花舒芙蕾</span>
+            </div>
+          </div>
+
+          <div class="eden-wb-actions">
+            <button class="ink-action-btn" id="utopiaStampBtn" type="button">点击加盖 / 重盖手刻打卡章</button>
+            <button class="ink-action-btn alt" id="utopiaCopyFullBtn" type="button">一键复制原文地址给司机</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03: THE ARK EXPEDITION CONSOLE -->
+  <section class="sec" id="ark">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="chapter-eyebrow blue">CHAPTER 03 · THE ARK · EXPEDITION CONSOLE</div>
+          <h2 class="sec-title" id="arkSecTitle">方舟总控：算清每笔外币，<br>开口就能面对面翻译。</h2>
+        </div>
+        <p class="sec-desc" data-i18n="ark_sec_desc">把旅途中最容易手忙脚乱的琐事收进同一张登机牌控制台：多币种拼好饭 AA、180° 面对面离线语音翻译、行前清单、应急手指卡与五国语言全量离线包。</p>
+      </div>
+
+      <div class="ark-grid">
+        <!-- ARK CARD 1: MULTI-CURRENCY AA LEDGER -->
+        <article class="ark-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="ark-card-kicker">03-A · PINHAOFAN AA LEDGER</span>
+            <span class="mod-totem-chip" style="width:32px;height:32px;border-radius:9px;color:var(--blue);" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.2A8.8 8.8 0 0 1 22.8 12.2"/><path d="M14 7.7c.42 2.05 1.03 2.66 3.08 3.08-2.05.42-2.66 1.03-3.08 3.08-.42-2.05-1.03-2.66-3.08-3.08 2.05-.42 2.66-1.03 3.08-3.08Z" fill="currentColor" stroke="none"/><path d="M2.7 15.2c3.5 2.65 7.25 4 11.3 4s7.8-1.35 11.3-4C23.4 21.3 19.2 25 14 25S4.6 21.3 2.7 15.2Z"/></svg></span>
+          </div>
+          <h3>拼好饭 · 多币种 AA 账本</h3>
+          <p class="ark-card-sub">韩元 / 日元 / 港币 / 美元实时汇率自动折人民币，没网先记本地、上线自动合并，按人头一秒清算谁转给谁。</p>
+
+          <div class="ark-mini-pills" id="arkCurrencyBtns" role="tablist" aria-label="切换记账币种">
+            <button class="ark-mini-pill active" data-cur="KRW" type="button">KRW ₩</button>
+            <button class="ark-mini-pill" data-cur="JPY" type="button">JPY ¥</button>
+            <button class="ark-mini-pill" data-cur="HKD" type="button">HKD $</button>
+            <button class="ark-mini-pill" data-cur="USD" type="button">USD $</button>
+          </div>
+
+          <div class="ark-ledger-display">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--ink-soft);">
+              <span id="arkRateText">实时参考：1000 KRW ≈ ¥5.25</span>
+              <span id="arkPeopleText">3 人均摊</span>
+            </div>
+            <div class="ark-ledger-num" id="arkPerPerson">¥ 261.5</div>
+            <div style="font-size:12px;color:var(--ink-soft);" id="arkTotalSub">本趟共 3 笔 · 合计折合 ¥ 784.5</div>
+          </div>
+
+          <div class="ark-mini-pills">
+            <button class="ark-mini-pill" data-ark-add="圣水烤肉" data-ark-cny="440" type="button">+ 烤肉 ¥440</button>
+            <button class="ark-mini-pill" data-ark-add="盐面包咖啡" data-ark-cny="156" type="button">+ 咖啡 ¥156</button>
+            <button class="ark-mini-pill" data-ark-people="2" type="button">2 人</button>
+            <button class="ark-mini-pill active" data-ark-people="3" type="button">3 人</button>
+            <button class="ark-mini-pill" data-ark-people="4" type="button">4 人</button>
+          </div>
+
+          <div class="ark-settle-note">
+            <strong>谁转给谁 · 离线本地先记</strong>
+            <span id="arkSettleText">小黑先垫付 ¥784.5 → 每位同行旅伴转 ¥261.5；恢复信号自动合并至云端账本。</span>
+          </div>
+        </article>
+
+        <!-- ARK CARD 2: 180° FACE-TO-FACE OFFLINE TRANSLATOR -->
+        <article class="ark-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="ark-card-kicker">03-B · 180° OFFLINE VOICE</span>
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--red);">ON-DEVICE</span>
+          </div>
+          <h3>180° 面对面离线语音翻译</h3>
+          <p class="ark-card-sub">调用 iOS 端侧原生离线语言包，地下餐厅没信号照样翻译与语音播报。上半屏自动 180° 倒置递给老板读，自己免翻手机。</p>
+
+          <div class="ark-trans-box">
+            <div class="ark-trans-pane foreign">
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;opacity:0.75;">
+                <span>对方阅读面（文字 180° 倒置）</span>
+                <span id="arkTransLangTag">한국어 · OFFLINE</span>
+              </div>
+              <div class="ark-trans-text flipped" id="arkTransForeign">사장님, 고수 빼고 덜 맵게 해주세요.</div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+              <button class="ink-action-btn" id="arkFlipBtn" type="button" style="padding:8px 10px;font-size:12px;">翻转 180° / 同向 ⇅</button>
+              <button class="ink-action-btn alt" id="arkNextPhraseBtn" type="button" style="padding:8px 10px;font-size:12px;">切换韩/日/英短句 →</button>
+            </div>
+
+            <div class="ark-trans-pane native">
+              <div style="font-size:10.5px;font-weight:700;color:var(--ink-soft);">我方正持输入 · 支持实时语音播报</div>
+              <div class="ark-trans-text" id="arkTransZh" style="font-size:15.5px;">老板，请不要放香菜，做微辣谢谢。</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARK CARD 3: CHECKLIST + EMERGENCY + OFFLINE PACK + 5 LANGUAGES -->
+        <article class="ark-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="ark-card-kicker">03-C · CHECKLIST &amp; 5 LANGUAGES</span>
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);">OFFLINE 100%</span>
+          </div>
+          <h3>行前清单、应急卡与五语种</h3>
+          <p class="ark-card-sub">随身打包核对、按天购物备忘、当地应急报警与打车回酒店大字卡，出发前一键自检全量图文离线包。</p>
+
+          <div class="ark-check-list" id="arkCheckList">
+            <button class="ark-check-item done" type="button">
+              <span>护照 / 电子登机牌 / 酒店预订单</span>
+              <span class="ark-check-box">✓</span>
+            </button>
+            <button class="ark-check-item done" type="button">
+              <span>韩标圆孔转换插头 &amp; 漫游流量包</span>
+              <span class="ark-check-box">✓</span>
+            </button>
+            <button class="ark-check-item" type="button">
+              <span>T-money 交通卡 + 现金应急零钱</span>
+              <span class="ark-check-box"></span>
+            </button>
+            <button class="ark-check-item done" type="button">
+              <span>离线图文路书 &amp; 韩日语音包校验通过</span>
+              <span class="ark-check-box">✓</span>
+            </button>
+          </div>
+
+          <div class="ark-emergency-strip">
+            <strong>当地应急手指卡（全离线常驻）</strong>
+            报警 112 · 急救 119 · 外交部领保 +86-10-12308 · 一键亮出酒店韩/日文大字回程地址。
+          </div>
+
+          <div class="lang-five-row" aria-label="系统原生五语种适配">
+            <span>简体中文</span>
+            <span>繁體中文</span>
+            <span>English</span>
+            <span>한국어</span>
+            <span>日本語</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04: BABEL ZERO-DATA CHAT, DONKEY FM VINYL RADIO & UKIYO JOURNAL -->
+  <section class="paper-band" id="babel-radio">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="chapter-eyebrow">CHAPTER 04 · BABEL × DONKEY FM × UKIYO</div>
+          <h2 class="sec-title" id="babelSecTitle">巴别零流量私聊与黑胶电台，<br>浮世只留给同行挚友。</h2>
+        </div>
+        <p class="sec-desc" data-i18n="babel_sec_desc">飞机开飞行模式也能通过苹果 AWDL 点对点近场发消息、甩自制贴纸；聊天框内一键开启 Donkey FM，把 QQ 音乐 / 网易云实时推给好友黑胶锁屏同听；精彩成片沉淀在零算法的「浮世」私密动态墙。</p>
+      </div>
+
+      <div class="babel-radio-grid">
+        <!-- LEFT: INTERACTIVE DONKEY FM PHYSICAL VINYL TURNTABLE -->
+        <article class="radio-turntable-card" id="radioTurntableCard">
+          <div class="radio-top-bar">
+            <div class="radio-onair-pill">
+              <span class="radio-onair-dot"></span>
+              <span id="radioStatusText">DONKEY FM · 公网 / 近场 AWDL 双模同听</span>
+            </div>
+            <div class="radio-mode-tabs" role="tablist" aria-label="切换黑胶电台模式">
+              <button class="radio-mode-btn active" data-radio-theme="dark" type="button">曜石黑胶</button>
+              <button class="radio-mode-btn" data-radio-theme="light" type="button">奶油白胶</button>
+              <button class="radio-mode-btn" data-radio-theme="aod" type="button">OLED 息屏</button>
+            </div>
+          </div>
+
+          <div class="radio-stage-body">
+            <div class="vinyl-platter">
+              <div class="vinyl-aod-ring" aria-hidden="true"></div>
+              <img class="vinyl-disc-img" id="radioVinylImg" src="./assets/radio-vinyl-dark.jpg" alt="Donkey FM 小黑旅电台实拍实体黑胶唱片">
+            </div>
+
+            <div class="radio-info-col">
+              <h3 id="radioHeadline">聊天内一起听歌 · 免导曲库</h3>
+              <p id="radioDesc">通过 iOS 官方 ReplayKit 系统音频广播扩展（仅传纯净音乐声，不录屏幕与麦克风），直接把手机里的 QQ 音乐、网易云、Apple Music 或 B 站实时共享给单聊与群聊旅伴同步收听。</p>
+
+              <div class="radio-spec-grid">
+                <div class="radio-spec-box">
+                  <strong>公网 + 飞行模式双模</strong>
+                  异地走香港节点低延迟追帧，飞机无网自动走 AWDL 近场直连。
+                </div>
+                <div class="radio-spec-box">
+                  <strong>息屏动画 &amp; 锁屏封面</strong>
+                  房主独享 OLED 纯黑旋转省电罩，听众锁屏与灵动岛常驻 1024px 黑胶封面。
+                </div>
+              </div>
+
+              <button class="radio-spin-btn" id="radioSpinToggleBtn" type="button">
+                <span id="radioSpinIcon">❚❚</span>
+                <span id="radioSpinLabel">暂停黑胶旋转（33⅓ RPM）</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- RIGHT: BABEL ZERO-DATA AWDL CHAT & PERSONAL STICKER STUDIO -->
+        <article class="editorial-module">
+          <div class="mod-head">
+            <div>
+              <div class="mod-badge-row">04-B · BABEL · ZERO-DATA AWDL CHAT</div>
+              <h3 class="mod-title">巴别 · 公网与无网直连聊天室</h3>
+              <p class="mod-lead">单聊与群聊共用 120Hz 原生 UITableView 丝滑消息引擎；支持自定义群头像公告、实况照片与相册自制个人贴纸包。</p>
+            </div>
+            <div class="mod-totem-chip" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 1.9c.38 1.6.92 2.12 2.5 2.5-1.58.38-2.12.92-2.5 2.5-.38-1.58-.92-2.12-2.5-2.5 1.58-.38 2.12-.9 2.5-2.5Z" stroke-width="1.55"/><path d="M5.4 23.8c2.9 1.1 5.8 1.5 8.6 1.5s5.7-.4 8.6-1.5l-.8-5.8c-.1-.8-.6-1.2-1.4-1.4"/><path d="M5.4 23.8l.7-3.2c5.4.1 11.4-.9 15.7-3.2"/><path d="M7.6 19.6l.8-4.1c4.4-.1 9.0-1.1 12.2-3.0l.5 4.2"/><path d="M9.9 14.7l.7-3.9c3.0-.1 5.8-.9 7.8-2.2l.5 3.6"/><path d="M10.8 10.6c1.2-.8 2.8-1.3 4.5-1.4"/></svg></div>
+          </div>
+
+          <div class="babel-chat-stage">
+            <div class="babel-mode-bar">
+              <strong style="font-size:13.5px;">首尔暴走小分队 (3)</strong>
+              <button class="babel-toggle-btn" id="babelNetToggle" type="button">● 飞行模式 · AWDL 局域网直连 ↻</button>
+            </div>
+
+            <div class="bubble other" id="babelMsg1">刚登机开了飞行模式，居然不用连机上 Wi-Fi 也能秒收你发的照片和语音！</div>
+            <div class="bubble me">我在 QQ 音乐开了黑胶电台，点下面唱片就能跟我锁屏一起听！</div>
+
+            <div class="babel-radio-invite">
+              <img src="./assets/radio-vinyl-dark.jpg" alt="黑胶电台邀请卡">
+              <div style="min-width:0;flex:1;">
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--ochre);font-weight:700;">ON AIR · DONKEY FM · 33⅓ RPM</div>
+                <div style="font-family:var(--font-serif);font-size:14.5px;font-weight:900;">正在共享手机声音 · 点击同步收听</div>
+                <div style="font-size:11px;opacity:0.7;">CoreAudio 硬件 AAC · 真后台锁屏不断流</div>
+              </div>
+            </div>
+
+            <div class="babel-sticker-row">
+              <span class="babel-sticker-chip">相册自制旅行贴纸 &amp; GIF</span>
+              <span class="babel-sticker-chip">群公告 &amp; 自定义群头像</span>
+              <span class="babel-sticker-chip">原生跟手键盘与表情抽屉</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- BOTTOM COMPANION BAND: UKIYO PRIVATE FRIENDS-ONLY FILM JOURNAL -->
+      <article class="ukiyo-strip-card" id="babel-ukiyo">
+        <div>
+          <div class="mod-badge-row" style="margin-bottom:8px;">
+            <span style="width:20px;height:20px;display:inline-flex;" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="20.6" cy="6.1" r="2.65" fill="currentColor" stroke="none"/><path d="M2.6 18.7c2.9-.1 4.6-2.5 6.4-5.1 1.9-2.7 4.4-3.8 6.8-2.8 1.5.6 2.3 1.9 1.9 3.3-.9-1.1-2.5-1.4-3.8-.6-1.9 1.1-2.7 3.7-1.8 6.1.8 2.3 3.1 3.9 5.9 3.9"/><path d="M16.1 13.7c-1.8 1.3-1.9 3.8-.2 5.3 1.9 1.7 5.2 1.8 8.7-.1"/></svg></span>
+            <span>04-C · UKIYO · FRIENDS-ONLY FILM JOURNAL</span>
+          </div>
+          <h3 class="mod-title" style="margin-bottom:10px;">浮世 · 只给同行挚友看的私密胶片墙</h3>
+          <p class="mod-lead" style="margin-top:0;margin-bottom:14px;">
+            没有流量推荐、没有陌生人围观、没有信息流广告。只有你和旅伴按时间顺序沉淀下来的纯黑白纸感编辑部动态——支持原比例 Live Photo 实况照片、HDR 广色域、120Hz 共享元素大图无缝缩放、互动消息收件箱与个人旅行主页。
+          </p>
+          <div class="feature-pill-row">
+            <span>纯黑白编辑部排版</span>
+            <span>原比例实况 &amp; HDR</span>
+            <span>120Hz 共享元素大图</span>
+            <span>顶栏灵光一按直拍</span>
+            <span>节日彩蛋开屏</span>
+          </div>
+        </div>
+
+        <div class="ukiyo-contact-sheet" aria-label="浮世胶片动态旅途实拍">
+          <div class="ukiyo-frame">
+            <img src="./assets/ukiyo-travel-1.jpg" alt="浮世动态：北村韩屋 · 灵光 400 实拍">
+            <div class="ukiyo-frame-meta"><span>北村韩屋</span><strong>AURA 400</strong></div>
+          </div>
+          <div class="ukiyo-frame">
+            <img src="./assets/ukiyo-travel-2.jpg" alt="浮世动态：弘大夜色 · CineStill 800T 实拍">
+            <div class="ukiyo-frame-meta"><span>弘大夜街</span><strong>800T 红晕</strong></div>
+          </div>
+          <div class="ukiyo-frame">
+            <img src="./assets/ukiyo-travel-3.jpg" alt="浮世动态：延南林荫 · 徕卡 Q3 实拍">
+            <div class="ukiyo-frame-meta"><span>延南林荫</span><strong>LEICA Q3</strong></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05: 5 WORLDS INTERACTIVE IPHONE SANDBOX (UPDATED TO NEW PANTHEON!) -->
   <section class="sec" id="worlds">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title">五个页面，五个旅行刚需。<br>右侧手机屏可以直接点着试。</h2>
-        <p class="sec-desc">从顶栏随手拍的 15 台胶片相机与独立「小黑旅电台」锁屏同听、无网大字原文认路牌、单站锁定换餐的 AI 工作台，到面对面 180° 离线翻译与飞行模式局域网私聊，每一页都解决真实旅途痛点。</p>
+        <div>
+          <div class="chapter-eyebrow">CHAPTER 05 · LIVE IPHONE SANDBOX</div>
+          <h2 class="sec-title" id="worldsSecTitle">五座寓言世界，装进同一排底栏。<br>右侧真机屏可以直接点着试。</h2>
+        </div>
+        <p class="sec-desc" data-i18n="worlds_sec_desc">底部五枚全新单线定制图腾对应「浮世 · 乌托邦 · 伊甸园 · 方舟 · 巴别」五大原生板块，配合 iOS 26/27 悬浮液态玻璃导航栏，点左侧任意一行即可在右侧真机沙盒实时交互。</p>
       </div>
 
       <div class="worlds-grid">
-        <div class="world-tabs" role="tablist" aria-label="小黑旅五大板块">
-          <button class="world-tab active" data-world="world" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
+        <div class="world-tabs" role="tablist" aria-label="小黑旅五大原生板块">
+          <button class="world-tab active" data-world="ukiyo" type="button">
+            <div class="world-icon-box" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="20.6" cy="6.1" r="2.65" fill="currentColor" stroke="none"/><path d="M2.6 18.7c2.9-.1 4.6-2.5 6.4-5.1 1.9-2.7 4.4-3.8 6.8-2.8 1.5.6 2.3 1.9 1.9 3.3-.9-1.1-2.5-1.4-3.8-.6-1.9 1.1-2.7 3.7-1.8 6.1.8 2.3 3.1 3.9 5.9 3.9"/><path d="M16.1 13.7c-1.8 1.3-1.9 3.8-.2 5.3 1.9 1.7 5.2 1.8 8.7-.1"/></svg></div>
             <div>
-              <h3 class="world-tab-title">世界 · 15 台胶片相机、电台同听与动态</h3>
-              <p class="world-tab-sub">顶栏直开 15 台独立胶片相机与极简纯共享「小黑旅电台」：直推 QQ 音乐 / 网易云声音，真深浅色双实体黑胶 + OLED 息屏动画 + 听众锁屏黑胶典藏封面；九宫格发动态配原比例 Live Photo。</p>
+              <h3 class="world-tab-title">浮世 · 灵光相机与私密挚友动态</h3>
+              <p class="world-tab-sub">顶栏「灵光」一按直达 16 卷胶片暗房与 4K ARRI 视频；纯黑白编辑部私密动态墙，原比例 Live Photo 与 120Hz 共享元素大图。</p>
               <div class="world-tab-pills">
-                <span>12 机 3D LUT + 一机一光学</span>
-                <span>小黑旅电台 · 锁屏同听</span>
-                <span>iOS 26 液态玻璃暗房</span>
+                <span>灵光 16 卷 + 48MP</span>
+                <span>4K 60fps ARRI 视频</span>
+                <span>零算法挚友动态流</span>
               </div>
             </div>
-            <span class="world-tab-tag">01 世界</span>
+            <span class="world-tab-tag">01 浮世</span>
           </button>
 
           <button class="world-tab" data-world="utopia" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
+            <div class="world-icon-box" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11.4c2-1.4 3.5-1.2 4.6.2l2.2.8-2.4 1.4c-.8 4.8-4.6 7.5-9 7.5-2 0-3.7-.4-5.1-1.2L5 23.2 2.4 21l3.7-4.1c-2.6-2.1-3.7-5-3.8-7.8 2.2 1.5 4.7 2.5 7.5 3.1-2.1-2.5-3.2-5.6-3-8.7 4.6 1.5 8.1 4.4 10 8.6.7-.2 1.4-.5 2.2-.7Z"/><path d="M9.8 12.2c1.4 1.7 3.1 2.8 5 3.1" stroke-width="1.8"/><circle cx="21.5" cy="12.5" r=".75" fill="currentColor" stroke="none"/></svg></div>
             <div>
-              <h3 class="world-tab-title">乌托邦 · 3D 地球仪与离线认路牌</h3>
-              <p class="world-tab-sub">可拖拽地球按坐标飞入整趟行程；地铁口或坐出租车没流量时直接亮出当地大字原文站名与步行方向。</p>
+              <h3 class="world-tab-title">乌托邦 · 3D 地球仪与离线实名路书</h3>
+              <p class="world-tab-sub">可拖拽地球仪坐标直飞目标城市；地铁口没网直接亮出大字原文认路牌、分步走法、双备选真店与手刻油墨打卡印章。</p>
               <div class="world-tab-pills">
-                <span>3D 地球仪直飞城市</span>
-                <span>无网大字原文认路牌</span>
-                <span>4:3 编辑部实景路书</span>
+                <span>3D 地球仪直飞</span>
+                <span>大字原文认路牌</span>
+                <span>实扫手刻打卡章</span>
               </div>
             </div>
             <span class="world-tab-tag">02 乌托邦</span>
           </button>
 
           <button class="world-tab" data-world="eden" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
-            </div>
+            <div class="world-icon-box" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c-3.5 0-4.2-1.7-6.9-.8-2.6.9-4 3.5-3.6 6.6.5 4 3.2 9 6.5 9 1.7 0 2.5-1.2 4-1.2s2.3 1.2 4 1.2c3.3 0 6-5 6.5-9 .4-3.1-1-5.7-3.6-6.6-2.7-.9-3.4.8-6.9.8Z"/><path d="M14 10c-.2-2.3-1-4-2.5-5.4M13.7 7.4c.8-3 3-4.5 6.3-4.5-.9 3.2-3.1 4.8-6.3 4.5Z"/></svg></div>
             <div>
-              <h3 class="world-tab-title">伊甸园 · SSE 流式 AI 路书工作台</h3>
-              <p class="world-tab-sub">逐字流式排好可执行多日路线与实景图；不满意哪顿饭支持单站锁定 0ms 换备选、按忌口全盘筛查，绝不覆盖已改行程。</p>
+              <h3 class="world-tab-title">伊甸园 · SSE 流式 AI 策展工作台</h3>
+              <p class="world-tab-sub">吃喝/站点/住宿/伴手礼 4 栏结构化工作台；单站锁定 0ms 瞬切备选、粘贴小红书种草店顺路并入，绝不覆盖已改行程。</p>
               <div class="world-tab-pills">
-                <span>SSE 毫秒级流式排程</span>
-                <span>单站锁定换备选</span>
-                <span>全盘饮食忌口筛查</span>
+                <span>SSE 流式排程</span>
+                <span>0ms 单站换备选</span>
+                <span>全盘忌口筛查</span>
               </div>
             </div>
             <span class="world-tab-tag">03 伊甸园</span>
           </button>
 
-          <button class="world-tab" data-world="shelter" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 12 4l9 16H3Z"/><path d="M12 14v6"/></svg>
-            </div>
+          <button class="world-tab" data-world="ark" type="button">
+            <div class="world-icon-box" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 12.2A8.8 8.8 0 0 1 22.8 12.2"/><path d="M14 7.7c.42 2.05 1.03 2.66 3.08 3.08-2.05.42-2.66 1.03-3.08 3.08-.42-2.05-1.03-2.66-3.08-3.08 2.05-.42 2.66-1.03 3.08-3.08Z" fill="currentColor" stroke="none"/><path d="M2.7 15.2c3.5 2.65 7.25 4 11.3 4s7.8-1.35 11.3-4C23.4 21.3 19.2 25 14 25S4.6 21.3 2.7 15.2Z"/></svg></div>
             <div>
-              <h3 class="world-tab-title">避难所 · 多币种 AA 与 180° 离线翻译</h3>
-              <p class="world-tab-sub">韩/日/港/美/人民币实时折算共同账本；内置面对面 180° 上下分屏离线语音翻译、应急报警卡与打车回酒店卡。</p>
+              <h3 class="world-tab-title">方舟 · 拼好饭 AA 与 180° 离线翻译</h3>
+              <p class="world-tab-sub">韩/日/港/美/人民币多币种共同账本、端侧面对面 180° 离线语音翻译、行前清单、应急手指卡与五国语言全量离线包。</p>
               <div class="world-tab-pills">
-                <span>多币种实时折算 AA</span>
-                <span>面对面 180° 离线翻译</span>
-                <span>离线应急 & 购物清单</span>
+                <span>多币种实时 AA</span>
+                <span>180° 离线语音翻译</span>
+                <span>应急卡 &amp; 五语种</span>
               </div>
             </div>
-            <span class="world-tab-tag">04 避难所</span>
+            <span class="world-tab-tag">04 方舟</span>
           </button>
 
-          <button class="world-tab" data-world="treehole" type="button">
-            <div class="world-icon-box" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
+          <button class="world-tab" data-world="babel" type="button">
+            <div class="world-icon-box" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 1.9c.38 1.6.92 2.12 2.5 2.5-1.58.38-2.12.92-2.5 2.5-.38-1.58-.92-2.12-2.5-2.5 1.58-.38 2.12-.9 2.5-2.5Z" stroke-width="1.55"/><path d="M5.4 23.8c2.9 1.1 5.8 1.5 8.6 1.5s5.7-.4 8.6-1.5l-.8-5.8c-.1-.8-.6-1.2-1.4-1.4"/><path d="M5.4 23.8l.7-3.2c5.4.1 11.4-.9 15.7-3.2"/><path d="M7.6 19.6l.8-4.1c4.4-.1 9.0-1.1 12.2-3.0l.5 4.2"/><path d="M9.9 14.7l.7-3.9c3.0-.1 5.8-.9 7.8-2.2l.5 3.6"/><path d="M10.8 10.6c1.2-.8 2.8-1.3 4.5-1.4"/></svg></div>
             <div>
-              <h3 class="world-tab-title">树洞 · 无网私聊、同听电台与游戏工坊</h3>
-              <p class="world-tab-sub">飞机开飞行模式或高铁无信号照样近场局域网传文字、语音和表情包；群内一键发黑胶电台邀请卡同步听歌，或开 6 款原生棋牌与热装工坊。</p>
+              <h3 class="world-tab-title">巴别 · 无网私聊、黑胶电台与游戏工坊</h3>
+              <p class="world-tab-sub">飞机开飞行模式照样 AWDL 局域网私聊传图和自制贴纸；聊天内一键开 Donkey FM 锁屏同听 QQ/网易云音乐，或拉队开桌游。</p>
               <div class="world-tab-pills">
-                <span>飞机无网局域网私聊</span>
-                <span>公网/离线双模电台同听</span>
-                <span>6 款棋牌 + 热装工坊</span>
+                <span>飞机无网 AWDL 私聊</span>
+                <span>聊天内黑胶电台同听</span>
+                <span>热装工坊 &amp; 6 款桌游</span>
               </div>
             </div>
-            <span class="world-tab-tag">05 树洞</span>
+            <span class="world-tab-tag">05 巴别</span>
           </button>
         </div>
 
@@ -2137,36 +3594,36 @@
             <div class="iphone-screen" id="iphoneScreen">
               <div class="dynamic-island" aria-hidden="true"></div>
               <div class="screen-body">
-                <!-- PANE 1: WORLD -->
-                <div class="screen-pane active" data-pane="world">
+                <!-- PANE 1: UKIYO -->
+                <div class="screen-pane active" data-pane="ukiyo">
                   <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ink-soft);">
-                    <span>世界 · 12 品牌实拍动态 + 电台</span>
-                    <span style="font-family:var(--font-mono);color:var(--red);">iOS 26 暗房</span>
+                    <span>浮世 · 灵光 16 卷实拍动态</span>
+                    <span style="font-family:var(--font-mono);color:var(--red);">48MP · ARRI</span>
                   </div>
                   <div class="photo-deck" id="photoDeck" title="点击切换下一张实拍成片">
                     <div class="photo-card" data-idx="0">
-                      <img src="./assets/cam-sample-leica-q3.jpg?v=dog2" alt="徕卡 Q3 Slide 原厂水印实拍样张">
+                      <img src="./assets/cam-sample-aura-400.jpg" alt="灵光 400 120 暗房片边实拍样张">
                       <div class="photo-card-meta">
-                        <span>圣水洞午后 · 徕卡 Q3</span>
-                        <span class="live-badge">3D LUT</span>
+                        <span>圣水洞午后 · 灵光 400</span>
+                        <span class="live-badge">120 片边</span>
                       </div>
                     </div>
                     <div class="photo-card" data-idx="1">
-                      <img src="./assets/cam-sample-hasselblad-x2d.jpg?v=dog2" alt="哈苏 X2D II HNCS 原厂水印实拍样张">
+                      <img src="./assets/cam-sample-leica-q3.jpg" alt="徕卡 Q3 Slide 原厂水印实拍样张">
                       <div class="photo-card-meta">
-                        <span>街角日光 · 哈苏 X2D II</span>
-                        <span class="live-badge">原厂水印</span>
+                        <span>街角日光 · 徕卡 Q3</span>
+                        <span class="live-badge">3D LUT</span>
                       </div>
                     </div>
                     <div class="photo-card" data-idx="2">
-                      <img src="./assets/cam-sample-fuji-fxn.jpg?v=dog2" alt="富士 FXN R 石英日期管实拍样张">
+                      <img src="./assets/cam-sample-fuji-fp100c.jpg" alt="富士撕拉片 FP-100C 实扫相纸样张">
                       <div class="photo-card-meta">
-                        <span>胶片午后 · 富士 FXN R</span>
-                        <span class="live-badge">石英日期</span>
+                        <span>胶片午后 · 富士撕拉片</span>
+                        <span class="live-badge">实扫渗边</span>
                       </div>
                     </div>
                   </div>
-                  <button class="phone-btn ghost" id="flipPhotoBtn" type="button">翻看下一张品牌实拍样片 →</button>
+                  <button class="phone-btn ghost" id="flipPhotoBtn" type="button">翻看下一张灵光实拍样片 →</button>
                 </div>
 
                 <!-- PANE 2: UTOPIA -->
@@ -2196,7 +3653,7 @@
                 <!-- PANE 3: EDEN -->
                 <div class="screen-pane" data-pane="eden">
                   <div style="font-size:12px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
-                    <span>伊甸园 · AI 路书工作台</span>
+                    <span>伊甸园 · AI 4 栏路书工作台</span>
                     <span style="color:var(--red);font-family:var(--font-mono)">SSE LIVE</span>
                   </div>
                   <div class="eden-stream-box" id="edenStreamBox"></div>
@@ -2206,17 +3663,17 @@
                   </div>
                 </div>
 
-                <!-- PANE 4: SHELTER -->
-                <div class="screen-pane" data-pane="shelter">
-                  <div class="shelter-mode-switch" role="tablist" aria-label="切换避难所工具">
-                    <button class="shelter-mode-btn active" id="shelterModeSplit" type="button">多币种 AA 账本</button>
+                <!-- PANE 4: ARK -->
+                <div class="screen-pane" data-pane="ark">
+                  <div class="shelter-mode-switch" role="tablist" aria-label="切换方舟工具">
+                    <button class="shelter-mode-btn active" id="shelterModeSplit" type="button">拼好饭 AA 账本</button>
                     <button class="shelter-mode-btn" id="shelterModeTrans" type="button">180° 离线翻译</button>
                   </div>
 
                   <div id="shelterSplitView" style="display:flex;flex-direction:column;gap:10px;flex:1;">
                     <div class="split-card">
                       <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);font-weight:700;">
-                        <span>避难所共同账本</span>
+                        <span>方舟共同账本</span>
                         <span id="splitPeopleLabel">3 人均摊</span>
                       </div>
                       <div class="split-total" id="splitTotal">¥ 248.0</div>
@@ -2258,19 +3715,19 @@
                   </div>
                 </div>
 
-                <!-- PANE 5: TREEHOLE -->
-                <div class="screen-pane" data-pane="treehole">
+                <!-- PANE 5: BABEL -->
+                <div class="screen-pane" data-pane="babel">
                   <div style="font-size:13px;font-weight:800;display:flex;justify-content:space-between;align-items:center;">
-                    <span>首尔暴走小分队 (3)</span>
-                    <span class="lan-badge">● 飞行模式 · 局域网直连</span>
+                    <span>巴别 · 首尔小分队 (3)</span>
+                    <span class="lan-badge">● 飞行模式 · AWDL</span>
                   </div>
                   <div class="chat-bubbles">
-                    <div class="bubble other">在飞机上没网也能直接发消息，太爽了！！</div>
-                    <div class="bubble me">落地候机再甩一局羽毛球或汪汪连连看，输的请冰美式</div>
+                    <div class="bubble other">在飞机上没网也能直接发消息、甩自制贴纸，太爽了！！</div>
+                    <div class="bubble me">我开了黑胶电台，点下面唱片一起听 QQ 音乐，落地再开局羽毛球</div>
                     <div class="invite-card-mini">
-                      <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:4px;">游戏工坊 · 热装免重装 · 房间 #4821</div>
-                      <div style="font-family:var(--font-serif);font-size:16.5px;font-weight:900;margin-bottom:4px;">火柴人羽毛球 & 汪汪连连看</div>
-                      <div style="font-size:11.5px;color:var(--ink-soft);margin-bottom:9px;">6 位全身球手地狱 AI · 24 种萌犬双人干扰竞速</div>
+                      <div style="font-size:11px;color:var(--red);font-weight:700;margin-bottom:4px;">Donkey FM + 游戏工坊 · 聊天内直达</div>
+                      <div style="font-family:var(--font-serif);font-size:16px;font-weight:900;margin-bottom:4px;">锁屏黑胶同听 &amp; 候机 1v1 开黑</div>
+                      <div style="font-size:11.5px;color:var(--ink-soft);margin-bottom:9px;">ReplayKit 音乐共享 · 6 球手羽毛球 · 24 萌犬连连看</div>
                       <a href="https://ygq7913.github.io/games/" target="_blank" rel="noopener" style="display:block;text-align:center;padding:8px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;">进入网页游戏工坊试玩 ↗</a>
                     </div>
                   </div>
@@ -2278,11 +3735,11 @@
               </div>
 
               <div class="iphone-tabbar">
-                <button class="active" data-world-jump="world" type="button">世界</button>
+                <button class="active" data-world-jump="ukiyo" type="button">浮世</button>
                 <button data-world-jump="utopia" type="button">乌托邦</button>
                 <button data-world-jump="eden" type="button">伊甸园</button>
-                <button data-world-jump="shelter" type="button">避难所</button>
-                <button data-world-jump="treehole" type="button">树洞</button>
+                <button data-world-jump="ark" type="button">方舟</button>
+                <button data-world-jump="babel" type="button">巴别</button>
               </div>
             </div>
           </div>
@@ -2291,16 +3748,17 @@
     </div>
   </section>
 
-  <!-- LIGHT PAPER ARCADE -->
-  <section class="arcade-band" id="arcade">
+  <!-- CHAPTER 06: LIGHT PAPER ARCADE -->
+  <section class="arcade-band" id="arcade" style="margin-top:0;">
     <div class="wrap">
       <div class="arcade-grid">
         <div>
-          <h2 class="sec-title">
+          <div class="chapter-eyebrow">CHAPTER 06 · ARCADE &amp; BOARD GAMES</div>
+          <h2 class="sec-title" id="arcadeSecTitle">
             候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--red);">开一局黑。</span>
           </h2>
-          <p class="sec-desc" style="margin-top:14px;">
-            小黑旅树洞内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点下面按钮在浏览器里就能直接开打。
+          <p class="sec-desc" style="margin-top:14px;" data-i18n="arcade_sec_desc">
+            巴别群聊内置独立<strong>游戏工坊</strong>：新游戏云端热装免重装 App，离线单机也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点下面按钮在浏览器里就能直接试玩。
           </p>
 
           <div class="arcade-list">
@@ -2322,8 +3780,8 @@
 
             <div class="arcade-row">
               <div>
-                <h3>旅伴多人桌游厅 · 6 款原生棋牌</h3>
-                <p>五子棋、飞行棋、UNO、斗牛、斗地主、炸金花，群聊一键拉队开房，支持弹幕与礼物互动。</p>
+                <h3>旅伴桌游厅 6 款原生棋牌 + 离线单机经典</h3>
+                <p>五子棋、飞行棋、UNO、斗牛、斗地主、炸金花（群聊一键拉队开房配弹幕礼物），以及跳一跳、2048、扫雷候机即玩。</p>
               </div>
               <span class="arcade-tag-pill">iOS App 内置</span>
             </div>
@@ -2402,12 +3860,15 @@
     </div>
   </section>
 
-  <!-- BOARDING PASS DOWNLOAD & LIVE CHANGELOG -->
+  <!-- CHAPTER 07: BOARDING PASS DOWNLOAD & LIVE CHANGELOG -->
   <section class="sec" id="download">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title">登机口已开放。<br>每次更新，云端实时同步。</h2>
-        <p class="sec-desc">App 内自带「关于与更新」一键查新，这里也会直接同步香港服务器上的最新发版记录与 IPA 下载入口。</p>
+        <div>
+          <div class="chapter-eyebrow">CHAPTER 07 · BOARDING GATE &amp; RELEASES</div>
+          <h2 class="sec-title" id="downloadSecTitle">登机口已开放。<br>每次更新，云端实时同步。</h2>
+        </div>
+        <p class="sec-desc" data-i18n="download_sec_desc">App 内自带「关于与更新」一键查新，这里也会直接同步香港服务器上的最新发版记录与 IPA 下载入口。</p>
       </div>
 
       <div class="boarding-pass">
@@ -2415,7 +3876,7 @@
           <div class="pass-header">
             <div>
               <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;" data-i18n="latest_label">当前线上最新发行</div>
-              <div class="pass-version-big" id="latestVersionText">v1.20.269 · #499</div>
+              <div class="pass-version-big" id="latestVersionText">v1.20.326 · #556</div>
             </div>
             <span class="pass-live-badge" id="changelogSourceBadge">● 同源实时同步</span>
           </div>
@@ -2466,7 +3927,7 @@
               </g>
             </svg>
             <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;font-weight:700;margin-top:4px;">
-              <span id="stubBuildCode">DONKEY-499</span>
+              <span id="stubBuildCode">DONKEY-556</span>
               <span>BRAVE NEW WORLD</span>
             </div>
           </div>
@@ -2725,7 +4186,262 @@
       });
     });
 
-    /* ================= 2. 5 WORLDS INTERACTIVE PHONE STAGE ================= */
+
+
+    /* ================= 2. CHAPTER 02: EDEN WORKBENCH + UTOPIA ROADBOOK ================= */
+    const EDEN_DINNER_SWAPS = [
+      { name: '祖传马铃薯排骨汤（圣水本馆）', meta: '2 号线圣水站 4 号口 190m · 人均 ¥95 · 已避开香菜忌口' },
+      { name: '永川永华韩牛烤肉（清潭本馆）', meta: '盆唐线清潭站 9 号口 310m · 人均 ¥260 · 0ms 瞬切备选' },
+      { name: '延南洞炭火活烤鳗鱼', meta: '弘大入口站 3 号口 420m · 人均 ¥185 · 其余已改站点纹丝不动' }
+    ];
+    let edenWbDinnerIdx = 0;
+    let edenWbExtraSpot = null;
+    let activeEdenWbTab = 'dining';
+
+    const EDEN_WB_DATA = {
+      dining: () => {
+        const list = [
+          { time: '10:30 · 早午餐', lock: '已锁定', name: '自然岛盐面包（圣水红砖店）', meta: '圣水站 3 号口直行 210m · 现烤出炉直接打包配冰美式' },
+          { time: '14:30 · 午后手冲', lock: '顺路衔接', name: 'Center Coffee 首尔林店', meta: '步行 6 分钟入窗景露台 · 避开正午人流最佳歇脚点' },
+          { time: '19:00 · 晚餐（可单换）', lock: '0ms 可换备选', name: EDEN_DINNER_SWAPS[edenWbDinnerIdx].name, meta: EDEN_DINNER_SWAPS[edenWbDinnerIdx].meta, highlight: true }
+        ];
+        if (edenWbExtraSpot) list.splice(2, 0, edenWbExtraSpot);
+        return list;
+      },
+      stops: () => [
+        { time: '11:30 · 街拍漫步', lock: '已锁定', name: '演武场街买手店 & 胶片红砖巷', meta: '步行 3 分钟串联 4 家概念店，避开中午强顶光' },
+        { time: '15:00 · 建筑光影', lock: '顺路穿插', name: '圣水洞旧工厂红砖庭院展廊', meta: '免费入场 · 适合用灵光 400 与松下黑白出片' },
+        { time: '16:30 · 日落机位', lock: '自动顺路', name: '汉江汝矣岛水光广场', meta: '5 号线汝矣渡口站 2 号口 350m · 落日前半小时逆光绝美' }
+      ],
+      stays: () => [
+        { time: '连住 3 晚 · 地铁口', lock: '双线换乘', name: '明洞 / 乙支路三街精品设计酒店', meta: '步行 4 分钟到 2/3 号线换乘站，机场大巴 6015 门前直达' },
+        { time: '备选方案 A', lock: '安静文艺', name: '安国北村改造韩屋小院', meta: '步行即达三清洞与景福宫，清晨 8 点独享空巷' },
+        { time: '备选方案 B', lock: '夜生活便利', name: '延南洞轻奢民宿（近机场快线）', meta: 'AREX 弘大入口站直达不换乘，夜宵步行 3 分钟全覆盖' }
+      ],
+      gifts: () => [
+        { time: '伴手礼 · 顺路买', lock: '免绕路', name: 'Tamburins 护手霜 & 圣水限定挂件', meta: '圣水旗舰店现场退税，买完直接回酒店放行李' },
+        { time: '独立书店', lock: '小众纪念', name: 'Point of View 圣水文具与胶片明信片', meta: '三层木质选品店，买完直接进乌托邦纪念清单' },
+        { time: '超市扫货', lock: '机场前夜', name: '乐天玛特首尔站店 · 蜂蜜黄油杏仁/海苔', meta: '满 15,000 韩元现场即时退税，清单同步进「方舟」' }
+      ]
+    };
+
+    function renderEdenWb() {
+      const box = document.getElementById('edenWbCards');
+      const items = EDEN_WB_DATA[activeEdenWbTab]();
+      box.innerHTML = items.map(it => `
+        <div class="eden-slot-card ${it.highlight ? 'highlighted' : ''}">
+          <div class="eden-slot-top">
+            <span class="eden-slot-time">${it.time}</span>
+            <span class="eden-slot-lock">${it.lock}</span>
+          </div>
+          <strong>${it.name}</strong>
+          <p>${it.meta}</p>
+        </div>
+      `).join('');
+    }
+    renderEdenWb();
+
+    document.querySelectorAll('#edenWbTabs .eden-wb-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeEdenWbTab = btn.dataset.edenTab;
+        document.querySelectorAll('#edenWbTabs .eden-wb-tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderEdenWb();
+      });
+    });
+
+    document.getElementById('edenWbSwapBtn').addEventListener('click', () => {
+      activeEdenWbTab = 'dining';
+      document.querySelectorAll('#edenWbTabs .eden-wb-tab').forEach(b => b.classList.toggle('active', b.dataset.edenTab === 'dining'));
+      edenWbDinnerIdx = (edenWbDinnerIdx + 1) % EDEN_DINNER_SWAPS.length;
+      renderEdenWb();
+      showToast(currentLang === 'en' ? 'Swapped dinner in 0ms — locked stops untouched!' : '0ms 局部单换晚餐成功，已锁定站点纹丝不动！');
+    });
+
+    document.getElementById('edenWbPasteBtn').addEventListener('click', () => {
+      activeEdenWbTab = 'dining';
+      document.querySelectorAll('#edenWbTabs .eden-wb-tab').forEach(b => b.classList.toggle('active', b.dataset.edenTab === 'dining'));
+      edenWbExtraSpot = {
+        time: '15:15 · 小红书粘贴并入',
+        lock: 'AI 自动顺路插入',
+        name: 'Onion 圣水废墟风面包房（剪贴板种草）',
+        meta: '已自动插在演武场街之后 · 步行仅 190m，同步写入乌托邦离线包',
+        highlight: true
+      };
+      renderEdenWb();
+      showToast(currentLang === 'en' ? 'Pasted spot auto-routed into Day 1!' : '已把剪贴板种草店顺路并入 Day 1 并同步乌托邦！');
+    });
+
+    // Utopia Full Roadbook Interactive Stage
+    const UTOPIA_FULL_STOPS = [
+      {
+        img: './assets/utopia-ikseon.jpg',
+        meta: 'DAY 01 · STOP 02/16 · 100% OFFLINE CACHED',
+        local: '서울 종로구 익선동 166-31',
+        walk: '钟路三街站 4 号口出，直行 180m 见石砖巷右拐即达韩屋茶室群。',
+        backup: '双备选真店：清水堂抹茶屋（排队少）/ 温花舒芙蕾',
+        stamped: true
+      },
+      {
+        img: './assets/utopia-cathedral.jpg',
+        meta: 'DAY 02 · STOP 06/16 · 100% OFFLINE CACHED',
+        local: '서울 중구 명동길 74 명동성당',
+        walk: '乙支路三街站 12 号口直行 350m，日落前半小时阶梯红砖逆光极通透。',
+        backup: '双备选真店：明洞饺子本馆 / Molto 露台浓缩咖啡',
+        stamped: false
+      },
+      {
+        img: './assets/utopia-coffee.jpg',
+        meta: 'DAY 03 · STOP 11/16 · 100% OFFLINE CACHED',
+        local: '서울 성동구 연무장길 45',
+        walk: '2 号线圣水站 3 号口直行 220m 红砖街口，先拿号再逛隔壁买手店。',
+        backup: '双备选真店：Center Coffee 首尔林店 / Lowkey 烘焙',
+        stamped: true
+      }
+    ];
+    let activeUtopiaFullIdx = 0;
+
+    function renderUtopiaFull() {
+      const st = UTOPIA_FULL_STOPS[activeUtopiaFullIdx];
+      document.getElementById('utopiaHeroImg').src = st.img;
+      document.getElementById('utopiaPhotoMeta').textContent = st.meta;
+      document.getElementById('utopiaLocalAddr').textContent = st.local;
+      document.getElementById('utopiaWalkGuide').textContent = st.walk;
+      document.getElementById('utopiaBackupText').textContent = st.backup;
+      const stampEl = document.getElementById('utopiaStampImg');
+      stampEl.classList.toggle('stamped', st.stamped);
+      document.getElementById('utopiaStampState').textContent = st.stamped ? '已盖章打卡' : '待打卡 · 点下方盖章';
+    }
+    renderUtopiaFull();
+
+    document.querySelectorAll('#utopiaFullTabs .utopia-stop-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeUtopiaFullIdx = Number(btn.dataset.ustop);
+        document.querySelectorAll('#utopiaFullTabs .utopia-stop-tab').forEach(b => b.classList.toggle('active', b === btn));
+        renderUtopiaFull();
+      });
+    });
+
+    document.getElementById('utopiaStampBtn').addEventListener('click', () => {
+      const st = UTOPIA_FULL_STOPS[activeUtopiaFullIdx];
+      st.stamped = !st.stamped;
+      renderUtopiaFull();
+      showToast(st.stamped ? '咚！已加盖小黑旅手刻油墨打卡章' : '已取消该站打卡印章');
+    });
+
+    document.getElementById('utopiaCopyFullBtn').addEventListener('click', async () => {
+      const addr = UTOPIA_FULL_STOPS[activeUtopiaFullIdx].local;
+      try { await navigator.clipboard.writeText(addr); } catch {}
+      showToast(`已复制原文地址给司机：${addr}`);
+    });
+
+    /* ================= 3. CHAPTER 03: THE ARK INTERACTIVE CONSOLE ================= */
+    const ARK_RATES = {
+      KRW: '实时参考：1000 KRW ≈ ¥5.25',
+      JPY: '实时参考：100 JPY ≈ ¥4.82',
+      HKD: '实时参考：100 HKD ≈ ¥93.40',
+      USD: '实时参考：10 USD ≈ ¥72.40'
+    };
+    let arkTotalCny = 784.5;
+    let arkCount = 3;
+    let arkPeople = 3;
+    function renderArkLedger() {
+      const per = (arkTotalCny / arkPeople).toFixed(1);
+      document.getElementById('arkPeopleText').textContent = `${arkPeople} 人均摊`;
+      document.getElementById('arkPerPerson').textContent = `¥ ${per}`;
+      document.getElementById('arkTotalSub').textContent = `本趟共 ${arkCount} 笔 · 合计折合 ¥ ${arkTotalCny.toFixed(1)}`;
+      document.getElementById('arkSettleText').textContent = `小黑先垫付 ¥${arkTotalCny.toFixed(1)} → 每位同行旅伴转 ¥${per}；恢复信号自动合并至云端账本。`;
+    }
+    document.querySelectorAll('#arkCurrencyBtns .ark-mini-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#arkCurrencyBtns .ark-mini-pill').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('arkRateText').textContent = ARK_RATES[btn.dataset.cur];
+      });
+    });
+    document.querySelectorAll('[data-ark-add]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        arkTotalCny += Number(btn.dataset.arkCny);
+        arkCount += 1;
+        renderArkLedger();
+        showToast(`已记入「${btn.dataset.arkAdd}」¥${btn.dataset.arkCny}（离线可记 · 自动同步）`);
+      });
+    });
+    document.querySelectorAll('[data-ark-people]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        arkPeople = Number(btn.dataset.arkPeople);
+        document.querySelectorAll('[data-ark-people]').forEach(b => b.classList.toggle('active', b === btn));
+        renderArkLedger();
+      });
+    });
+
+    const ARK_PHRASES = [
+      { lang: '한국어 · OFFLINE', foreign: '사장님, 고수 빼고 덜 맵게 해주세요.', zh: '老板，请不要放香菜，做微辣谢谢。' },
+      { lang: '日本語 · OFFLINE', foreign: 'すみません、別々にお会計できますか？', zh: '你好，请问可以帮我们分开结账吗？' },
+      { lang: 'ENGLISH · OFFLINE', foreign: 'Could you drop us off near Gate 3, please?', zh: '麻烦把我们停在 3 号口附近，谢谢！' }
+    ];
+    let arkPhraseIdx = 0;
+    document.getElementById('arkFlipBtn').addEventListener('click', () => {
+      document.getElementById('arkTransForeign').classList.toggle('flipped');
+    });
+    document.getElementById('arkNextPhraseBtn').addEventListener('click', () => {
+      arkPhraseIdx = (arkPhraseIdx + 1) % ARK_PHRASES.length;
+      const p = ARK_PHRASES[arkPhraseIdx];
+      document.getElementById('arkTransLangTag').textContent = p.lang;
+      document.getElementById('arkTransForeign').textContent = p.foreign;
+      document.getElementById('arkTransZh').textContent = p.zh;
+    });
+    document.querySelectorAll('#arkCheckList .ark-check-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('done');
+        btn.querySelector('.ark-check-box').textContent = btn.classList.contains('done') ? '✓' : '';
+      });
+    });
+
+    /* ================= 4. CHAPTER 04: DONKEY FM TURNTABLE & BABEL CHAT ================= */
+    const radioCard = document.getElementById('radioTurntableCard');
+    const radioVinylImg = document.getElementById('radioVinylImg');
+    const radioStatusText = document.getElementById('radioStatusText');
+    let radioSpinning = true;
+
+    document.querySelectorAll('.radio-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.radioTheme;
+        document.querySelectorAll('.radio-mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        radioCard.classList.toggle('light-mode', mode === 'light');
+        radioCard.classList.toggle('aod-mode', mode === 'aod');
+        if (mode === 'light') {
+          radioVinylImg.src = './assets/radio-vinyl-light.jpg';
+          radioStatusText.textContent = 'DONKEY FM · 浅色奶油白胶 + 珠光转盘';
+        } else if (mode === 'aod') {
+          radioVinylImg.src = './assets/radio-vinyl-dark.jpg';
+          radioStatusText.textContent = 'OLED 纯黑息屏态 · 抗烧屏漂移 + 防误触';
+        } else {
+          radioVinylImg.src = './assets/radio-vinyl-dark.jpg';
+          radioStatusText.textContent = 'DONKEY FM · 公网 / 近场 AWDL 双模同听';
+        }
+      });
+    });
+
+    document.getElementById('radioSpinToggleBtn').addEventListener('click', () => {
+      radioSpinning = !radioSpinning;
+      radioVinylImg.classList.toggle('paused', !radioSpinning);
+      document.getElementById('radioSpinIcon').textContent = radioSpinning ? '❚❚' : '▶';
+      document.getElementById('radioSpinLabel').textContent = radioSpinning ? '暂停黑胶旋转（33⅓ RPM）' : '继续黑胶旋转（33⅓ RPM）';
+    });
+
+    let babelOfflineMode = true;
+    const babelNetToggle = document.getElementById('babelNetToggle');
+    babelNetToggle.addEventListener('click', () => {
+      babelOfflineMode = !babelOfflineMode;
+      babelNetToggle.classList.toggle('cloud', !babelOfflineMode);
+      babelNetToggle.textContent = babelOfflineMode
+        ? '● 飞行模式 · AWDL 局域网直连 ↻'
+        : '☁ 异地公网 · 云端实时同步 ↻';
+      document.getElementById('babelMsg1').textContent = babelOfflineMode
+        ? '刚登机开了飞行模式，居然不用连机上 Wi-Fi 也能秒收你发的照片和语音！'
+        : '哪怕分头在不同街区逛街，公网云端照样秒推消息、共享实时歌单！';
+    });
+
+    /* ================= 5. 5 WORLDS INTERACTIVE PHONE STAGE ================= */
     const worldTabs = document.querySelectorAll('.world-tab');
     const screenPanes = document.querySelectorAll('.screen-pane');
     const tabbarBtns = document.querySelectorAll('[data-world-jump]');
@@ -2733,13 +4449,13 @@
 
     let edenStreamTimer = null;
     const EDEN_DINNERS = [
-      '19:00 碳烤韩牛（已自动写入避难所预算）',
+      '19:00 碳烤韩牛（已自动写入方舟账本预算）',
       '19:00 圣水洞马铃薯排骨汤（已局部替换 · 其余站点锁定不变）',
       '19:00 延南洞炭火烤鳗鱼（已局部替换 · 忌口已自动筛查）'
     ];
     let edenDinnerIdx = 0;
     function buildEdenSample() {
-      return `已为你排好 2 日「圣水洞漫游 + 汉江晚风」离线快闪路线：\n\nDay 1 · 红砖咖啡与烤肉\n10:30 圣水站 3 号口集合 → 先拿盐面包\n14:20 演武场街买手店顺路逛拍\n${EDEN_DINNERS[edenDinnerIdx]}\n\nDay 2 · 汉江拉面与落日\n16:30 汝矣岛汉江公园租野餐垫\n18:40 现场煮拉面，用徕卡 Q3 拍实况发到「世界」`;
+      return `已为你排好 2 日「圣水洞漫游 + 汉江晚风」离线快闪路线：\n\nDay 1 · 红砖咖啡与烤肉\n10:30 圣水站 3 号口集合 → 先拿盐面包\n14:20 演武场街买手店顺路逛拍\n${EDEN_DINNERS[edenDinnerIdx]}\n\nDay 2 · 汉江拉面与落日\n16:30 汝矣岛汉江公园租野餐垫\n18:40 现场煮拉面，用灵光 400 拍实况发到「浮世」`;
     }
 
     function runEdenStream() {
@@ -2779,7 +4495,7 @@
       showToast(currentLang === 'en' ? 'Swapped dinner in 0ms — locked stops untouched!' : '0ms 局部单换晚餐完成，其余已改站点纹丝不动！');
     });
 
-    // Shelter 180° Face-to-Face Offline Translator toggle inside phone
+    // Ark 180° Face-to-Face Offline Translator toggle inside phone
     const TRANS_PHRASES = [
       { zh: '老板，请不要放香菜，做微辣谢谢。', foreign: '사장님, 고수 빼고 덜 맵게 해주세요.' },
       { zh: '请问去圣水站 3 号口往哪边走？', foreign: '성수역 3번 출구로 가려면 어느 쪽인가요?' },
@@ -2811,7 +4527,7 @@
       document.getElementById('transZhText').textContent = TRANS_PHRASES[transIdx].zh;
     });
 
-    // Utopia Offline Signboard Switcher inside phone (zero stamps)
+    // Utopia Offline Signboard Switcher inside phone
     const UTOPIA_STOPS = [
       {
         progress: '首尔 · 第 3 / 18 站',
@@ -2832,7 +4548,7 @@
         time: '17:30 — 19:20',
         local: '여의도 한강공원 물빛광장',
         zh: '汝矣岛汉江公园 · 5 号线汝矣渡口站 2 号口步行 5 分钟',
-        tip: '便利店自助煮拉面配炸鸡，日落前半小时用富士 FXN R 或徕卡 Q3 拍逆光绝美。'
+        tip: '便利店自助煮拉面配炸鸡，日落前半小时用灵光 400 或徕卡 Q3 拍逆光绝美。'
       }
     ];
     let currentStopIdx = 0;
@@ -2857,7 +4573,7 @@
       showToast(currentLang === 'en' ? `Copied local address: ${addr}` : `已复制原文地址：${addr}`);
     });
 
-    // Shelter Live Split Calculator inside phone
+    // Ark Live Split Calculator inside phone
     let splitItems = [
       { name: '圣水洞烤肉', cny: 420 },
       { name: '盐面包 + 冰美式', cny: 156 },
@@ -2890,7 +4606,7 @@
       });
     });
 
-    // World Photo Stack Flip inside phone
+    // Ukiyo Photo Stack Flip inside phone
     let topPhoto = 0;
     const photoCards = Array.from(document.querySelectorAll('#photoDeck .photo-card'));
     function layoutPhotoDeck() {
@@ -2909,8 +4625,21 @@
     document.getElementById('photoDeck').addEventListener('click', flipPhoto);
     document.getElementById('flipPhotoBtn').addEventListener('click', flipPhoto);
 
-    /* ================= 3. INTERACTIVE 7-BRAND FILM CAMERA DARKROOM ================= */
+    /* ================= 6. INTERACTIVE 16-STOCK AURA FILM CAMERA DARKROOM ================= */
     const CAMERA_BODIES = {
+      'aura-400': {
+        shortName: '灵光 400',
+        code: 'AURA 400 · PHYSICAL NEGATIVE',
+        title: '厚润暗房密度 · 120 片边',
+        desc: '基于公开摄影密度学（H-D 负片曲线 + C-41 DIR 染料层间抑制 + Beer-Lambert RA-4 印放响应）100% 独立烘焙的 33³ 16-bit 3D LUT。丝绒黑位配奶油高光滚降，默认套用无齿孔哑光「120 暗房片边」与微晕琥珀卷号。',
+        lut: 'Aura 400 H-D / C-41 / RA-4 · 33³ 16-bit LUT',
+        haptic: '0ms → 34ms 中画幅 120 镜间快门沉稳双击',
+        mark: '120 暗房片边 · 哑光黑底 + 光学微晕琥珀卷号',
+        lens: '35mm · 24MP 融合 / 48MP 超清 + 硬件白平衡',
+        img: './assets/cam-sample-aura-400.jpg',
+        wav: './assets/cam-shutter-aura-400.wav',
+        btn: '按下灵光 400 快门 · 试听 48kHz 120 镜间快门声'
+      },
       'fuji-fxn': {
         shortName: 'FXN R',
         code: 'FUJIFILM · FXN R',
@@ -2920,7 +4649,7 @@
         haptic: '0ms → 34ms 双帘幕 + 96ms 卷片齿轮余振',
         mark: '无边框 7 段折角石英 LED 发光日期背',
         lens: '35mm · -0.85 EV 胶片暗调测光',
-        img: './assets/cam-sample-fuji-fxn.jpg?v=dog2',
+        img: './assets/cam-sample-fuji-fxn.jpg',
         wav: './assets/cam-shutter-fuji-fxn.wav',
         btn: '按下富士 FXN 快门 · 试听 48kHz 焦平面机械快门声'
       },
@@ -2933,7 +4662,7 @@
         haptic: '0ms → 22ms X100 轻锐镜间快门微振',
         mark: '美术馆纯白明信片 + 官方 FUJIFILM 商标',
         lens: '35mm · f/2.0 真实 EXIF 直出',
-        img: './assets/cam-sample-fuji-cn.jpg?v=dog2',
+        img: './assets/cam-sample-fuji-cn.jpg',
         wav: './assets/cam-shutter-fuji-cn.wav',
         btn: '按下富士 CN 快门 · 试听 48kHz X100 镜间快门声'
       },
@@ -2946,7 +4675,7 @@
         haptic: '0ms → 28ms μ-II / PEN-F 灵巧弹簧双段',
         mark: '美术馆展陈白框 + 官方 OLYMPUS 蓝金标',
         lens: '35mm · f/2.0 3:2 经典胶片画幅',
-        img: './assets/cam-sample-olympus.jpg?v=dog2',
+        img: './assets/cam-sample-olympus.jpg',
         wav: './assets/cam-shutter-olympus.wav',
         btn: '按下奥林巴斯快门 · 试听 48kHz 清脆双段快门声'
       },
@@ -2959,7 +4688,7 @@
         haptic: '0ms → 42ms → 104ms 全画幅大反光板三段重击',
         mark: '经典壹帧纯白底栏 + 官方红标 Canon',
         lens: '28mm · f/1.8 柔和微黑柔人像',
-        img: './assets/cam-sample-canon-5d.jpg?v=dog2',
+        img: './assets/cam-sample-canon-5d.jpg',
         wav: './assets/cam-shutter-canon-5d.wav',
         btn: '按下佳能 5D 快门 · 试听 48kHz 大反光板机械快门声'
       },
@@ -2972,7 +4701,7 @@
         haptic: '0ms 零迟滞极速镜间单点微弹（零机震）',
         mark: '哑光炭黑街头暗框 + 官方反白 RICOH 标',
         lens: '28mm · f/2.8 3:2 街头人文定焦',
-        img: './assets/cam-sample-ricoh-gr.jpg?v=dog2',
+        img: './assets/cam-sample-ricoh-gr.jpg',
         wav: './assets/cam-shutter-ricoh-gr.wav',
         btn: '按下理光 GR 快门 · 试听 48kHz 极速镜间快门声'
       },
@@ -2985,7 +4714,7 @@
         haptic: '0ms → 46ms 德系黄铜阻尼双击',
         mark: 'Leica FOTOS 矢量红标白边',
         lens: '28mm · f/1.7 硬件测光直出',
-        img: './assets/cam-sample-leica-q3.jpg?v=dog2',
+        img: './assets/cam-sample-leica-q3.jpg',
         wav: './assets/cam-shutter-leica-q3.wav',
         btn: '按下徕卡快门 · 试听 48kHz 真实机械快门声'
       },
@@ -2998,7 +4727,7 @@
         haptic: '0ms 深沉低频共振 + 46ms 丝滑叶片闭合',
         mark: 'Phocus 中画幅宽底画册框 + 官方 HASSELBLAD 标',
         lens: '48mm · f/2.5 中画幅自然宽容度',
-        img: './assets/cam-sample-hasselblad-x2d.jpg?v=dog2',
+        img: './assets/cam-sample-hasselblad-x2d.jpg',
         wav: './assets/cam-shutter-hasselblad-x2d.wav',
         btn: '按下哈苏快门 · 试听 48kHz 中画幅镜间快门声'
       },
@@ -3011,7 +4740,7 @@
         haptic: '0ms → 32ms 35mm 电影钛合金双帘幕清脆快门',
         mark: '暗黑电影片边底栏 + 赤橙 CINESTILL 800T 编号',
         lens: '28mm · f/1.8 夜景钨丝灯 3:2 宽幅',
-        img: './assets/cam-sample-cinestill-800t.jpg?v=520',
+        img: './assets/cam-sample-cinestill-800t.jpg',
         wav: './assets/cam-shutter-cinestill-800t.wav',
         btn: '按下 800T 快门 · 试听 48kHz 电影双帘幕快门声'
       },
@@ -3019,12 +4748,12 @@
         shortName: '撕拉片',
         code: 'FUJIFILM · FP-100C',
         title: '绝版撕拉片温润人像与实扫化学渗边相纸',
-        desc: '复刻小红书爆火的绝版富士 FP-100C 撕拉片影调，奶油温润肤色配微冷青灰暗部。实装真实扫描的棉质撕拉相纸与正片叠底化学药水渗边咬合，以及官方 FUJIFILM 纯字标。',
+        desc: '复刻绝版富士 FP-100C 撕拉片影调，奶油温润肤色配微冷青灰暗部。实装真实扫描的棉质撕拉相纸与正片叠底化学药水渗边咬合，以及官方 FUJIFILM 纯字标。',
         lut: 'Fujifilm FP-100C Peel-Apart · 33³ 3D LUT',
         haptic: '0ms → 38ms 中画幅 Copal 镜间快门厚重机械响',
         mark: '实扫棉质撕拉片相纸 + 化学渗边咬合 + FUJIFILM 标',
         lens: '48mm · f/2.0 人像中焦直出',
-        img: './assets/cam-sample-fuji-fp100c.jpg?v=520',
+        img: './assets/cam-sample-fuji-fp100c.jpg',
         wav: './assets/cam-shutter-fuji-fp100c.wav',
         btn: '按下撕拉片快门 · 试听 48kHz Copal 镜间快门声'
       },
@@ -3037,7 +4766,7 @@
         haptic: '0ms → 22ms → 56ms 经典 35mm 单反三段反光板',
         mark: '暖白胶片画廊相纸 + 经典金标 KODAK PORTRA 400',
         lens: '35mm · f/1.8 经典人像宽容度',
-        img: './assets/cam-sample-kodak-portra400.jpg?v=520',
+        img: './assets/cam-sample-kodak-portra400.jpg',
         wav: './assets/cam-shutter-kodak-portra400.wav',
         btn: '按下 Portra 快门 · 试听 48kHz 单反布帘快门声'
       },
@@ -3050,7 +4779,7 @@
         haptic: '0ms → 26ms 轻快复古旁轴快门 + 轻盈过片滴答',
         mark: '复古暖黄相纸 + KODAK GOLD 200 与橙色石英日期',
         lens: '24mm · f/1.8 广角旅行抓拍',
-        img: './assets/cam-sample-kodak-gold200.jpg?v=520',
+        img: './assets/cam-sample-kodak-gold200.jpg',
         wav: './assets/cam-shutter-kodak-gold200.wav',
         btn: '按下 Gold 200 快门 · 试听 48kHz 旁轴机械快门声'
       },
@@ -3063,7 +4792,7 @@
         haptic: '0ms → 18ms 极简全画幅精密微振快门',
         mark: '哑光曜石黑画框 + 官方反白 SIGMA 矢量标',
         lens: '48mm · f/2.0 3:2 电影焦段直出',
-        img: './assets/cam-sample-sigma-fp.jpg?v=520',
+        img: './assets/cam-sample-sigma-fp.jpg',
         wav: './assets/cam-shutter-sigma-fp.wav',
         btn: '按下适马 fp 快门 · 试听 48kHz 极简精密快门声'
       },
@@ -3076,7 +4805,7 @@
         haptic: '0ms → 30ms S9 紧凑阻尼机械双脆响',
         mark: '日系画册哑光珍珠白框 + 官方纯黑 LUMIX 矢量标',
         lens: '35mm · f/2.0 空气感微黑柔直出',
-        img: './assets/cam-sample-lumix-neo.jpg?v=540',
+        img: './assets/cam-sample-lumix-neo.jpg',
         wav: './assets/cam-shutter-lumix-neo.wav',
         btn: '按下 LUMIX Neo 快门 · 试听 48kHz 紧凑机械快门声'
       },
@@ -3084,12 +4813,12 @@
         shortName: '松下黑白',
         code: 'LUMIX S9 · LEICA MONOCHROME',
         title: '松下 × 徕卡联名德味银盐高反差黑白',
-        desc: '基于 Panasonic LUMIX S9 原厂 LEICA Monochrome 引擎打造，补齐 15 台机身唯一纯黑白胶片机。高光通透、暗部深邃丝绒黑、自带晴空立体压暗与德味微暗角，配深炭银盐画廊暗框与反白 LUMIX 标。',
+        desc: '基于 Panasonic LUMIX S9 原厂 LEICA Monochrome 引擎打造，全系纯黑白德味银盐胶片机。高光通透、暗部深邃丝绒黑、自带晴空立体压暗与德味微暗角，配深炭银盐画廊暗框与反白 LUMIX 标。',
         lut: 'LUMIX S9 LEICA Mono · 33³ 16-bit 银盐黑白 LUT',
         haptic: '0ms → 38ms 德日联名黄铜阻尼机械双击',
         mark: '深炭银盐画廊暗框 + 官方反白 LUMIX 矢量标',
         lens: '35mm · f/1.8 3:2 街头黑白直出',
-        img: './assets/cam-sample-lumix-mono.jpg?v=540',
+        img: './assets/cam-sample-lumix-mono.jpg',
         wav: './assets/cam-shutter-lumix-mono.wav',
         btn: '按下徕卡单色快门 · 试听 48kHz 阻尼机械快门声'
       },
@@ -3097,23 +4826,23 @@
         shortName: '松下 V2',
         code: 'LUMIX S9 · CINELIKE V2',
         title: '沉稳松下绿与影院级高光滚降',
-        desc: '基于 Panasonic LUMIX S9 原厂 Cinelike V2 照片风格引擎并优化高光延展打造。保留松下电影机招牌的沉稳绿调、立体对比与柔和肤色，拍照与录视频双栖直出，配深炭影院框与官方反白 LUMIX 标。',
+        desc: '基于 Panasonic LUMIX S9 原厂 Cinelike V2 照片风格引擎并优化高光延展打造。保留松下电影机招牌的沉稳绿调、立体对比与柔和肤色，配深炭影院框与官方反白 LUMIX 标。',
         lut: 'LUMIX S9 Cinelike V2 · 33³ 电影直出 LUT',
         haptic: '0ms → 32ms 松下电影机干脆阻尼快门',
         mark: '深炭暗影影院框 + 官方反白 LUMIX 矢量标',
         lens: '28mm · f/2.0 3:2 影院焦段直出',
-        img: './assets/cam-sample-lumix-v2.jpg?v=540',
+        img: './assets/cam-sample-lumix-v2.jpg',
         wav: './assets/cam-shutter-lumix-v2.wav',
         btn: '按下 Cinelike V2 快门 · 试听 48kHz 电影机快门声'
       }
     };
 
-    let activeCameraKey = 'leica-q3';
+    let activeCameraKey = 'aura-400';
     const shutterAudioCache = {};
     const cameraPrintImg = document.getElementById('cameraPrintImg');
 
     function playShutterSound(key, pulse = true) {
-      const spec = CAMERA_BODIES[key] || CAMERA_BODIES['leica-q3'];
+      const spec = CAMERA_BODIES[key] || CAMERA_BODIES['aura-400'];
       if (!shutterAudioCache[key]) {
         shutterAudioCache[key] = new Audio(spec.wav);
       }
@@ -3135,7 +4864,7 @@
         b.classList.toggle('active', b.dataset.cam === key);
       });
       cameraPrintImg.src = spec.img;
-      cameraPrintImg.alt = `${spec.code} 实测 3D LUT 与原厂水印样片`;
+      cameraPrintImg.alt = `${spec.code} 实测 3D LUT 与暗房片边样片`;
       document.getElementById('camSpecCode').textContent = spec.code;
       document.getElementById('camSpecTitle').textContent = spec.title;
       document.getElementById('camSpecDesc').textContent = spec.desc;
@@ -3159,7 +4888,7 @@
       playShutterSound(activeCameraKey, true);
     });
 
-    /* ================= 4. ARCADE ART 3D TILT ================= */
+    /* ================= 7. ARCADE ART 3D TILT ================= */
     const tiltStage = document.getElementById('arcadeTiltStage');
     const tiltCard = document.getElementById('arcadeTiltCard');
     tiltStage.addEventListener('pointermove', (e) => {
@@ -3642,24 +5371,55 @@
       }
     });
 
-    /* ================= 6. BILINGUAL (中 / EN) SWITCHER ================= */
+
+
+    /* ================= 8. BILINGUAL (中 / EN) SWITCHER ================= */
     const I18N = {
       zh: {
         brand: '小黑旅',
-        nav_worlds: '五座世界',
-        nav_camera: '胶片暗房',
-        nav_arcade: '候机游戏工坊',
-        nav_download: '登机口 & 日志',
+        nav_pillars: '六大版图',
+        nav_camera: '灵光相机',
+        nav_utopia_eden: '伊甸园 · 乌托邦',
+        nav_ark: '方舟总控',
+        nav_babel: '巴别 · 电台',
+        nav_arcade: '候机游戏',
+        nav_download: '登机口',
         nav_cta: '下载 iOS 版',
-        hero_headline: '把十五台经典相机、<span class="hl-red">离线认路</span><br>与<span class="hl-pill">候机开黑</span>，都装进口袋。',
-        hero_copy: '别再把攻略丢在微信聊天记录里翻到手抽筋了。小黑旅替结伴自由行的你们装好 15 台实测 3D LUT 胶片与电影相机（带 CineStill 800T 物理红晕、实扫撕拉片相纸与半格双拼）、独立「小黑旅电台」后台锁屏黑胶同听（异地公网与飞机离线近场双模）、离线逐站认路牌、多币种共同账本，还有等车时随手离线近场直连开黑的羽毛球和汪汪连连看。',
+        hero_headline: '一座装进口袋的<span class="hl-red">私密旅伴宇宙</span>，<br>从<span class="hl-pill">灵光暗房</span>到离线同游。',
+        hero_copy: '把结伴自由行真正需要的一切放进同一台 iPhone：灵光相机 16 卷 3D LUT 胶片与 4K ARRI 电影色、伊甸园 AI 4 栏工作台、乌托邦离线实名认路牌、方舟拼好饭多币种 AA 与 180° 离线语音翻译、巴别飞行模式无网私聊与 Donkey FM 锁屏黑胶同听，还有浮世挚友胶片墙与候机游戏工坊。',
         hero_cta1: '领取登机牌 · 下载 iOS 版',
-        hero_cta2: '网页直接试玩小游戏',
-        camera_sec_title: '把十五台经典相机，<br>装进你的 iPhone 随手拍。',
-        camera_sec_desc: '内置 15 套真机实测与官方固件 3D LUT 胶片色彩、CineStill 800T 物理红晕、实扫撕拉相纸与半格双拼，搭配一机一专属线性马达快门震感与 48kHz 快门声。点右侧机种直接对比影调、试听快门声。',
-        camera_card_title: '不只是滤镜，是一整套相机手感',
-        camera_card_lead: '无需先打开「发动态」，从首页左上角随时抓拍；原生液态玻璃取景、无打断连拍入卷，随时回暗房无损换机重印。',
-        camera_stage_tip: '点选上方 15 台机种即可在网页直接对比真实 3D LUT 冲印样片、官方商标水印与 48kHz 机械快门声。',
+        hero_cta2: '浏览六大核心版图',
+        pillars_kicker: 'DONKEY PANTHEON · 6 PILLARS IN ONE NATIVE APP',
+        pillars_hint: '点图腾直达 ↓',
+        p_aura_name: '灵光相机',
+        p_aura_brief: '16 卷 3D LUT、灵光 400、48MP 超清、4K ARRI 视频与锁屏直拍',
+        p_eden_name: '伊甸园',
+        p_eden_brief: 'SSE 流式 AI 策展、4 栏行程工作台、0ms 单站换餐与种草店一键并入',
+        p_utopia_name: '乌托邦',
+        p_utopia_brief: '3D 地球仪直飞、离线实名真店路书、大字原文认路牌与手刻油墨打卡章',
+        p_ark_name: '方舟',
+        p_ark_brief: '拼好饭多币种 AA 账本、180° 面对面离线语音翻译、应急手指卡与五语种',
+        p_babel_name: '巴别 · 电台',
+        p_babel_brief: '公网+飞行模式 AWDL 无网私聊、聊天内 Donkey FM 黑胶同听与自制贴纸',
+        p_ukiyo_name: '浮世 · 工坊',
+        p_ukiyo_brief: '纯黑白挚友胶片动态流、原比例实况大图、热装小游戏与 6 款旅伴桌游',
+        camera_sec_title: '灵光相机：16 卷胶片暗房，<br>与 4K ARRI 电影直出。',
+        camera_sec_desc: '内置 16 卷 16-bit 3D LUT（含原创物理负片「灵光 400」、CineStill 800T 物理红晕、实扫撕拉片相纸与 LUMIX S9 三色），支持 24MP 融合 / 48MP 超清直出、4K 60fps 无水印 ARRI 视频与 2500K–9500K 真机硬件白平衡。',
+        camera_card_title: '从锁屏底角一按直拍，整套物理光学与暗房手感',
+        camera_card_lead: '支持替换 iOS 锁屏快捷按键直接跳过开屏秒启取景；无打断连拍入底片卷，随时回暗房无损换卷、换 9 款实扫相框重印。',
+        camera_stage_tip: '点选上方 16 卷胶片即可在网页直接对比真实 3D LUT 冲印样片、原厂/暗房片边与 48kHz 快门声。',
+        utopia_eden_title: '行前伊甸园 AI 排程，<br>落地乌托邦全离线带路。',
+        utopia_eden_desc: '告别零散的聊天截图与冗长纯文本攻略。在伊甸园用 4 栏工作台精准敲定每一家实名真店，一键原位同步到乌托邦，下飞机开飞行模式照样看清地铁出口、备选店与大字原文认路牌。',
+        ark_sec_title: '方舟总控：算清每笔外币，<br>开口就能面对面翻译。',
+        ark_sec_desc: '把旅途中最容易手忙脚乱的琐事收进同一张登机牌控制台：多币种拼好饭 AA、180° 面对面离线语音翻译、行前清单、应急手指卡与五国语言全量离线包。',
+        babel_sec_title: '巴别零流量私聊与黑胶电台，<br>浮世只留给同行挚友。',
+        babel_sec_desc: '飞机开飞行模式也能通过苹果 AWDL 点对点近场发消息、甩自制贴纸；聊天框内一键开启 Donkey FM，把 QQ 音乐 / 网易云实时推给好友黑胶锁屏同听；精彩成片沉淀在零算法的「浮世」私密动态墙。',
+        worlds_sec_title: '五座寓言世界，装进同一排底栏。<br>右侧真机屏可以直接点着试。',
+        worlds_sec_desc: '底部五枚全新单线定制图腾对应「浮世 · 乌托邦 · 伊甸园 · 方舟 · 巴别」五大原生板块，配合 iOS 26/27 悬浮液态玻璃导航栏，点左侧任意一行即可在右侧真机沙盒实时交互。',
+        arcade_sec_title: '候机、等位、坐夜车？<br>顺手拉旅伴<span style="color:var(--red);">开一局黑。</span>',
+        arcade_sec_desc: '巴别群聊内置独立游戏工坊：新游戏云端热装免重装 App，离线单机也能刷排行，连上网还能 4 位房号跨屏 1v1 实时互扣。现在不用装 App，点下面按钮在浏览器里就能直接试玩。',
+        download_sec_title: '登机口已开放。<br>每次更新，云端实时同步。',
+        download_sec_desc: 'App 内自带「关于与更新」一键查新，这里也会直接同步香港服务器上的最新发版记录与 IPA 下载入口。',
         latest_label: '当前线上最新发行',
         stub_title: '拿走最新版<br>直接装上手机',
         stub_desc: '支持手机号验证码与 Google 账号快捷登录，支持简中 / 繁中 / 英 / 韩 / 日五国语言。',
@@ -3673,20 +5433,49 @@
       },
       en: {
         brand: 'Donkey',
-        nav_worlds: '5 Worlds',
-        nav_camera: 'Film Camera',
-        nav_arcade: 'Arcade Hub',
+        nav_pillars: '6 Pillars',
+        nav_camera: 'Aura Camera',
+        nav_utopia_eden: 'Eden · Utopia',
+        nav_ark: 'The Ark',
+        nav_babel: 'Babel · FM',
+        nav_arcade: 'Arcade',
         nav_download: 'Download',
         nav_cta: 'Get iOS App',
-        hero_headline: '15 iconic <span class="hl-red">film cameras</span>, offline<br>roadbooks &amp; <span class="hl-pill">gate-side games</span>.',
-        hero_copy: 'Pack 15 calibrated 3D LUT film & cinema cameras (CineStill 800T halation, Fuji FP-100C packfilm, Kodak Portra 400 / Gold 200, Sigma fp + Half-Frame Diptych), independent Donkey FM lock-screen vinyl radio (internet + airplane-mode AWDL sync), offline signboards, live AA ledgers, and 2–8ms offline P2P mini-games.',
+        hero_headline: 'A complete <span class="hl-red">travel universe</span>,<br>from <span class="hl-pill">Aura Film</span> to offline trips.',
+        hero_copy: 'Everything a real group trip needs inside one native iPhone app: Aura Camera (16 3D LUT film stocks + 48MP + 4K ARRI video), Eden AI 4-tab itinerary workbench, Utopia offline roadbooks & rubber check-in stamps, The Ark multi-currency AA ledger & 180° offline voice translator, Babel zero-data AWDL chat & Donkey FM lock-screen vinyl radio, plus Ukiyo private film journal & gate-side games.',
         hero_cta1: 'Boarding Pass · Download iOS',
-        hero_cta2: 'Play Web Mini-Games Now',
-        camera_sec_title: 'Fifteen iconic film bodies,<br>built right into your iPhone.',
-        camera_sec_desc: '15 real 16-bit 3D LUTs & firmware profiles, GPU CineStill halation, scanned FP-100C packfilm, Half-Frame Diptych, bespoke CoreHaptics shutters & 48kHz acoustic shutter sounds. Tap a camera to inspect tones & audition its shutter.',
-        camera_card_title: 'More than filters — full mechanical feel',
-        camera_card_lead: 'Shoot straight from the top-left home shortcut without opening a post—native Liquid Glass viewfinder, continuous darkroom roll, and non-destructive re-prints anytime.',
-        camera_stage_tip: 'Switch among all 15 camera bodies above to compare real 3D LUT frames, brand watermarks & 48kHz shutter audio.',
+        hero_cta2: 'Explore All 6 Pillars',
+        pillars_kicker: 'DONKEY PANTHEON · 6 PILLARS IN ONE NATIVE APP',
+        pillars_hint: 'Jump straight to any chapter ↓',
+        p_aura_name: 'Aura Camera',
+        p_aura_brief: '16 3D LUTs, Aura 400, 48MP Pro, 4K ARRI video & Lock Screen trigger',
+        p_eden_name: 'Eden AI',
+        p_eden_brief: 'SSE streaming curator, 4-tab workbench, 0ms single-stop swap & paste-in spots',
+        p_utopia_name: 'Utopia',
+        p_utopia_brief: '3D globe fly-in, offline real-venue roadbook, local signboards & rubber stamp',
+        p_ark_name: 'The Ark',
+        p_ark_brief: 'Multi-currency AA split ledger, 180° offline voice translator & 5 languages',
+        p_babel_name: 'Babel & FM',
+        p_babel_brief: 'Internet + airplane-mode AWDL chat, in-chat Donkey FM vinyl radio & stickers',
+        p_ukiyo_name: 'Ukiyo & Arcade',
+        p_ukiyo_brief: 'Friends-only editorial film wall, HDR Live Photos, mini-games & 6 board games',
+        camera_sec_title: 'Aura Camera: 16 film stocks,<br>48MP stills &amp; 4K ARRI video.',
+        camera_sec_desc: '16 calibrated 16-bit 3D LUTs including clean-room Aura 400 physical negative, CineStill 800T halation, scanned FP-100C packfilm & LUMIX S9 profiles — with 24MP/48MP capture, watermark-free 4K60 ARRI video & 2500K–9500K hardware white balance.',
+        camera_card_title: 'Instant Lock Screen launch with real darkroom mechanics',
+        camera_card_lead: 'Replace your Lock Screen corner button to launch straight into the viewfinder; shoot continuously into the darkroom roll and re-print with 9 scanned frames anytime.',
+        camera_stage_tip: 'Switch among all 16 film stocks above to compare real 3D LUT frames, darkroom rebates & 48kHz shutter sounds.',
+        utopia_eden_title: 'Curate in Eden AI,<br>navigate offline in Utopia.',
+        utopia_eden_desc: 'No more buried chat screenshots. Lock down real venues across Eden’s 4-tab workbench, then sync straight to Utopia for 100% offline subway exits, local signboards, and rubber stamp check-ins.',
+        ark_sec_title: 'The Ark: split any currency,<br>translate face-to-face offline.',
+        ark_sec_desc: 'Every messy trip chore unified into one boarding-pass console: multi-currency AA ledgers, 180° split-screen on-device voice translation, packing checklists, emergency taxi cards & 5-language support.',
+        babel_sec_title: 'Zero-data Babel chat &amp; vinyl FM,<br>plus Ukiyo just for close friends.',
+        babel_sec_desc: 'Chat over Apple AWDL peer-to-peer in airplane mode, broadcast QQ/Apple Music live from inside chat via Donkey FM physical vinyl radio, and archive memories on Ukiyo’s algorithm-free monochrome film wall.',
+        worlds_sec_title: 'Five mythic worlds in one tab bar.<br>Try the live iPhone sandbox.',
+        worlds_sec_desc: 'Five bespoke line-art totems — Ukiyo, Utopia, Eden, Ark, and Babel — built natively with iOS 26/27 Liquid Glass. Tap any row to test the live preview.',
+        arcade_sec_title: 'Boarding delay or night train?<br>Start a <span style="color:var(--red);">1v1 match</span> right now.',
+        arcade_sec_desc: 'Hot-installable mini-games inside Babel chat — play offline solo or challenge friends via 4-digit room codes. Try Stickman Badminton & Dog Link right in your browser.',
+        download_sec_title: 'Boarding gate open.<br>Always synced with live releases.',
+        download_sec_desc: 'Built-in update checker inside the app, mirrored live here with direct Hong Kong IPA downloads.',
         latest_label: 'Latest Release',
         stub_title: 'Grab the IPA<br>Install on iPhone',
         stub_desc: 'Sign in with Phone OTP or Google. Built natively for iOS in 5 languages (ZH-Hans, ZH-Hant, EN, KO, JA).',
@@ -3711,6 +5500,12 @@
       });
       document.getElementById('heroHeadline').innerHTML = dict.hero_headline;
       document.getElementById('cameraSecTitle').innerHTML = dict.camera_sec_title;
+      document.getElementById('utopiaEdenTitle').innerHTML = dict.utopia_eden_title;
+      document.getElementById('arkSecTitle').innerHTML = dict.ark_sec_title;
+      document.getElementById('babelSecTitle').innerHTML = dict.babel_sec_title;
+      document.getElementById('worldsSecTitle').innerHTML = dict.worlds_sec_title;
+      document.getElementById('arcadeSecTitle').innerHTML = dict.arcade_sec_title;
+      document.getElementById('downloadSecTitle').innerHTML = dict.download_sec_title;
       document.getElementById('stubTitle').innerHTML = dict.stub_title;
       selectCameraBody(activeCameraKey, false);
       renderChangelog(activeChangelog, currentLang === 'en' ? '● Live Synced' : '● 同源实时同步');
