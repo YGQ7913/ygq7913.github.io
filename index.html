@@ -1806,7 +1806,7 @@
       <a class="brand-pill" href="#">
         <img class="brand-icon" src="./assets/app-icon.webp" alt="小黑旅图标">
         <span class="brand-name" data-i18n="brand">小黑旅</span>
-        <span class="brand-build" id="navBuildTag">v1.20.323</span>
+        <span class="brand-build" id="navBuildTag">v1.20.324</span>
       </a>
       <div class="nav-links">
         <a href="#camera-lab" data-i18n="nav_camera">胶片暗房</a>
@@ -3174,10 +3174,20 @@
 
     /* ================= 5. SAME-ORIGIN CHANGELOG + EXPANDABLE HISTORY ================= */
     const FALLBACK_CHANGELOG = {
-      latestVersion: '1.20.323',
-      latestBuild: 553,
+      latestVersion: '1.20.324',
+      latestBuild: 554,
       downloadURL: 'https://47.86.19.25/download/latest.ipa',
       releases: [
+        {
+          version: '1.20.324',
+          build: 554,
+          date: '2026-12-29',
+          title: '根治灵光相机「照片 ↔ 视频」切换时镜头乱跳、焦段闪跳 13mm 与画幅突放裁切问题',
+          highlights: [
+            '取消 0.42s 延迟重配与二次竞态，将镜头输入、音频/实况开关与传感器格式合并为单次原子配置，并在重配期锁定目标焦段、屏蔽临时 1.0x (13mm) 重置上报，彻底消灭焦段乱跳',
+            '新增苹果原生相机同款毛玻璃过渡层与多帧画幅/焦段/测光就绪门控，16:9 ↔ 4:3 切换丝滑零黑边、零 1.33× 裁切闪跳与零暗帧，并保持顶栏实况图标稳定不抖动'
+          ]
+        },
         {
           version: '1.20.323',
           build: 553,
